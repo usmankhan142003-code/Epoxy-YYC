@@ -14,15 +14,15 @@ Films are rendered once and reused. That is what makes this fast. Do not render 
 
 | Business | Use |
 |---|---|
-| Builders, developers, realtors, renovators, architects, windows, roofing, heating, landscaping | `studio/ultron/films/calgary-duplex` |
+| Builders, developers, realtors, renovators, architects, windows, roofing, heating, landscaping | `"film": "calgary-build"` (a Calgary house goes from framing to finished). Never use `calgary-duplex`: the user rejected it |
 | Epoxy, concrete coatings, flooring | `studio/showpieces/epoxy-pour` (own page; copy the folder, swap words and photos) |
 | Anything else | `studio/build.js` with the client's own best photos, full screen |
 
-For "anything else", finish the job, then say in one line that this trade has no film yet and offer to make one (one to two hours, once; every later client in that trade is then quick). `studio/showpieces/duplex/scene.py` shows how: Blender, Poly Haven assets, City of Calgary 3D buildings, real Rockies terrain.
+For "anything else", finish the job, then say in one line that this trade has no film yet. New films come from the user making 8-second clips in Google Flow (free daily credits, Veo Lite, 16:9). Give them ONE step at a time in plain words; hand them the last frame of each clip as the start picture for the next; join with ffmpeg, cut glitches, 12 frames a second, WebP. Check Google's current terms on commercial use before a client's paid site goes live. Do not go back to Blender or Three.js: the user finds them fake.
 
 ## 3. Fill one file
 Copy `studio/ultron/clients/demo-builder.json` to `<client>.json`. For one property use `st-andrews.json` as the model.
-- `chapters`: four headlines, each under seven words, about what this business's customer gets. `at` is where in the film (0 to 1) each shows. Film beats: 0 to 0.2 skyline and house; 0.3 to 0.46 the decks; 0.72 to 0.84 the family room; 0.92 on the wet bar. Words must fit the picture.
+- `chapters`: four headlines, each under seven words, about what this business's customer gets. `at` is where in the film (0 to 1) each shows. Film beats: 0 to 0.2 framing and roof trusses; 0.25 to 0.45 windows and siding are on; 0.5 to 0.7 slow push towards the unfinished house; 0.84 on finished house, lights on. Words must fit the picture.
 - `accent`: their brand colour. `services`: their real ones. `photos`: their own, in `clients/<client>/`, as `["file.jpg", "description"]`. `reviews`: real ones only.
 - `note`: always say the film is a rendered, illustrative home. Never let it pass as the client's own finished work.
 - The floor-plan film belongs to 31 & 33 St. Andrews Close. Never use it for anyone else.

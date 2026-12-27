@@ -24,13 +24,14 @@ function html(one) {
 ${fs.readFileSync(at('page.css'), 'utf8')}</style></head><body>
 <header><b>${e(c.name)}</b><a class="btn" href="${tel ? 'tel:' + tel : '#contact'}">${tel ? e(c.phone) : e(c.cta)}</a></header>
 <main><section class="film" id="film" style="--h:${main.f.length < 2 ? 130 : Math.max(500, c.chapters.length * 170)}vh"><div class="stick"><img class="poster" src="${poster}" alt="${e(c.description)}"><canvas aria-hidden="true"></canvas><div class="shade"></div>
-${each(c.chapters, (h, i) => `<div class="ch" data-a="${+h.at[0]}" data-b="${+h.at[1]}">${i ? `<h2>${e(h.title)}</h2>` : `<h1>${e(h.title)}</h1>`}<p>${e(h.text)}</p>${h.cta ? `<a class="btn" href="#contact">${e(c.cta)}</a>` : ''}</div>`)}</div></section>
+${each(c.chapters, (h, i) => `<div class="ch" data-a="${+h.at[0]}" data-b="${+h.at[1]}">${i ? `<h2>${e(h.title)}</h2>` : `<h1>${e(h.title)}</h1>`}<p>${e(h.text)}</p>${h.cta ? `<a class="btn" href="#contact">${e(c.cta)}</a>` : ''}</div>`)}<div class="bar" aria-hidden="true"><i></i></div></div></section>
 ${c.facts ? `<section class="facts"><dl>${each(c.facts, f => `<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`)}</dl></section>` : ''}
 ${plan ? `<section class="film plan" id="plan" style="--h:380vh"><div class="stick"><canvas aria-hidden="true"></canvas><div class="labels"></div><div class="intro"><h2>${e(c.plan.title)}</h2><p>${e(c.plan.text)}</p></div></div></section>
 <section class="rooms"><ul>${each(c.plan.rooms, r => `<li><span>${e(r[0])}</span><b>${e(r[1])}</b></li>`)}</ul></section>` : ''}
 ${c.services ? `<section class="serv"><h2>What we do</h2><ul>${each(c.services, s => `<li><h3>${e(s[0])}</h3><p>${e(s[1])}</p></li>`)}</ul></section>` : ''}
 ${c.photos?.length ? `<section class="photos">${each(c.photos, p => `<img src="${photo(p[0], one)}" alt="${e(p[1])}" loading="lazy">`)}</section>` : ''}
 ${c.reviews?.length ? `<section class="serv"><h2>What clients say</h2><ul>${each(c.reviews, r => `<li><h3>${e(r[0])}</h3><p>${e(r[1])}</p></li>`)}</ul></section>` : ''}
+${c.closing === false || plan ? '' : `<div class="last"><img src="${data.main.at(-1)}" alt="The finished house at dusk" loading="lazy"></div>`}
 <section class="contact" id="contact"><div><h2>${e(c.formTitle)}</h2><p>${e(c.formText)}</p>${tel ? `<a class="tel" href="tel:${tel}">${e(c.phone)}</a>` : ''}${c.email ? `<a href="mailto:${e(c.email)}">${e(c.email)}</a>` : ''}</div>
 <form ${c.demo ? 'data-demo' : `action="${e(c.formAction)}" method="post"`}><label>Name<input id="f-n" name="name" autocomplete="name" required></label><label>Phone<input id="f-p" name="phone" type="tel" autocomplete="tel" required></label><label>Message<textarea id="f-m" name="message" rows="3"></textarea></label><button class="btn">${e(c.cta)}</button><p role="status" class="msg"></p></form></section></main>
 <footer>${e(c.note || c.name)}</footer>
