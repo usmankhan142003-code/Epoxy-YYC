@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%NAME%% | Home builder in %%CITY%%</title><meta name="description" content="%%NAME%% builds and renovates homes in %%CITY%%. Watch a house go up as you scroll, then book a site visit.">%%ROBOTS%%
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--a:%%ACCENT%%;--on:%%ON%%;--g:max(4vw,20px);--ink:#14181d}*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#1c2836;color:var(--ink);font:500 18px/1.5 "Familjen Grotesk",Arial,sans-serif;overflow-x:clip}a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}ol,ul{list-style:none;padding:0}
+#gl{position:fixed;inset:0;width:100%;height:100%}
+header{position:fixed;z-index:1;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px var(--g);color:#fff}
+header b{font-size:24px;letter-spacing:-.03em;text-shadow:0 1px 14px #0007}.btn{display:inline-block;border:0;cursor:pointer;background:var(--a);color:var(--on);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:8px}
+#track{height:900vh;position:relative}#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:none;color:#fff}
+.s{position:absolute;inset:auto 0 0;padding:120px var(--g) clamp(34px,6vh,64px);opacity:0;visibility:hidden;background:linear-gradient(transparent,#0a0e14a8)}
+.s.on{visibility:visible}.s.on a,.s.on button{pointer-events:auto}
+h1,.s h2{font-weight:700;letter-spacing:-.06em;line-height:.86;font-size:clamp(60px,12vw,210px)}.s p{font-size:clamp(18px,1.6vw,23px);margin-top:18px;max-width:38ch}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sw button{display:flex;gap:10px;align-items:center;min-height:48px;padding:7px 16px 7px 8px;border:0;border-radius:8px;background:#0b0f15cc;cursor:pointer}.sw i{width:34px;height:34px;border-radius:5px;border:1px solid #fff5}.sw button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}
+#load{position:fixed;z-index:1;left:0;bottom:0;height:5px;width:0;background:var(--a)}
+#more{position:relative;z-index:2;background:#fff}#more section{padding:clamp(64px,9vw,130px) var(--g)}
+#more h2{font-size:clamp(40px,6vw,92px);letter-spacing:-.05em;line-height:.92;margin-bottom:clamp(28px,4vw,56px)}#more h3{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.035em;line-height:1.05}
+.sv li{display:grid;grid-template-columns:1.2fr 1fr;gap:8px 40px;align-items:baseline;padding:26px 0;border-top:2px solid var(--ink)}
+#more .st{background:var(--a);color:var(--on)}.st ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:36px}.st p{margin-top:10px;max-width:32ch}
+#more .photos{padding:0;display:flex;flex-wrap:wrap;gap:6px}.photos img{flex:1 1 32%;min-width:min(280px,48%);height:clamp(240px,34vw,520px);object-fit:cover}
+#more .q{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:40px 6vw}.q .tel{font-size:clamp(32px,4vw,56px);font-weight:700;letter-spacing:-.04em;text-decoration:none;display:block;margin-bottom:10px}
+form{display:grid;gap:16px}form label{font-weight:700}form input,form textarea{display:block;width:100%;margin-top:6px;min-height:54px;padding:13px 14px;background:#fff;color:var(--ink);border:0;border-radius:8px}.note:empty{display:none}
+footer{background:var(--ink);color:#fffc;padding:22px var(--g)}.demo{font-size:15px}
+@media(max-width:760px){.sv li,#more .q{grid-template-columns:1fr}header b{font-size:21px}.btn{padding:12px 18px}.sw button{font-size:16px}}
+.still #track{height:100svh}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="load"></div>
+<header><b>%%NAME%%</b><a class="btn" href="tel:%%TEL%%">Call us</a></header>
+<main><div id="track"><div id="stage">
+<section class="s" data-a="-1" data-b=".07"><h1>Empty lot.</h1><p>Scroll to build on it.</p></section>
+<section class="s" data-a=".12" data-b=".22"><h2>Poured.</h2><p>Everything above depends on getting this part right.</p></section>
+<section class="s" data-a=".27" data-b=".41"><h2>Framed.</h2><p>The first day it looks like your house.</p></section>
+<section class="s" data-a=".50" data-b=".63"><h2>Closed in.</h2><div class="sw" id="sw" data-start="%%SIDING%%"></div></section>
+<section class="s" data-a=".79" data-b=".875"><h2>Moved in.</h2></section>
+<section class="s" data-a=".94" data-b="3"><h2>Yours next?</h2><div class="acts"><a class="btn" href="#quote">Book a site visit</a><a href="tel:%%TEL%%">%%PHONE%%</a></div></section>
+</div></div>
+<div id="more"><section class="sv"><h2>What we build</h2><ul>%%SERVICES%%</ul></section>%%PHOTOS%%
+<section class="st"><h2>How it goes</h2><ol>%%STEPS%%</ol></section>
+<section class="q" id="quote"><div><h2>Tell us about your place</h2><a class="tel" href="tel:%%TEL%%">%%PHONE%%</a>%%EMAIL%%</div>
+<form %%FORM%%><label>Name<input id="f-n" name="name" autocomplete="name" required></label><label>Phone<input id="f-p" name="phone" type="tel" autocomplete="tel" required></label><label>What are you planning?<textarea id="f-m" name="message" rows="3"></textarea></label><button class="btn">Book a site visit</button><p class="note" role="status"></p></form></section>
+<footer>%%NAME%%, %%CITY%% %%NOTE%%</footer></div></main>
+<script>%%JS%%</script></body></html>

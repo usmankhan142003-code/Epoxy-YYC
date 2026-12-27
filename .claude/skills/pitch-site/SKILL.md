@@ -27,6 +27,8 @@ The template looks alone are not enough; the user wants to stand apart from othe
 - Take screenshots at several scroll positions, desktop and phone, and look at them. Rework until the material is convincing. `node studio/showpieces/bundle.js <name>` makes one file to send.
 - Same trade again: reuse the showpiece with the new client's photos, colours and words, but never sell the same one to two competitors in a city.
 
+**Builders and renovators:** use `studio/showpieces/house-build/` (real 3D, one JSON file per client, see its README). Fill the client file from their public site yourself and ask the user nothing you can find; the goal is no back-and-forth with the client beyond the README's single message.
+
 ## Outreach message
 Under 90 words, plain, in the user's voice. One specific true thing about their business, one checked problem with the current site, the screenshot, a link, one easy question. Mention that it is a concept. No flattery, no fake urgency. For email, end with the user's real name, mailing address, contact details and "Reply 'no thanks' and I won't write again". Canada's anti-spam law (CASL) covers a first commercial email or text: in general only write to a business address they publish themselves without a "no solicitation" note, about something relevant to that business.
 

@@ -1,0 +1,1 @@
+{ "name": "house-build", "private": true, "scripts": { "build": "node build.js" }, "dependencies": { "esbuild": "0.25.0", "three": "0.170.0" } }
