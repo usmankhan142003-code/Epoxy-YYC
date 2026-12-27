@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epoxy YYC | Pour your floor</title><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Pour a metallic epoxy floor on screen, choose the pigment, then see real floors by Epoxy YYC in Calgary.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}:root{color-scheme:dark;--g:max(4vw,20px)}
+body{background:#0b0c0e;color:#fff;font:400 18px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#gl{position:fixed;inset:0;width:100%;height:100%;background:#77787a url(images/hero.jpg) center/cover}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px var(--g);font-weight:650}
+header b{font-size:22px;font-stretch:125%;letter-spacing:-.02em}header a{text-decoration:none;background:#fff;color:#0b0c0e;padding:13px 20px;border-radius:99px}
+#track{height:760vh;position:relative}#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:none}
+.s{position:absolute;inset:0;padding:96px var(--g) clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;visibility:hidden}
+.s.on{visibility:visible}.s.on a,.s.on button{pointer-events:auto}
+h1,h2{font-weight:850;font-stretch:125%;letter-spacing:-.045em;line-height:.84;font-size:clamp(52px,13.2vw,250px)}
+h2{font-size:clamp(46px,8.6vw,160px)}.s p{max-width:36ch;font-size:clamp(17px,1.5vw,22px);margin-top:26px}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
+.dark{color:#101113}.pig{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pig button{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 20px 8px 9px;border-radius:99px;border:0;background:#0b0c0ecc;cursor:pointer}
+.pig i{width:36px;height:36px;border-radius:50%}.pig button[aria-pressed=true]{background:#fff;color:#0b0c0e}
+.cta{display:inline-block;background:#fff;color:#0b0c0e;font-weight:700;padding:18px 30px;border-radius:99px;text-decoration:none;font-size:20px}
+.concept{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;opacity:.75;color:#fff}
+@media(max-width:600px){header b{font-size:19px}.pig button{padding-right:15px;font-size:16px}.s{padding-bottom:44px}}
+.still #track{height:auto}.still #gl{display:none}.still #stage{position:static;height:auto}.still .s{position:relative;min-height:80vh;opacity:1!important;visibility:visible;transform:none!important;color:#fff;background:linear-gradient(#0b0c0e33,#0b0c0ecc),var(--p,#24272c) center/cover}.still .s *{pointer-events:auto}.still .s:nth-child(-n+2){display:none}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><b>Epoxy YYC</b><a href="tel:4036670841">403-667-0841</a></header>
+<main id="track"><div id="stage">
+<section class="s dark" data-a="-1" data-b=".13"><div class="row"><h1>Bare<br>concrete</h1><p>Every floor we do in Calgary starts like this. Scroll to pour.</p></div></section>
+<section class="s" data-a=".25" data-b=".47"><h2>Pick your<br>pigment</h2><div class="pig" id="pig"></div></section>
+<section class="s" data-a=".53" data-b=".64" style="--p:url(images/hero.jpg)"><h2>Now stand<br>on it</h2><p>A real floor by our crew. Ground, repaired and sealed against moisture before the first pour.</p></section>
+<section class="s" data-a=".69" data-b=".78" style="--p:url(images/metallic-1.jpg)"><h2>Garages</h2><p>Built for Calgary winters and daily parking. Most homes take one to three days.</p></section>
+<section class="s" data-a=".83" data-b="2" style="--p:url(images/metallic-3.jpg)"><div class="row"><div><h2>Yours<br>next?</h2><p>Usually $3 to $8 per square foot. We'll reply within 24 hours.</p></div><a class="cta" href="mailto:Epoxyyyc@gmail.com?subject=Floor%20quote">Get a free quote</a></div><span class="concept">Design concept. Not the official website.</span></section>
+</div></main>
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 R,M;uniform float T,P,A,B,C;uniform vec3 k1,k2,k3;uniform sampler2D t0,t1,t2;uniform vec3 asp;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
+float fs(vec2 p){float s=0.,a=.54;for(int i=0;i<3;i++){s+=a*n(p);p=mat2(1.55,1.15,-1.15,1.55)*p+3.1;a*=.42;}return s;}
+vec2 W(vec2 p){float t=T*.045;vec2 q=vec2(fs(p+t),fs(p+vec2(5.2,1.3)-t));return q+1.9*vec2(fs(p+3.*q+vec2(1.7,9.2)),fs(p+3.*q+vec2(8.3,2.8)));}
+float H(vec2 p,out vec2 w){w=W(p);return fs(p*.8+2.1*w);}
+vec3 cover(sampler2D t,vec2 u,float a){float r=R.x/R.y;vec2 s=r>a?vec2(1.,a/r):vec2(r/a,1.);vec2 c=(u-.5)*s+vec2(.5,.5-(r>a?.5*(1.-s.y)*.55:0.));return texture2D(t,clamp(c,0.,1.)).rgb;}
+void main(){
+ vec2 u=gl_FragCoord.xy/R,p=(gl_FragCoord.xy-.5*R)/R.y;
+ vec2 m=(M-.5)*vec2(R.x/R.y,1.);
+ // concrete
+ float g=fb(p*5.),fine=n(gl_FragCoord.xy*.55),pit=smoothstep(.8,.93,n(p*58.+3.*fb(p*9.)))*smoothstep(.4,.62,fb(p*4.+9.));
+ float cr=abs(fb(p*2.2+7.)-.5);float crack=smoothstep(.006,.0,cr)*smoothstep(.45,.6,fb(p*1.7+2.));
+ vec3 con=vec3(.63,.63,.62)*(.72+.42*g)+(fine-.5)*.07;con-=pit*.2;con*=.93+.14*fb(p*vec2(3.,16.)+4.);con-=crack*.32;
+ con*=1.08-.35*length(p-vec2(-.3,.3));
+ // liquid pushed by the cursor
+ vec2 d=p-m;float push=exp(-dot(d,d)*7.);vec2 q=p*1.35+d*push*.55;
+ vec2 w,w2;float e=.012;float f=H(q,w),fx=H(q+vec2(e,0),w2),fy=H(q+vec2(0,e),w2);
+ // poured edge
+ float edge=length(p-vec2(.28*R.x/R.y,.12))-(P*2.75-.12)+(fb(p*2.4+T*.02)-.5)*.65+(n(p*9.)-.5)*.05;
+ float in_=smoothstep(.004,-.004,edge);
+ float lip=smoothstep(0.,-.085,edge);
+ vec2 grad=vec2(fx-f,fy-f)/e;
+ vec3 N=normalize(vec3(-grad*.17,1.));
+ vec2 en=normalize(p-vec2(.28*R.x/R.y,.12));N=normalize(N+vec3(en*(1.-lip)*1.5,0.));
+ float v=clamp(length(w)*.52,0.,1.);
+ vec3 col=mix(k1,k2,smoothstep(.34,.66,f));
+ col=mix(col,k3,smoothstep(.55,.74,f)*.85);
+ float vein=smoothstep(.022,.0,abs(f-.43))+.6*smoothstep(.012,0.,abs(f-.51));col=mix(col,k3*1.1,vein*.6*smoothstep(1.,1.5,w.x+w.y*.4));col*=.82+.36*fb(q*3.+w*5.);
+ // reflections: strip lights and a window
+ vec3 L=normalize(vec3(-.45,.7,.75));float sp=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),60.);
+ vec2 rr=p*1.1+N.xy*.75;float strip=smoothstep(.035,.0,abs(fract(rr.x*.9+rr.y*.35)-.5)-.012)*smoothstep(.75,.2,abs(rr.y-.1));
+ float fres=pow(1.-N.z,2.);
+ col*=.62+.62*max(dot(N,L),0.);col+=sp*.6+strip*.2+fres*.55*k3;col+=(1.-lip)*in_*.16;
+ float sh=smoothstep(.07,0.,edge);con*=1.-sh*.45;
+ vec3 o=mix(con,col,in_);
+ // the liquid carries each photo in
+ vec2 dw=(w-1.4)*.5;
+ if(A>0.){float a=smoothstep(0.,.28,A*1.32-clamp(f*1.1-.1,0.,1.));o=mix(o,cover(t0,u+dw*.35*(1.-A),asp.x),a);}
+ if(B>0.){float a=smoothstep(0.,.28,B*1.32-clamp(f*1.1-.1,0.,1.));vec3 x=cover(t0,u+dw*.3*B,asp.x);o=mix(x,cover(t1,u-dw*.35*(1.-B),asp.y),a);}
+ if(C>0.){float a=smoothstep(0.,.28,C*1.32-clamp(f*1.1-.1,0.,1.));vec3 x=cover(t1,u+dw*.3*C,asp.y);o=mix(x,cover(t2,u-dw*.35*(1.-C),asp.z),a);}
+ float dark=smoothstep(.12,.3,P);o*=1.-dark*.62*smoothstep(.75,-.05,u.y)*smoothstep(1.15,.1,u.x);
+ o*=1.-.38*smoothstep(.78,1.,u.y);o+=(h(gl_FragCoord.xy)-.5)/200.;
+ gl_FragColor=vec4(o,1.);
+}
+</script>
+<script>
+{const $=s=>document.querySelector(s),cv=$('#gl'),still=()=>document.documentElement.classList.add('still');
+const PIG={Glacier:['#081a4a','#2b63d9','#dfeaff'],Graphite:['#08090b','#4a4f57','#f1f3f5'],Copper:['#2a0d06','#b4532a','#ffd9b8'],Emerald:['#02231d','#0f8a6b','#d6fff0'],Plum:['#1d0626','#8d2f8f','#ffd9f3']};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+let target=PIG.Glacier.map(rgb),cur=target.map(c=>[...c]);
+$('#pig').innerHTML=Object.entries(PIG).map(([k,c],i)=>`<button type="button" aria-pressed="${!i}"><i style="background:conic-gradient(${c[0]},${c[1]},${c[2]},${c[1]},${c[0]})"></i>${k}</button>`).join('');
+$('#pig').onclick=e=>{const b=e.target.closest('button');if(!b)return;target=PIG[b.textContent].map(rgb);for(const x of $('#pig').children)x.setAttribute('aria-pressed',x===b)};
+const gl=!matchMedia('(prefers-reduced-motion:reduce)').matches&&cv.getContext('webgl',{antialias:false,powerPreference:'high-performance'});
+const start=()=>{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,$('#fs').textContent));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),u=Object.fromEntries(['R','M','T','P','A','B','C','k1','k2','k3','asp','t0','t1','t2'].map(n=>[n,U(n)])),asp=[1,1,1];
+['hero','metallic-1','metallic-3'].forEach((f,i)=>{const t=gl.createTexture(),put=im=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+if(im)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([20,22,26]));
+for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
+put();gl.uniform1i(u['t'+i],i);const im=new Image;im.onload=()=>{asp[i]=im.width/im.height;put(im)};im.src=window.IMG?.[f]||`images/${f}.jpg`});
+let q=Math.min(devicePixelRatio||1,1.25),pos=0,mx=.7,my=.6,tx=.7,ty=.6,slow=0,last=0;
+const size=()=>{cv.width=innerWidth*q;cv.height=cv.clientHeight*q;gl.viewport(0,0,cv.width,cv.height)};size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight});
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},S=[...document.querySelectorAll('.s')];
+const draw=now=>{requestAnimationFrame(draw);const dt=now-last;last=now;
+if(dt<200)slow=slow*.95+dt*.05;if(slow>26&&q>.5){q*=.8;slow=16;size()}
+const goal=scrollY/($('#track').offsetHeight-innerHeight);pos+=(goal-pos)*(window.SNAP?1:.09);mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+cur.forEach((c,i)=>c.forEach((_,j)=>c[j]+=(target[i][j]-c[j])*(window.SNAP?1:.045)));
+for(const s of S){const a=+s.dataset.a,b=+s.dataset.b,o=ss(a,a+.04,pos)*(1-ss(b-.035,b,pos));s.style.opacity=o;s.classList.toggle('on',o>.02);s.style.transform=`translateY(${(1-ss(a,a+.06,pos))*70-ss(b-.04,b,pos)*70}px)`}
+gl.uniform2f(u.R,cv.width,cv.height);gl.uniform2f(u.M,mx,my);gl.uniform1f(u.T,now/1000);
+gl.uniform1f(u.P,.09+ss(.02,.27,pos)*.95);gl.uniform1f(u.A,ss(.45,.56,pos));gl.uniform1f(u.B,ss(.62,.71,pos));gl.uniform1f(u.C,ss(.76,.85,pos));
+cur.forEach((c,i)=>gl.uniform3fv(u['k'+(i+1)],c));gl.uniform3fv(u.asp,asp);gl.drawArrays(gl.TRIANGLES,0,3)};requestAnimationFrame(draw);
+cv.addEventListener('webglcontextlost',still)};
+if(gl)try{start()}catch(e){console.error(e);still()}else still();}
+</script></body></html>

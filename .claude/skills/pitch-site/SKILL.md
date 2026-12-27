@@ -18,6 +18,15 @@ Input: a business name and city, and ideally their website, Instagram or Google 
 4. **Build and check.** `node studio/build.js <slug> --look all && node studio/shots.js <slug>`. Look at the desktop and phone screenshots. Fix bad crops (`hero.position`), long headlines and anything flagged. Set `look` to the best one and rebuild without `--look`, then run shots again.
 5. **Hand over.** Send the user the preview HTML and the phone and desktop screenshots, and the outreach message in your reply. List anything you could not confirm. Do not publish it or contact the business yourself.
 
+## Showpiece: the opening that wins the pitch
+The template looks alone are not enough; the user wants to stand apart from other AI-built sites. For a pitch worth winning, build a showpiece opening, using `studio/showpieces/epoxy-pour/` as the quality bar and technical starting point (one WebGL shader driven by scroll, no libraries).
+- Take the idea from the trade's own material or moment, and let the visitor do it: pour the epoxy, wipe the glass clean, peel the car wrap, light the room. If the same effect would suit another trade, find a better idea.
+- Their real photos arrive through that same material, not through a fade.
+- Few words, very large. Phone number and quote button always reachable.
+- Keep the fallbacks: resolution drops on slow devices, plain photos for reduced motion or no WebGL.
+- Take screenshots at several scroll positions, desktop and phone, and look at them. Rework until the material is convincing. `node studio/showpieces/bundle.js <name>` makes one file to send.
+- Same trade again: reuse the showpiece with the new client's photos, colours and words, but never sell the same one to two competitors in a city.
+
 ## Outreach message
 Under 90 words, plain, in the user's voice. One specific true thing about their business, one checked problem with the current site, the screenshot, a link, one easy question. Mention that it is a concept. No flattery, no fake urgency. For email, end with the user's real name, mailing address, contact details and "Reply 'no thanks' and I won't write again". Canada's anti-spam law (CASL) covers a first commercial email or text: in general only write to a business address they publish themselves without a "no solicitation" note, about something relevant to that business.
 
