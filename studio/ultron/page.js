@@ -1,0 +1,31 @@
+{
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function player(el, list, onDraw) {
+    const cv = el.querySelector('canvas'), g = cv.getContext('2d'), img = Array(list.length), stick = el.querySelector('.stick'); let pos = 0, drawn = -1, started = false, dirty = true;
+    // coarse frames first, so scrolling works early and gets smoother as the rest arrive
+    const order = []; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < list.length; i += step) if (!order.includes(i)) order.push(i); if (!order.includes(list.length - 1)) order.unshift(list.length - 1);
+    let next = 0; const load = () => { if (next >= order.length) return; const i = order[next++], m = new Image(); m.decoding = 'async'; m.onload = () => { m.decode().catch(() => {}).then(() => { img[i] = m; dirty = true; load(); }); }; m.onerror = load; m.src = list[i]; };
+    new IntersectionObserver((s, o) => { if (s.some(x => x.isIntersecting) && !started) { started = true; o.disconnect(); for (let k = 0; k < 6; k++) load(); } }, { rootMargin: '250% 0%' }).observe(el);
+    const fit = () => { const q = Math.min(devicePixelRatio || 1, 2); cv.width = stick.clientWidth * q; cv.height = stick.clientHeight * q; dirty = true; }; addEventListener('resize', fit); fit();
+    return () => {
+      const r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      const goal = clamp(-r.top / (r.height - innerHeight)); pos += (goal - pos) * (window.SNAP || calm ? 1 : .14); if (Math.abs(goal - pos) < .0004) pos = goal;
+      const want = Math.round(pos * (list.length - 1)); let best = -1; for (let d = 0; d < list.length && best < 0; d++) best = img[want - d] ? want - d : img[want + d] ? want + d : -1;
+      const m = img[best]; let box = null;
+      if (m) { const plan = el.classList.contains('plan'), W = cv.width, H = cv.height, a = m.width / m.height, tall = H > W; let w, h, x, y;
+        if (plan) { w = tall ? W * 1.62 : Math.min(W, H * a * 1.12); h = w / a; x = (W - w) / 2 - (tall ? w * .02 : 0); y = tall ? H * .54 - h / 2 : H - h * .97; } else { w = Math.max(W, H * a); h = w / a; x = (W - w) / 2; y = (H - h) / 2; }
+        box = { x: x / W, y: y / H, w: w / W, h: h / H }; if (best !== drawn || dirty) { if (plan) { g.fillStyle = g.fillStyle; g.clearRect(0, 0, W, H); } g.imageSmoothingQuality = 'high'; g.drawImage(m, x, y, w, h); drawn = best; dirty = false; } }
+      onDraw(pos, best, box);
+    };
+  }
+  const run = [], film = document.querySelector('#film'), chs = [...film.querySelectorAll('.ch')];
+  run.push(player(film, DATA.main, p => { for (const c of chs) { const a = +c.dataset.a, b = +c.dataset.b, o = (a <= 0 ? 1 : ss(a, a + .035, p)) * (1 - ss(b - .03, b, p)); c.style.opacity = o; c.style.visibility = o > .02 ? 'visible' : 'hidden'; if (!calm) c.style.transform = `translateY(${(1 - o) * 26}px)`; } }));
+  const plan = document.querySelector('#plan');
+  if (plan) {
+    const L = plan.querySelector('.labels'), n = Object.keys(DATA.labels).length, names = Object.keys(DATA.labels[0]).filter(k => k.startsWith(DATA.unit)), tags = names.map(k => { const s = document.createElement('span'); s.textContent = k.slice(DATA.unit.length + 1); L.append(s); return s; });
+    run.push(player(plan, DATA.plan, (p, i, b) => { L.classList.toggle('on', p > .86); if (!b || p < .7) return; const f = DATA.labels[Math.round(i / (DATA.plan.length - 1) * (n - 1))]; names.forEach((k, j) => { const x = b.x + f[k][0] * b.w, y = b.y + f[k][1] * b.h; tags[j].style.left = x * 100 + '%'; tags[j].style.top = y * 100 + '%'; tags[j].hidden = x < .06 || x > .94; }); }));
+  }
+  const tick = () => { for (const f of run) f(); requestAnimationFrame(tick); }; tick();
+  const d = document.querySelector('form[data-demo]'); if (d) d.onsubmit = e => { e.preventDefault(); d.querySelector('.msg').textContent = 'This is a preview, so nothing was sent.'; };
+}

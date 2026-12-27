@@ -56,6 +56,7 @@ def cloth(name, col, scale=60):
     m = flat(name, col, .95); t = m.node_tree; b = t.nodes['Principled BSDF']; tc = t.nodes.new('ShaderNodeTexCoord'); n = t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = 3; bp = t.nodes.new('ShaderNodeBump'); bp.inputs['Distance'].default_value = .02; bp.inputs['Strength'].default_value = .5
     t.links.new(tc.outputs['Object'], n.inputs[0]); t.links.new(n.outputs[0], bp.inputs['Height']); t.links.new(bp.outputs[0], b.inputs['Normal']); b.inputs['Sheen Weight'].default_value = .3; return m
 R90 = math.pi / 2
+smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (x - a) / (b - a))))
 M = dict(
     white=flat('white', 'efece6', .7), ceil=flat('ceil', 'f3f1ec', .9), cap=flat('cap', '1c1d1f', .8), black=flat('black', '17181a', .38, .5), trim=flat('trim', 'f4f2ee', .45),
     floor=pbr('floor', 'laminate_floor_02', 6.5, sat=.85, val=1.25, bump=.004, spec=.4), wood=pbr('wood', 'oak_veneer_01', 4, val=.95, sat=.9, groove=(0, .42, 1), bump=.03, rough=.55),
@@ -63,7 +64,7 @@ M = dict(
     brick=pbr('brick', 'exterior_wall_cladding_02', 6, val=.42, sat=.18, bump=.03), deck=pbr('deck', 'walnut_veneer', 5, (0, 0, R90), val=.62, sat=.55, bump=.006, rough=.6), conc=pbr('conc', 'white_plaster_02', 9, val=1.1, sat=.4, bump=.01),
     grass=pbr('grass', 'leafy_grass', 9, val=.62, sat=1.05, bump=.08, tint=(.75, 1, .5)), cab=pbr('cab', 'american_walnut_veneer', 4, (R90, 0, 0), val=.85, tint=(1, .74, .52), bump=.002, rough=.45), slat=pbr('slat', 'oak_veneer_01', 4, val=.8, sat=.95, bump=.002, rough=.5),
     stone=flat('stone', 'e9e6e0', .16), brass=flat('brass', 'b08d57', .28, 1), steel=flat('steel', 'b9bbbd', .25, 1), tile=flat('tile', 'd9d7d2', .3), porc=flat('porc', 'f7f7f5', .12), glass=glass(), mirror=flat('mirror', 'f0f0f0', .02, 1),
-    sofa=cloth('sofa', 'b9ad9b'), throw=cloth('throw', '7a4a36'), navy=cloth('navy', '3d4a55'), linen=cloth('linen', 'e6e0d6'), rug=cloth('rug', 'cfc6b7', 25), curtain=cloth('curtain', 'ebe5da'), lamp=flat('lamp', 'ffd9a6', .5, 0, 14), screen=flat('screen', '08090a', .12), flame=flat('flame', 'ff8a35', .5, 0, 18), paper=flat('paper', 'f4f3f0', .9))
+    sofa=cloth('sofa', 'b9ad9b'), throw=cloth('throw', '7a4a36'), navy=cloth('navy', '3d4a55'), linen=cloth('linen', 'e6e0d6'), rug=cloth('rug', 'cfc6b7', 25), curtain=cloth('curtain', 'ebe5da'), lamp=flat('lamp', 'ffd9a6', .5, 0, 14), screen=flat('screen', '08090a', .12), flame=flat('flame', 'ff8a35', .5, 0, 18), paper=flat('paper', 'f4f3f0', .9), bark=flat('bark', '8b857a', .9), straw=flat('straw', 'b59a67', .8))
 if MODE == 'plan': M['rug'] = M['rug']
 
 # ---------- building blocks ----------
@@ -222,50 +223,134 @@ def shell(u):
         for y in (4, 11): cyl(x, y, 8.985, 9.0, .22, 'lamp', u)
     for y in (4, 11, 18, 23.5): cyl(58, y, 9.28, 9.31, .2, 'lamp', u); light(58, y, 9.25, .5, .5, 55, u=u); cyl(59, y, 19.56, 19.62, .2, 'lamp', u); light(59, y, 19.5, .5, .5, 55, u=u)
     box(26, 50.4, .85, .95, 0, .45, 'trim', u); box(15.2, 24.6, 14.45, 14.56, 0, .45, 'trim', u); box(32.7, 50.4, 14.45, 14.56, 0, .45, 'trim', u)
-    place('outdoor_table_chair_set_01', 58.6, 12.6, -.05, 30 if u == 31 else 70, 1.05, u); place('potted_plant_02', 60.6, 1.9, -.05, 10, 1.5, u); place('potted_plant_02', 60.8, 22, 10.5, 70, 1.5, u); place('outdoor_table_chair_set_01', 57.5, 7, 10.5, 50, 1.05, u)
+    place('outdoor_table_chair_set_01', 56.6, 12.4, -.05, 30 if u == 31 else 70, 1.0, u); place('outdoor_table_chair_set_01', 56, 7, 10.5, 50, 1.05, u)
+def snow_mat(name='snow'):
+    m, t, b = nodes(name); N, L = t.nodes, t.links; b.inputs['Base Color'].default_value = (.83, .86, .91, 1); b.inputs['Roughness'].default_value = .62; b.inputs['Subsurface Weight'].default_value = .0
+    g = N.new('ShaderNodeNewGeometry'); a = N.new('ShaderNodeTexNoise'); a.inputs['Scale'].default_value = .35; a.inputs['Detail'].default_value = 9; a.inputs['Roughness'].default_value = .62; L.new(g.outputs['Position'], a.inputs[0]); bp = N.new('ShaderNodeBump'); bp.inputs['Distance'].default_value = .5; bp.inputs['Strength'].default_value = .55; L.new(a.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], b.inputs['Normal']); return m
+def town_mat(name, wall, floor_h, bay, lit, haze, warm=(1, .66, .33), power=1):
+    """walls with window grids, some lit; snow on anything that faces up; aerial haze with distance"""
+    m, t, b = nodes(name); N, L = t.nodes, t.links; g = N.new('ShaderNodeNewGeometry'); oi = N.new('ShaderNodeObjectInfo')
+    def math_(op, a, b_=None):
+        n = N.new('ShaderNodeMath'); n.operation = op
+        for k, v in enumerate((a, b_)):
+            if v is None: continue
+            if isinstance(v, (int, float)): n.inputs[k].default_value = v
+            else: L.new(v, n.inputs[k])
+        return n.outputs[0]
+    p = N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Position'], p.inputs[0]); nn = N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['True Normal'], nn.inputs[0])
+    along = math_('ADD', math_('MULTIPLY', p.outputs[0], nn.outputs[1]), math_('MULTIPLY', p.outputs[1], math_('MULTIPLY', nn.outputs[0], -1)))
+    u_, v_ = math_('DIVIDE', math_('ADD', along, 90000), bay), math_('DIVIDE', math_('ADD', p.outputs[2], 5000), floor_h); fu, fv = math_('FRACT', u_), math_('FRACT', v_)
+    lo, hi = (.12, .88) if floor_h > 10.5 else (.32, .68); win = math_('MULTIPLY', math_('MULTIPLY', math_('GREATER_THAN', fu, lo), math_('LESS_THAN', fu, hi)), math_('MULTIPLY', math_('GREATER_THAN', fv, .3), math_('LESS_THAN', fv, .78)))
+    side = math_('LESS_THAN', math_('ABSOLUTE', nn.outputs[2]), .25); win = math_('MULTIPLY', win, side)
+    cv = N.new('ShaderNodeCombineXYZ'); L.new(math_('FLOOR', u_), cv.inputs[0]); L.new(math_('FLOOR', v_), cv.inputs[1]); L.new(math_('MULTIPLY', oi.outputs['Random'], 977), cv.inputs[2]); wn = N.new('ShaderNodeTexWhiteNoise'); L.new(cv.outputs[0], wn.inputs[0]); on = math_('MULTIPLY', win, math_('LESS_THAN', wn.outputs[0], lit))
+    ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'CONSTANT'; el = ramp.color_ramp.elements
+    for k, c in enumerate(wall):
+        if k > 1: el.new(k / len(wall))
+        el[k].position = k / len(wall); el[k].color = (*c, 1)
+    L.new(oi.outputs['Random'], ramp.inputs[0])
+    def mixc(f, a, c):
+        x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; (L.new(f, x.inputs[0]) if not isinstance(f, (int, float)) else setattr(x.inputs[0], 'default_value', f))
+        for k, v in ((6, a), (7, c)):
+            if isinstance(v, tuple): x.inputs[k].default_value = (*v, 1)
+            else: L.new(v, x.inputs[k])
+        return x.outputs[2]
+    col = mixc(win, ramp.outputs[0], (.035, .045, .06)); col = mixc(math_('GREATER_THAN', nn.outputs[2], .3), col, (.82, .85, .9)); L.new(col, b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = .5; b.inputs['Emission Color'].default_value = (*warm, 1); L.new(math_('MULTIPLY', on, math_('MULTIPLY', power, math_('ADD', .25, math_('MULTIPLY', wn.outputs[0], 6)))), b.inputs['Emission Strength'])
+    if haze:
+        e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*HAZE, 1); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = haze; L.new(b.outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N['Material Output'].inputs[0])
+    return m
+def aspen(seed):
+    """a leafless aspen, about 32 ft, grown branch by branch down to the twigs"""
+    rg = random.Random(seed); V, F = [], []
+    def limb(p, d, L, r0, depth):
+        n = max(2, 7 - depth * 1); k = 7 if depth == 0 else 4 if depth < 3 else 3; ring = []; q = Vector(p); d = Vector(d).normalized(); kids = []
+        for i in range(n + 1):
+            t = i / n; r = r0 * (1 - .82 * t); a = d.orthogonal().normalized(); b = d.cross(a); b0 = len(V); V.extend(tuple(q + (a * math.cos(6.2832 * j / k) + b * math.sin(6.2832 * j / k)) * r) for j in range(k)); ring.append(b0)
+            if i: F.extend((ring[-2] + j, ring[-2] + (j + 1) % k, b0 + (j + 1) % k, b0 + j) for j in range(k))
+            kids.append((q.copy(), d.copy(), r, t)); d = (d + Vector((rg.gauss(0, .07 + .05 * depth), rg.gauss(0, .07 + .05 * depth), .05 + .03 * depth))).normalized(); q = q + d * (L / n)
+        if depth >= 4: return
+        for _ in range((26, 7, 5, 4)[depth]):
+            t = rg.uniform(.22 if depth == 0 else .2, 1); i = min(n - 1, int(t * n)); p0, d0, r_, _t = kids[i]; p1 = kids[i + 1][0]; pos = p0.lerp(p1, t * n - i); az = rg.uniform(0, 6.2832); a = d0.orthogonal().normalized(); b = d0.cross(a); sp = rg.uniform(.55, 1.0); nd = d0 * math.cos(sp) + (a * math.cos(az) + b * math.sin(az)) * math.sin(sp)
+            limb(pos, nd, L * rg.uniform(.26, .42) * (1.15 - .6 * t if depth == 0 else 1), max(.008, r_ * .5), depth + 1)
+    limb((0, 0, 0), (0, 0, 1), rg.uniform(28, 34), .42, 0); me = bpy.data.meshes.new('aspen'); me.from_pydata(V, [], F); me.materials.append(M['bark']); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); return me
+HAZE = (.2, .22, .32); AZ = math.radians(244); FW = (math.sin(AZ), math.cos(AZ)); RT = (-FW[1], FW[0]) if 0 else (math.sin(AZ + R90), math.cos(AZ + R90))
+def far_snow():
+    m, t, b = nodes('far'); N, L = t.nodes, t.links; g = N.new('ShaderNodeNewGeometry'); a = N.new('ShaderNodeTexNoise'); a.inputs['Scale'].default_value = .012; a.inputs['Detail'].default_value = 10; a.inputs['Roughness'].default_value = .75; L.new(g.outputs['Position'], a.inputs[0]); c = N.new('ShaderNodeValToRGB'); c.color_ramp.elements[0].position = .47; c.color_ramp.elements[0].color = (.05, .055, .06, 1); c.color_ramp.elements[1].position = .56; c.color_ramp.elements[1].color = (.55, .59, .66, 1); L.new(a.outputs[0], c.inputs[0]); L.new(c.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 1; return m
 def yard():
-    V, F, nx, ny = [], [], 70, 80
-    for i in range(nx):
-        for j in range(ny):
-            x, y = -70 + i * 3.2, -128 + j * 3.24; t = min(1, max(0, (50 - x) / 46)); t = t * t * (3 - 2 * t); z = -3 + 10.5 * t * (1 if abs(y) > 24 or x < -3 else .0); V.append((x, y, z))
-    for i in range(nx - 1):
-        for j in range(ny - 1): a = i * ny + j; F.append((a, a + ny, a + ny + 1, a + 1))
-    mesh('ground', V, F, M['grass'], smooth=True)
-    gz = lambda x, y: -3 + 10.5 * (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (50 - x) / 46))) * (1 if abs(y) > 24 or x < -3 else 0)
-    # lawn: modelled blades in repeating patches, dense along the camera path
-    m, t, bs = nodes('blade'); oi = t.nodes.new('ShaderNodeNewGeometry'); cr = t.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (.045, .095, .018, 1); cr.color_ramp.elements[1].color = (.17, .25, .055, 1); t.links.new(oi.outputs['Random Per Island'], cr.inputs[0]); t.links.new(cr.outputs[0], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = .6; bs.inputs['Transmission Weight'].default_value = .0; bs.inputs['Subsurface Weight'].default_value = .0
-    m2 = m.copy(); r2 = [n for n in m2.node_tree.nodes if n.type == 'VALTORGB'][0].color_ramp.elements; r2[0].color = (.09, .12, .035, 1); r2[1].color = (.34, .29, .13, 1)
-    patches = []
-    for p in range(5):
-        V, F = [], []
-        for i in range(9000):
-            x, y, a = random.uniform(-2.1, 2.1), random.uniform(-2.1, 2.1), random.uniform(0, 6.283); h = random.uniform(.1, .27); w = random.uniform(.007, .013); lx, ly = random.uniform(-.12, .12), random.uniform(-.12, .12); c, d = math.cos(a) * w, math.sin(a) * w; n = len(V)
-            V += [(x - c, y - d, 0), (x + c, y + d, 0), (x + c * .8 + lx * .35, y + d * .8 + ly * .35, h * .6), (x - c * .8 + lx * .35, y - d * .8 + ly * .35, h * .6), (x + lx, y + ly, h)]; F += [(n, n + 1, n + 2, n + 3), (n + 3, n + 2, n + 4)]
-        me = bpy.data.meshes.new('patch'); me.from_pydata(V, [], F); me.materials.append(m); patches.append(me)
-    for i in range(15):
-        for j in range(24):
-            o = bpy.data.objects.new('lawn', random.choice(patches)); o.location = (65.3 + i * 4, -46 + j * 4, -3.03); o.rotation_euler.z = random.choice((0, R90, 2 * R90, 3 * R90)); COL.objects.link(o)
-    for x, y, sc, p in [(44, 38, 1.15, 0), (34, 47, 1.35, 1), (52, 50, 1.0, 2), (22, 40, 1.5, 0), (40, 60, 1.4, 0), (10, 50, 1.6, 1), (46, -42, 1.2, 0), (34, -50, 1.4, 1), (54, -53, 1.05, 2), (22, -43, 1.5, 0), (42, -64, 1.45, 0), (8, -52, 1.7, 1), (-22, 34, 1.9, 0), (-26, 18, 2.1, 1), (-23, 3, 1.95, 0), (-27, -13, 2.1, 0), (-22, -30, 1.9, 1), (66, 66, 1.1, 0), (68, -70, 1.15, 0), (20, 72, 1.7, 0), (20, -78, 1.8, 0), (56, 78, 1.4, 1), (-14, 10, 2.3, 0), (-16, -6, 2.4, 1), (-12, -20, 2.2, 0), (-12, 26, 2.3, 1), (-30, 44, 2.2, 0), (-30, -44, 2.3, 1), (30, 70, 1.6, 2), (32, -74, 1.7, 0), (50, -84, 1.5, 1)]: place('fir_sapling_medium', x, y, gz(x, y) - .3, random.uniform(0, 360), sc, pick=FIR[p])
-    # planting bed under the decks: ornamental grasses in dark gravel
-    og = []
-    for p in range(4):
-        V, F = [], []
-        for i in range(420):
-            a = random.uniform(0, 6.283); L = random.uniform(1.3, 2.5); sp = random.uniform(.15, .95) * L * .55; bx, by = random.gauss(0, .13), random.gauss(0, .13); w = .012; px, py = -math.sin(a) * w, math.cos(a) * w; n = len(V)
-            for q in range(5): t_ = q / 4; rr = sp * t_ ** 1.7; zz = L * (t_ - .28 * t_ ** 3 * (sp / L) * 2.2); ww = 1 - t_ * .85; V += [(bx + math.cos(a) * rr - px * ww, by + math.sin(a) * rr - py * ww, zz), (bx + math.cos(a) * rr + px * ww, by + math.sin(a) * rr + py * ww, zz)]
-            F += [(n + 2 * q, n + 2 * q + 1, n + 2 * q + 3, n + 2 * q + 2) for q in range(4)]
-        me = bpy.data.meshes.new('og'); me.from_pydata(V, [], F); me.materials.append(m2); og.append(me)
+    """The real setting: City of Calgary 3D buildings, real Rockies elevation, looking south-west over downtown."""
+    import numpy as np
+    G = os.environ['GEO']; city = json.load(open(f'{G}/city.json')); PX, PY = city['P']; G0 = 1073.0; sn = snow_mat(); M['snow'] = sn
+    def loc(x, y): dx, dy = x - PX, y - PY; return -(dx * FW[0] + dy * FW[1]) * FT, (dx * RT[0] + dy * RT[1]) * FT
+    zz = lambda e: (e - G0) * FT + 7.0
+    pts = []
+    def put(b, mat, base):
+        P = [(*loc(v[0], v[1]), zz(v[2])) for v in b['v']]; n = len(P); V = P + [(x, y, base) for x, y, _ in P]; F = [tuple(t) for t in b['t']] + [tuple(q) for q in b['q']] + [(a, c, c + n, a + n) for a, c in b['e']]
+        me = bpy.data.meshes.new('b'); me.from_pydata(V, [], F); me.materials.append(mat)
+        import bmesh; bm = bmesh.new(); bm.from_mesh(me); [f.normal_flip() for f in bm.faces if f.normal.z < -.05]; bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new('b', me); COL.objects.link(o)
+    hm = town_mat('homes', [(.42, .4, .37), (.22, .25, .28), (.5, .46, .4), (.3, .2, .15), (.62, .6, .57), (.25, .3, .27)], 9.5, 12, .34, .03, (1, .62, .3), .9); tm = town_mat('towers', [(.07, .09, .13), (.17, .15, .14), (.05, .07, .1), (.2, .19, .19), (.09, .11, .15)], 13, 6.5, .2, .2, (1, .72, .42), 1.1)
+    keep = []
+    for b in city['houses']:
+        x, y = loc(b['v'][0][0], b['v'][0][1]); 
+        if b['h'] > 30 or b['h'] < 2.2: continue
+        pts.append((x, y, zz(b['g'])))
+        if x > -170 and abs(y) < 420 or math.hypot(x - 30, y) < 240: continue
+        keep.append((x, y)); put(b, hm, zz(b['g']) - 6)
+    for b in city['towers']: put(b, tm, zz(b['g']) - 20)
+    A = np.array(pts)
+    def gz(x, y):
+        d = (A[:, 0] - x) ** 2 + (A[:, 1] - y) ** 2; w = 1 / (d + 900) ** 1.5; far = float((A[:, 2] * w).sum() / w.sum()) - .5; t = smooth(4, 50, x); near = 7.5 * (1 - t) - 3 * t if abs(y) > 27 or x < -4 else -3.4
+        return near + (far - near) * smooth(75 if x > 0 else 48, 200 if x > 0 else 150, math.hypot(x - 45, y))
+    def grid(xs, ys, name):
+        V = [(x, y, gz(x, y)) for x in xs for y in ys]; n = len(ys); return mesh(name, V, [(a * n + b, a * n + n + b, a * n + n + b + 1, a * n + b + 1) for a in range(len(xs) - 1) for b in range(n - 1)], sn, smooth=True)
+    grid(np.linspace(-190, 260, 120), np.linspace(-190, 190, 110), 'g1')
+    V, F = [], []; ring = [(-190, -190, 260, 190), (-9000, -6000, 700, 6000)]
+    xs, ys = np.concatenate([np.linspace(-9000, -190, 60), np.linspace(-150, 260, 12), np.linspace(300, 700, 6)]), np.concatenate([np.linspace(-6000, -190, 40), np.linspace(-150, 150, 9), np.linspace(190, 6000, 40)]); n = len(ys); o = grid(xs, ys, 'g2'); o.location.z = -.35; o.data.materials.clear(); o.data.materials.append(far_snow())
+    me = o.data; import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm, geom=[f for f in bm.faces if -185 < f.calc_center_median().x < 255 and abs(f.calc_center_median().y) < 185], context='FACES'); bm.to_mesh(me); bm.free()
+    # Rockies: real elevation, earth curvature included, height x2.5 as a long lens would show it
+    Z = 9; imgs = {}; lat0, lon0 = 51.0561, -114.0333; X0, X1, Y0, Y1 = 90, 93, 169, 173; big = np.zeros(((Y1 - Y0 + 1) * 256, (X1 - X0 + 1) * 256))
+    for tx in range(X0, X1 + 1):
+        for ty in range(Y0, Y1 + 1):
+            im = bpy.data.images.load(f'{G}/{Z}_{tx}_{ty}.png'); im.colorspace_settings.name = 'Non-Color'; a = np.empty(256 * 256 * 4, dtype=np.float32); im.pixels.foreach_get(a); a = np.round(a.reshape(256, 256, 4)[::-1] * 255); big[(ty - Y0) * 256:(ty - Y0 + 1) * 256, (tx - X0) * 256:(tx - X0 + 1) * 256] = a[:, :, 0] * 256 + a[:, :, 1] + a[:, :, 2] / 256 - 32768
+    st = 1; big = big[::st, ::st]; R_, C_ = np.mgrid[0:big.shape[0], 0:big.shape[1]]; n2 = 256 * 2 ** Z; lon = ((X0 * 256 + C_ * st) / n2) * 360 - 180; lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (Y0 * 256 + R_ * st) / n2)))); ex = (lon - lon0) * 111320 * math.cos(math.radians(lat0)); ny = (lat - lat0) * 111240
+    fx, ry = -(ex * FW[0] + ny * FW[1]), ex * RT[0] + ny * RT[1]; dist = np.hypot(ex, ny); el = (big - 1073 - dist ** 2 / (2 * 7.44e6)) * 2.5; ok = (fx < -32000) & (np.abs(ry) < -fx * .95); idx = np.arange(big.size).reshape(big.shape)
+    P = np.stack([fx * FT, ry * FT, el * FT], -1).reshape(-1, 3); q = ok[:-1, :-1] & ok[1:, 1:] & ok[1:, :-1] & ok[:-1, 1:]; F = np.stack([idx[:-1, :-1][q], idx[1:, :-1][q], idx[1:, 1:][q], idx[:-1, 1:][q]], -1)
+    m, t, b = nodes('rock'); N, L = t.nodes, t.links; gm = N.new('ShaderNodeNewGeometry'); s1 = N.new('ShaderNodeSeparateXYZ'); L.new(gm.outputs['Position'], s1.inputs[0]); s2 = N.new('ShaderNodeSeparateXYZ'); L.new(gm.outputs['Normal'], s2.inputs[0])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs[1].default_value = .55; mr.inputs[2].default_value = .82; L.new(s2.outputs[2], mr.inputs[0]); mr2 = N.new('ShaderNodeMapRange'); mr2.inputs[1].default_value = -1500; mr2.inputs[2].default_value = 4200; L.new(s1.outputs[2], mr2.inputs[0]); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L.new(mr.outputs[0], mu.inputs[0]); L.new(mr2.outputs[0], mu.inputs[1])
+    cr = N.new('ShaderNodeMix'); cr.data_type = 'RGBA'; cr.inputs[6].default_value = (.045, .06, .085, 1); cr.inputs[7].default_value = (.85, .87, .93, 1); L.new(mu.outputs[0], cr.inputs[0]); L.new(cr.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 1
+    e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (.2, .23, .36, 1); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .3; L.new(b.outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N['Material Output'].inputs[0])
+    mesh('rockies', P.tolist(), F.tolist(), m)
+    # trees: spruce with snow on the boughs, bare poplars
+    fir = [asset('fir_sapling_medium', p) for p in FIR]; aspens = [aspen(k) for k in range(5)]
+    for c in fir:
+        for mt in {sl.material for o in c.objects for sl in o.material_slots if sl.material}:
+            t = mt.node_tree; bs = [n for n in t.nodes if n.type == 'BSDF_PRINCIPLED']
+            if not bs or mt.get('snowed'): continue
+            mt['snowed'] = 1; i_ = bs[0].inputs['Base Color']; g = t.nodes.new('ShaderNodeNewGeometry'); sx = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(g.outputs['Normal'], sx.inputs[0]); k = t.nodes.new('ShaderNodeMapRange'); k.inputs[1].default_value = .35; k.inputs[2].default_value = .85; k.inputs[4].default_value = .75; t.links.new(sx.outputs[2], k.inputs[0]); x = t.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.inputs[7].default_value = (.85, .88, .93, 1); t.links.new(k.outputs[0], x.inputs[0]); 
+            if i_.links: t.links.new(i_.links[0].from_socket, x.inputs[6])
+            t.links.new(x.outputs[2], i_)
+    KA = np.array(keep)
+    def tree(x, y, kind, sc):
+        if kind == 3: o = bpy.data.objects.new('aspen', random.choice(aspens)); o.location = (x, y, gz(x, y) - .3); o.rotation_euler.z = random.uniform(0, 6.28); o.scale = [sc * random.uniform(.85, 1.1)] * 3; COL.objects.link(o); return
+        a0, tall, z0 = random.uniform(0, 6.28), random.uniform(1, 1.25), gz(x, y) - .4
+        for k in range(3 if x > -250 else 1): e = bpy.data.objects.new('t', None); e.instance_type = 'COLLECTION'; e.instance_collection = fir[kind]; e.location = (x, y, z0); e.rotation_euler.z = a0 + k * 2.1; e.scale = [sc * FT * .82, sc * FT * .82, sc * FT * tall * (1 - .06 * k)]; COL.objects.link(e)
+    for x, y, k, sc in [(40, 41, 0, 1.0), (28, 50, 1, 1.25), (50, 54, 3, .85), (38, -44, 1, 1.05), (24, -52, 0, 1.3), (54, -52, 3, .9), (72, 62, 3, .8), (78, -66, 0, .9), (30, 72, 0, 1.2), (12, 60, 2, 1.4), (46, 86, 1, 1.1), (8, 84, 0, 1.4), (60, 104, 3, 1), (26, -72, 1, 1.2), (6, -66, 0, 1.4), (48, -88, 2, 1.3), (14, -94, 1, 1.3), (64, -110, 3, 1), (90, 96, 0, 1.1), (100, -100, 1, 1.1), (-14, 34, 3, 1.0), (-18, -38, 3, 1.05)]: tree(x, y, k, sc)
+    n = 0
+    while n < 420:
+        x, y = random.uniform(-1500, 240), random.uniform(-900, 900)
+        if (x > -60 and abs(y) < 75) or np.min((KA[:, 0] - x) ** 2 + (KA[:, 1] - y) ** 2) < 26 ** 2: continue
+        tree(x, y, random.choice((0, 1, 2, 3, 3, 3)), random.uniform(.75, 1.35)); n += 1
+    # snow where it would settle
     for u, (s, dx) in UNITS.items():
-        box(62.75, 66.2, .1, 26.3, -3.1, -2.93, 'conc', u); box(66.2, 66.4, .1, 26.3, -3.1, -2.85, 'black', u)
-        for i in range(17): o = bpy.data.objects.new('og', og[i % 4]); o.location = (64.4 + random.uniform(-.6, .6) + dx, s * (1.2 + i * 1.52), -2.95); o.rotation_euler.z = random.uniform(0, 6); o.scale = [random.uniform(.8, 1.15)] * 3; COL.objects.link(o)
+        box(-6, 65.4, 0, 27.9, 21, 21.55, sn, u, .2); box(9.8, 48.2, 1.8, 24.2, 22.2, 22.75, sn, u, .2); box(62.44, 62.68, 1.1, 25.2, 13.72, 13.86, sn, u, .05); box(62.44, 62.68, 1.1, 25.2, 3.27, 3.41, sn, u, .05); box(61.2, 62.4, .4, 25.9, 10.5, 10.72, sn, u, .1); box(61.0, 62.6, 1.2, 14.6, -.05, .12, sn, u, .08); box(58.7, 62.6, 15.6, 25.2, -.05, .14, sn, u, .08)
 
 GRASS, FIR, SHRUB = json.loads(os.environ.get('PICKS', '[[null],[null,null,null],[null]]'))
 for u in UNITS: lower(u)
 C = S.render; C.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 7; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transparent_max_bounces = 16; cy.transmission_bounces = 3; cy.sample_clamp_indirect = 6; cy.caustics_reflective = cy.caustics_refractive = False
 C.use_persistent_data = True; C.resolution_x = WID; C.resolution_y = WID * 9 // 16; C.image_settings.file_format = 'PNG'; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'
-cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); COL.objects.link(cam); S.camera = cam; cam.data.sensor_width = 36; cam.data.clip_end = 2000; cam.data.clip_start = .05
+cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); COL.objects.link(cam); S.camera = cam; cam.data.sensor_width = 36; cam.data.clip_end = 900000; cam.data.clip_start = .05
 W = bpy.data.worlds.new('w'); S.world = W; W.use_nodes = True; wt = W.node_tree; bg = wt.nodes['Background']
-smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (x - a) / (b - a))))
+_unused = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (x - a) / (b - a))))
 def aim(p, t, lens, roll=0):
     cam.location = p; q = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y'); cam.rotation_euler = q.to_euler(); cam.data.lens = lens
 def spline(P, k):
@@ -275,11 +360,11 @@ if MODE == 'ext':
     for u in UNITS: shell(u)
     yard()
     e = wt.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(f"{PH}/hdr/{os.environ.get('HDR', 'rosendal_park_sunset_puresky')}.hdr"); m = wt.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value[2] = math.radians(float(os.environ.get('SUN', 0))); t = wt.nodes.new('ShaderNodeTexCoord'); wt.links.new(t.outputs['Generated'], m.inputs[0]); wt.links.new(m.outputs[0], e.inputs[0]); wt.links.new(e.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = float(os.environ.get('SKY', .6))
-    N = 80
-    POS = [(112, -20, 2.6), (99, -9, 2.7), (84, 2, 3.4), (71, 7.2, 5), (58, 7.7, 5.2), (46, 7.4, 5.1), (36, 7.2, 5), (30, 7.4, 4.9)]; TGT = [(52, 1, 7.6), (52, 2, 7.6), (50, 5, 7), (44, 7.4, 5.4), (32, 7, 4.5), (22, 6.8, 4.3), (14, 6.4, 4.3), (12, 6.2, 4.3)]
-    def frame(f): k = f / (N - 1); aim(spline(POS, k), spline(TGT, k), 24 + 1.5 * smooth(0, .3, k) - 4 * smooth(.4, .7, k)); S.view_settings.exposure = float(os.environ.get('EV', 0)) - .75 * smooth(.42, .66, k)
+    N = 64
+    POS = [(232, -30, 47), (188, -24, 37), (134, -10, 19), (92, 3, 7.5), (71, 7.2, 5), (58, 7.7, 5.2), (46, 7.4, 5.1), (36, 7.2, 5), (30, 7.4, 4.9)]; TGT = [(20, 2, 30), (30, 0, 18), (46, 0, 9.5), (50, 5, 7), (44, 7.4, 5.4), (32, 7, 4.5), (22, 6.8, 4.3), (14, 6.4, 4.3), (12, 6.2, 4.3)]
+    def frame(f): k = f / (N - 1); aim(spline(POS, k), spline(TGT, k), 38 - 13 * smooth(.05, .42, k) - 3.5 * smooth(.45, .72, k)); S.view_settings.exposure = float(os.environ.get('EV', 0)) + .3 * smooth(.42, .66, k)
 else:
-    N = 60; bg.inputs[0].default_value = (1, .98, .95, 1); bg.inputs[1].default_value = .55
+    N = 48; bg.inputs[0].default_value = (1, .98, .95, 1); bg.inputs[1].default_value = .55
     box(-400, 400, -400, 400, -.6, -.35, 'paper'); l = bpy.data.lights.new('sun', 'SUN'); l.energy = 3.2; l.angle = .05; l.color = (1, .93, .84); o = bpy.data.objects.new('sun', l); o.rotation_euler = (math.radians(42), math.radians(12), math.radians(-35)); COL.objects.link(o)
     for u in UNITS:
         box(51.1, 62.7, 0, 14.6, -.35, -.05, 'deck', u); box(54.9, 62.7, 14.5, 20.3, -.35, -.05, 'deck', u); box(58.6, 62.7, 20.3, 26, -.35, -.05, 'deck', u); [box(55, 58.6, 20.4 + i * .95, 21.3 + i * .95, -.35, -.12 - i * .04, 'deck', u) for i in range(6)]
