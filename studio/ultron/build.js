@@ -18,12 +18,12 @@ function html(one) {
   const poster = data.main[0];
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${e(c.name)}</title><meta name="description" content="${e(c.description)}">${c.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}
+<title>${e(c.name)}</title><meta name="claude:search" content="Property and builder website with a full-screen rendered film that plays as you scroll. ${e(c.description)}"><meta name="description" content="${e(c.description)}">${c.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>:root{--a:${c.accent};--on:${lum > .19 ? '#14120f' : '#fff'}}
 ${fs.readFileSync(at('page.css'), 'utf8')}</style></head><body>
 <header><b>${e(c.name)}</b><a class="btn" href="${tel ? 'tel:' + tel : '#contact'}">${tel ? e(c.phone) : e(c.cta)}</a></header>
-<main><section class="film" id="film" style="--h:${Math.max(500, c.chapters.length * 170)}vh"><div class="stick"><img class="poster" src="${poster}" alt="${e(c.description)}"><canvas aria-hidden="true"></canvas><div class="shade"></div>
+<main><section class="film" id="film" style="--h:${main.f.length < 2 ? 130 : Math.max(500, c.chapters.length * 170)}vh"><div class="stick"><img class="poster" src="${poster}" alt="${e(c.description)}"><canvas aria-hidden="true"></canvas><div class="shade"></div>
 ${each(c.chapters, (h, i) => `<div class="ch" data-a="${+h.at[0]}" data-b="${+h.at[1]}">${i ? `<h2>${e(h.title)}</h2>` : `<h1>${e(h.title)}</h1>`}<p>${e(h.text)}</p>${h.cta ? `<a class="btn" href="#contact">${e(c.cta)}</a>` : ''}</div>`)}</div></section>
 ${c.facts ? `<section class="facts"><dl>${each(c.facts, f => `<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`)}</dl></section>` : ''}
 ${plan ? `<section class="film plan" id="plan" style="--h:380vh"><div class="stick"><canvas aria-hidden="true"></canvas><div class="labels"></div><div class="intro"><h2>${e(c.plan.title)}</h2><p>${e(c.plan.text)}</p></div></div></section>
