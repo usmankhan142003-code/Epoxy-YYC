@@ -1,0 +1,18 @@
+/* Ledger: quiet and exact. Lawyers, accountants, consultants, clinics, architects. */
+:root{--body:"Instrument Sans",Arial,sans-serif;--head:Newsreader,Georgia,serif;--ink:#17201d}
+h1,h2,.logo,.price,.big,.proof b{font-weight:450;letter-spacing:-.02em}h3{font-family:var(--head);font-weight:500;font-size:27px}
+.top{border-bottom:1px solid var(--ink)}.logo{font-size:28px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,80px);padding:clamp(36px,5.5vw,84px) var(--side);align-items:end}
+h1{font-size:clamp(42px,6.2vw,90px);line-height:.98}.copy p{font-size:19px;margin-top:28px;max-width:46ch}
+.pic{align-self:stretch;display:grid}.pic img{width:100%;height:100%;min-height:clamp(300px,42vw,560px)}
+.nophoto .pic{background:var(--accent);color:var(--on);padding:clamp(24px,3vw,40px);align-items:end;min-height:clamp(0px,34vw,440px)}.card div{padding:16px 0}.card dd{font:400 24px/1.25 var(--head)}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin-inline:var(--side);border-block:1px solid var(--ink)}
+.proof li{padding:24px 24px 24px 0}.proof b{display:block;font-size:clamp(38px,4.4vw,60px);color:var(--accent-text)}
+.est{border-bottom:1px solid var(--ink)}.chips button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.services article{display:grid;grid-template-columns:1fr 1.3fr;gap:12px clamp(20px,4vw,60px);align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.services article:last-child{border-bottom:1px solid var(--line)}.services article>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:baseline}
+.services article:has(img)>div{display:block;grid-column:auto}.services img{width:100%;aspect-ratio:16/9;order:2}.services h3{font-size:clamp(26px,3vw,38px)}.services article:has(img) p{margin-top:10px}
+.ba,.process{background:var(--soft)}
+.work .grid{display:flex;flex-wrap:wrap;gap:16px}.work img{flex:1 1 30%;min-width:min(240px,45%);height:clamp(200px,30vw,400px);border-radius:var(--r)}
+.quote{background:var(--deep);color:#fff}footer{border-top:1px solid var(--ink)}
+@media(max-width:700px){.hero,.services article,.services article>div{grid-template-columns:1fr}.services img{order:-1}.nophoto .pic{min-height:0}}
