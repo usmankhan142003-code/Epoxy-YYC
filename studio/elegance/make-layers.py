@@ -1,70 +1,68 @@
-# Build aligned finish layers: each option = its picture cut to the area that finish owns.
-import numpy as np, sys, os, json
-from PIL import Image, ImageFilter
-from concurrent.futures import ProcessPoolExecutor
-W,H=1920,1080
-G='gen/'; O='/home/user/Epoxy-YYC/studio/elegance/img/'
-os.makedirs(O,exist_ok=True)
-ld=lambda n:np.asarray(Image.open(G+n+'.png').convert('RGB').resize((W,H),Image.LANCZOS)).astype(np.float32)
-def clean(m,close,blur,opn=3):
-    im=Image.fromarray((m*255).astype(np.uint8))
-    if opn: im=im.filter(ImageFilter.MinFilter(opn)).filter(ImageFilter.MaxFilter(opn))
-    im=im.filter(ImageFilter.MaxFilter(close)).filter(ImageFilter.MinFilter(close))
-    return np.asarray(im).astype(np.float32)/255
+# Cuts each finish picture down to just the part it changes, lined up to the base photo.
+# python make-layers.py <folder with the full pictures>
+import numpy as np, sys, json, cv2
 from scipy import ndimage as nd
-def fill(m,maxpx,keep=400):
-    b=m>.5
-    lab,n=nd.label(~b); sz=nd.sum(~b,lab,range(1,n+1)); b|=np.isin(lab,[i+1 for i,v in enumerate(sz) if v<maxpx])
-    lab,n=nd.label(b); sz=nd.sum(b,lab,range(1,n+1)); b&=~np.isin(lab,[i+1 for i,v in enumerate(sz) if v<keep])
-    return b.astype(np.float32)
-soft=lambda m,b:np.asarray(Image.fromarray((np.clip(m,0,1)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(b))).astype(np.float32)/255
-d=lambda a,b:np.abs(a-b).max(2)
-ROOMS={'k':('kitchen0',{'cab':['black','green','cream'],'stone':['black','gold','sand'],'floor':['dark','herr','nat'],'metal':['black','brass','gold']}),
- 'l':('living',{'cab':['black','green','cream'],'fire':['steel','brick','trav'],'floor':['dark','herr','nat']}),
- 'b':('bath',{'cab':['black','green','cream'],'tile':['char','green','trav'],'metal':['black','brass','gold']})}
+from PIL import Image
+from concurrent.futures import ProcessPoolExecutor
+cv2.setNumThreads(1); W,H=1920,1080; G=sys.argv[1]+'/'; O=__file__.rsplit('/',1)[0]+'/img/'
+ROOMS={'k':('K',{'cab':['black','green','cream'],'stone':['black','gold','sand'],'floor':['dark','herr'],'metal':['black']}),
+ 'l':('L',{'fire':['steel','brick','trav'],'floor':['dark','herr']}),
+ 'b':('E',{'cab':['black','green','cream'],'tile':['char','green','trav'],'metal':['black']})}
+ld=lambda n:np.asarray(Image.open(G+n+'.png').convert('RGB').resize((W,H),Image.LANCZOS)).astype(np.float32)
+gr=lambda a:cv2.resize(cv2.cvtColor(a.clip(0,255).astype(np.uint8),cv2.COLOR_RGB2GRAY),(960,540)).astype(np.float32)
+def edges(a): g=cv2.GaussianBlur(gr(a),(0,0),1.5); return np.hypot(cv2.Sobel(g,5,1,0),cv2.Sobel(g,5,0,1)).clip(0,120)
+def align(a,b):
+    M=np.eye(2,3,dtype=np.float32)
+    try: _,M=cv2.findTransformECC(edges(b),edges(a),M,cv2.MOTION_AFFINE,(3,120,1e-6),None,5)
+    except cv2.error: return a,0
+    S=np.diag([2,2,1.]).astype(np.float32); F=(S@np.vstack([M,[0,0,1]])@np.linalg.inv(S))[:2].astype(np.float32)
+    c=np.array([[0,0,1],[W,H,1]]).T; mv=np.abs(F@c-c[:2]).max()
+    return cv2.warpAffine(a,F,(W,H),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE),mv
+def fill(b,hole,keep):
+    for inv,lim in((True,hole),(False,keep)):
+        q=~b if inv else b; lab,n=nd.label(q); sz=np.bincount(lab.ravel()); sm=sz<lim; sm[0]=False; s=sm[lab]; b=b|s if inv else b&~s
+    return b
 def room(r):
-    bn,els=ROOMS[r]; base=ld(bn); V={e:{o:ld(f'{r}_{e}_{o}') for o in os_} for e,os_ in els.items()}
-    M={}
-    for e in els:
-        k=os_=els[e]
-        if e=='metal':
-            m=np.maximum(d(V[e]['black'],base)>62, 0).astype(np.float32); M[e]=fill(clean(m,3,1,0),6,14)
+    bn,els=ROOMS[r]; base=ld(bn); V={}; M={}; info=[]
+    for e,os_ in els.items():
+        for o in os_: V[e,o],mv=align(ld(f'{bn}_{e}_{o}'),base); info.append(f'{e}_{o}:{mv:.1f}')
+        # tone-match on the untouched area, then difference
+        D=[]
+        for o in os_:
+            d=np.abs(V[e,o]-base).max(2); q=d<18; V[e,o]=V[e,o]+(base[q]-V[e,o][q]).mean(0); D.append(cv2.GaussianBlur(np.abs(V[e,o]-base).max(2),(0,0),1.1))
+        if e=='metal': M[e]=fill(D[0]>34,30,60)
         else:
-            dark=[o for o in ('black','char','steel','dark') if o in V[e]][0]
-            m=(d(V[e][dark],base)>38).astype(np.float32)
-            if e=='tile': m=np.maximum(m,(d(V[e]['green'],base)>45).astype(np.float32))
-            M[e]=clean(m,7,1)
-            if r in 'l': M[e]=fill(M[e],3000)
-            if e=='tile': M[e][950:,780:1140]=1; M[e]=fill(M[e],60)
-    # who wins where areas meet: metal > cabinets > stone/fire > floor/tile
-    if r=='k': M['stone']*=1-M['cab']; M['floor']*=(1-M['cab'])*(1-M['stone'])
-    if r=='l': M['fire']*=1-M['cab']; M['floor']*=(1-M['cab'])*(1-M['fire'])
-    if r=='b': M['tile']*=1-M['cab']
-    st=np.ones((3,3),bool); dl=lambda m,n:nd.binary_dilation(m>.5,st,iterations=n)
-    A=[e for e in els if e!='metal']; orig={e:M[e].copy() for e in A}; Z={}
-    for e in A:
-        o=np.zeros((H,W),bool)
-        for f in A:
-            if f!=e: o|=dl(orig[f],4)
-        Z[e]=o&dl(orig[e],4); M[e]=np.maximum(orig[e],(Z[e]&dl(orig[e],2)).astype(np.float32))
-    meta={}
-    Image.fromarray(base.astype(np.uint8)).save(O+r+'_base.webp',quality=84,method=6)
+            m=(D[0]>30)|(sum(D[1:])/max(1,len(D)-1)>42 if len(D)>1 else False)
+            m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3))); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9)))>0; M[e]=fill(m,2500 if e in('fire','cab','floor') else 700,900)
+    if r=='l': M['fire'][:,:1360]=False; M['floor'][:750]=False
+    if r=='k': M['floor'][:560]=False; M['stone'][:380]=False
+    if r=='b': M['cab'][:,:1150]=False; M['cab'][:640]=False; M['cab']=fill(M['cab'],2500,900)
+    A=[e for e in els if e!='metal']; own=np.zeros((H,W),bool)
+    for e in A: M[e]&=~own; own|=M[e]
+    if 'metal' in M:
+        lum=base.mean(2)/255
+        for o,c in(('black',(34,34,36)),('brass',(186,140,72)),('gold',(226,186,118))):
+            V['metal',o]=np.clip(np.array(c,np.float32)*(np.clip(lum,0,1)[...,None]**1.05)*(1.75 if o!='black' else 1.2),0,255); els['metal']+=[o]*(o not in els['metal'])
+    st=np.ones((3,3),bool); meta={}
+    Image.fromarray(base.clip(0,255).astype(np.uint8)).save(O+r+'_base.webp',quality=86,method=6)
     for e in els:
-        m=soft(M[e],.8); ys,xs=np.where(m>.02); x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
-        meta[e]=[int(x0),int(y0),int(x1-x0),int(y1-y0)]
-        Image.fromarray((M[e]*255).astype(np.uint8)).resize((640,360)).save(f'gen/_m_{r}_{e}.png')
-        if e!='metal':
-            core=nd.binary_erosion(M[e]>.5,iterations=5,border_value=1); idx=nd.distance_transform_edt(~core,return_distances=False,return_indices=True)
-            dist=nd.distance_transform_edt(~core)
-            use=(dist>0)&(dist<14)&Z[e]
-            bak={}
-            for o in els[e]:
-                P=V[e][o].copy(); P[use]=V[e][o][idx[0][use],idx[1][use]]; bak[o]=P
-        else: bak={o:(V[e][o]*(.62 if o=='black' else 1)) for o in els[e]}
+        others=np.zeros((H,W),bool)
+        for f in A:
+            if f!=e and e!='metal': others|=nd.binary_dilation(M[f],st,iterations=3)
+        grow=M[e]|(nd.binary_dilation(M[e],st,iterations=2)&others)
+        a=cv2.GaussianBlur(grow.astype(np.float32),(0,0),.8); ys,xs=np.where(a>.02); x0,x1,y0,y1=int(xs.min()),int(xs.max())+1,int(ys.min()),int(ys.max())+1
+        meta[e]=[x0,y0,x1-x0,y1-y0]
         for o in els[e]:
-            a=np.dstack([bak[o],m*255])[y0:y1,x0:x1].clip(0,255).astype(np.uint8)
-            Image.fromarray(a,'RGBA').save(f'{O}{r}_{e}_{o}.webp',quality=82,method=4)
-    return r,meta
+            P=V[e,o].copy()
+            if e!='metal':
+                core=nd.binary_erosion(M[e],st,iterations=3,border_value=1); idx=nd.distance_transform_edt(~core,return_distances=False,return_indices=True); u=grow&~core&others; P[u]=P[idx[0][u],idx[1][u]]
+            Image.fromarray(np.dstack([P,a*255])[y0:y1,x0:x1].clip(0,255).astype(np.uint8),'RGBA').save(f'{O}{r}_{e}_{o}.webp',quality=84,method=4)
+        # small map used to know which item was tapped
+    hit=np.zeros((108,192),np.uint8)
+    for i,e in enumerate(els): 
+        m=nd.binary_dilation(M[e],st,iterations=8) if e=='metal' else M[e]; hit[cv2.resize(m.astype(np.float32),(192,108),interpolation=cv2.INTER_AREA)>(.25 if e=='metal' else .4)]=i+1
+    meta['hit']=''.join(map(str,hit.ravel())); return r,meta,info
 if __name__=='__main__':
-    with ProcessPoolExecutor(3) as p: meta=dict(p.map(room,ROOMS))
-    json.dump(meta,open(O+'layers.json','w')); print(json.dumps(meta))
+    with ProcessPoolExecutor(3) as p: R=list(p.map(room,ROOMS))
+    json.dump({r:m for r,m,_ in R},open(O+'layers.json','w'))
+    for r,m,i in R: print(r,{k:v for k,v in m.items() if k!='hit'},i)
