@@ -144,32 +144,32 @@ $$('.pic').forEach(p=>{const r=p.dataset.r;
  p.addEventListener('pointercancel',()=>dr=null);
  p.addEventListener('click',ev=>{const mv=dr&&dr.m;dr=null;if(mv)return;const e=ev.target.closest('.pin')?.dataset.pin||hit(r,ev);if(e)tap(e)})});
 /* ---- the film: scenes in walking order. len is scroll distance in screen heights ---- */
-const Z=[{n:'x',len:1.7,f:.27},{n:'f',len:1.6,cut:1,f:.5,t:['Front hall','Open stairs on one side, a glass-walled office on the other.']},{stop:'k',n:'f',at:1,len:1.1,f:.5,t:['Kitchen','Tap the cabinets, stone, floor or faucet to change them.']},{n:'l',len:1.6,f:.45,t:['','']},{stop:'l',n:'l',at:1,len:1.1,f:.8,t:['Living room','Glass doors to the patio. Tap the fireplace or floor.']},
-{n:'m',len:1.6,cut:1,f:.45,t:['Primary bedroom','Vaulted ceiling, and a window facing the yard.']},{stop:'b',n:'e',at:0,len:1.1,cut:1,f:.42,t:['Primary ensuite','Tap the tile, vanity or faucets.']},{n:'e',len:.6,f:.42,t:['','']},{n:'u',len:1,cut:1,f:.5,t:['Second bedroom','With its own bathroom.']},{n:'t',len:1,cut:1,f:.4,t:['Front bedroom','Another vaulted ceiling, and its own bathroom too.']},{n:'s',len:1.3,cut:1,f:.5,t:['Lower suite','Two more bedrooms, a full kitchen and laundry.']}];
+const Z=[{n:'x',len:1.5,f:.27},{n:'f',len:2.8,cut:1,f:.5,t:['Front hall','Open stairs on one side, a glass-walled office on the other.']},{stop:'k',n:'f',at:1,len:1.1,f:.5,t:['Kitchen','Tap the cabinets, stone, floor or faucet to change them.']},{n:'l',len:3,f:.45,t:['','']},{stop:'l',n:'l',at:1,len:1.1,f:.8,t:['Living room','Glass doors to the patio. Tap the fireplace or floor.']},
+{n:'m',len:1.7,cut:1,f:.45,t:['Primary bedroom','Vaulted ceiling, and a window facing the yard.']},{stop:'b',n:'e',at:0,len:1.1,cut:1,f:.42,t:['Primary ensuite','Tap the tile, vanity or faucets.']},{n:'e',len:.6,f:.42,t:['','']},{n:'u',len:1,cut:1,f:.5,t:['Second bedroom','With its own bathroom.']},{n:'t',len:1,cut:1,f:.4,t:['Front bedroom','Another vaulted ceiling, and its own bathroom too.']},{n:'s',len:1.3,cut:1,f:.5,t:['Lower suite','Two more bedrooms, a full kitchen and laundry.']}];
 const NF=/*FRAMES*/{},TOT=Z.reduce((a,z)=>{z.a=a;return a+z.len},0),walk=$('#walk');walk.style.height=(TOT+1)*100+'vh';
 const info=$('#info');Z.forEach(z=>{if(z.t&&z.t[0]){z.d=document.createElement('div');z.d.innerHTML=`<h2>${z.t[0]}</h2><p>${z.t[1]}</p>`;info.append(z.d)}});
 const FL=[['Main floor',1,4],['Upstairs',5,9],['Lower suite',10,10]],rail=$('#rail');rail.innerHTML=FL.map((f,i)=>`<button type="button" data-f="${i}">${f[0]}</button>`).join('');
 const goTo=(i,sm=true)=>{const z=Z[i];scrollTo({top:walk.offsetTop+(z.a+(z.stop?.5:z.cut?.4:.1)*Math.min(z.len,1))*innerHeight,behavior:sm?'smooth':'auto'})};rail.onclick=e=>{const b=e.target.closest('button');if(b)goTo(FL[b.dataset.f][1],false)};
-const C={},src=(n,i)=>window.FILM?window.FILM[n]&&window.FILM[n][i]:`img/film/${n}${String(i).padStart(2,'0')}.webp`;let busy=0,want=[];
-const pump=()=>{while(busy<6&&want.length){const k=want.shift();if(C[k])continue;const u=src(k[0],+k.slice(1));if(!u)continue;const m=new Image;C[k]={m};m.src=u;busy++;m.decode().then(()=>{if(C[k])C[k].ok=1},()=>{delete C[k]}).finally(()=>{busy--;pump();kick()})}};
-window.onFilm=()=>{lastKey='';kick()};let lastKey='';
+const C={},src=(n,i)=>window.FILM?window.FILM[n]&&window.FILM[n][i]:`img/film/${n}${String(i).padStart(3,'0')}.webp`;let busy=0,want=[];
+const pump=()=>{while(busy<8&&want.length){const k=want.shift();if(C[k])continue;const u=src(k[0],+k.slice(1));if(!u)continue;const m=new Image;C[k]={m};m.src=u;busy++;m.decode().then(()=>{if(C[k])C[k].ok=1},()=>{delete C[k]}).finally(()=>{busy--;pump();kick()})}};
+window.onFilm=()=>{lastKey='';kick()};let lastKey='',lastC=0,dir=1;
 const ORD=[];['x','f','l','m','e','u','t','s'].forEach(n=>{for(let i=0;i<(NF[n]||0);i++)ORD.push(n+i)});
-function ask(k){if(k===lastKey)return;lastKey=k;const c=ORD.indexOf(k),keep=new Set;want=[];for(let d=0;d<=26;d++){for(const j of d?[c+d,d<14?c-d:-1]:[c])if(ORD[j]){keep.add(ORD[j]);want.push(ORD[j])}}
- ORD.forEach((o,j)=>{if(j%16===0){keep.add(o);want.push(o)}});for(const o in C)if(!keep.has(o)&&C[o].ok)delete C[o];pump()}
-const near=(n,i)=>{for(let d=0;d<NF[n];d++){for(const j of[i-d,i+d])if(C[n+j]?.ok)return C[n+j].m}return null};
-const fc=$('#film'),fx=fc.getContext('2d');let fcur=0;
+function ask(k){if(k===lastKey)return;lastKey=k;const c=ORD.indexOf(k),keep=new Set;want=[];dir=c<lastC?-1:c>lastC?1:dir;lastC=c;for(let d=0;d<=36;d++)for(const j of d?[c+d*dir,d<14?c-d*dir:-1]:[c])if(ORD[j]){keep.add(ORD[j]);want.push(ORD[j])}
+ ORD.forEach((o,j)=>{if(j%12===0||!ORD[j+1]||ORD[j+1][0]!==o[0]){keep.add(o);want.push(o)}});for(const o in C)if(!keep.has(o)&&C[o].ok)delete C[o];pump()}
+let seen=['',0];const near=(n,i)=>{let b=-1;for(let d=0;d<NF[n];d++){if(C[n+(i-d*dir)]?.ok){b=i-d*dir;break}if(d&&C[n+(i+d*dir)]?.ok){b=i+d*dir;break}}if(b<0)return null;if(b!==i&&seen[0]===n&&(b-seen[1])*dir<0&&(i-seen[1])*dir>=0&&C[n+seen[1]]?.ok)b=seen[1];seen=[n,b];return C[n+b].m};
+const fc=$('#film'),fx=fc.getContext('2d');let fcur=0,ftm=0;
 function filmDraw(){const b=walk.getBoundingClientRect(),H=innerHeight,tgt=cl(-b.top/H,0,TOT-.0001);if(b.bottom<-H||b.top>H)return false;
- fcur+=(tgt-fcur)*(calm||Math.abs(tgt-fcur)>4?1:.14);if(Math.abs(tgt-fcur)<.0015)fcur=tgt;
+ const now=performance.now(),dt=Math.min(50,now-ftm)/16.7;ftm=now;const gap=tgt-fcur;const mx=(want.length>30?.022:.04)*dt;fcur+=calm||Math.abs(gap)>4.5?gap:cl(gap*(1-Math.pow(.88,dt)),-mx,mx);if(Math.abs(tgt-fcur)<.0015)fcur=tgt;
  let i=Z.length-1;while(i&&fcur<Z[i].a)i--;const z=Z[i],t=cl((fcur-z.a)/z.len),vw=view.clientWidth,vh=view.clientHeight,dpr=Math.min(devicePixelRatio||1,2),sc=Math.min(1,1600/(Math.max(vw,vh*16/9)*dpr)),cw=Math.round(vw*dpr*sc),ch=Math.round(vh*dpr*sc);
  if(fc.width!==cw||fc.height!==ch){fc.width=cw;fc.height=ch}
- const last=i===Z.length-1,fr=(z,t)=>z.stop?z.at*(NF[z.n]-1):Math.round(cl(z.cut?t:t)*(NF[z.n]-1)),k=fr(z,t);ask(z.n+k);
+ const last=i===Z.length-1,fr=(z,t)=>z.stop?z.at*(NF[z.n]-1):cl(t)*(NF[z.n]-1),kf=fr(z,t),k=Math.round(kf);ask(z.n+k);
  const pz=Z[Math.min(Z.length-1,i+1)],fo=z.f+(z.stop||z.n==='x'?0:(pz.cut?0:(pz.f-z.f)*ez(t))),iw=Math.max(vw,vh*16/9),ih=iw*9/16,rng=iw-vw;
  if(!z.stop)pan*=.85;const off=cl(rng*fo+pan,0,rng);if(z.stop)pan=off-rng*fo;
  const put=(m,al,s=1,o=off)=>{if(!m)return;fx.globalAlpha=al;const w=iw*s,h=ih*s;fx.drawImage(m,(-o-(w-iw)*((o+vw/2)/iw))*cw/vw,((vh-ih)/2-(h-ih)/2)*ch/vh,w*cw/vw,h*ch/vh)};
  fx.globalAlpha=1;const inn=z.cut?cl((fcur-z.a)/.3):1;
- if(inn<1){const p=Z[i-1],pf=near(p.n,fr(p,1)),po=rng*p.f;if(p.n==='x'){fx.fillStyle='#0c0e10';fx.fillRect(0,0,cw,ch);inn<.5?(put(pf,1-inn*2,1+inn*1.2,po)):put(near(z.n,k),inn*2-1,1.12-.12*ez(inn*2-1))}else{put(pf,1,1+.06*inn,po);put(near(z.n,k),ez(inn),1.05-.05*ez(inn))}}
- else put(near(z.n,k),1);
- const ph=innerWidth<801,hf=ph?cl((fcur-1.6)/.3):cl(fcur/.55);hero.style.opacity=1-hf;hero.style.transform=ph?'':`translateY(${-hf*70}px)`;hero.style.visibility=hf>=1?'hidden':'';
+ if(inn<1){const p=Z[i-1],pf=near(p.n,Math.round(fr(p,1))),po=rng*p.f;if(p.n==='x'){fx.fillStyle='#0c0e10';fx.fillRect(0,0,cw,ch);inn<.5?put(pf,1-inn*2,1,po):put(near(z.n,k),inn*2-1)}else{put(pf,1,1,po);put(near(z.n,k),ez(inn))}}
+ else{const lo=Math.floor(kf),mv=cl(Math.abs(gap)/.012),w=(kf-lo)*mv+Math.round(kf-lo)*(1-mv),a=C[z.n+lo],b=C[z.n+(lo+1)];if(!z.stop&&a?.ok&&b?.ok&&w>.02){seen=[z.n,w>.5?lo+1:lo];put(a.m,1);if(w<.98)put(b.m,w);else put(b.m,1)}else put(near(z.n,k),1)}
+ const ph=innerWidth<801,hf=ph?cl((fcur-1.25)/.2):cl(fcur/.55);hero.style.opacity=1-hf;hero.style.transform=ph?'':`translateY(${-hf*70}px)`;hero.style.visibility=hf>=1?'hidden':'';
  const st=z.stop&&inn>.95&&(!(!z.cut&&t<.02))&&(t<.97||last)?z.stop:'';if(st!==room){room=st;if(st)ui();$$('.pic').forEach(p=>p.classList.toggle('on',p.dataset.r===st));dock.classList.toggle('on',!!st);if(st)dock.classList.toggle('hi',st==='b');info.classList.toggle('st',!!st)}
  $$('.pic').forEach(p=>{p.style.width=iw+'px';p.style.height=ih+'px';p.style.left=-off+'px';p.style.top=(vh-ih)/2+'px'});
  Z.forEach((q,j)=>q.d&&q.d.classList.toggle('on',j===i&&inn>.6&&(q.stop||t<.9||last)));view.style.setProperty('--h',ph?0:1-hf);view.style.setProperty('--sh',ph||!i?0:z.t&&z.t[0]?1:.35);
@@ -184,7 +184,7 @@ D.forEach(([n,x,y,im,go,t,c])=>{const b=document.createElement('button');b.class
 $('.x',card).onclick=()=>{card.classList.remove('on');last?.focus({preventScroll:true})};
 /* ---- scroll ---- */
 const N=49,F=[],cv=$('#cv'),cx=cv.getContext('2d');let shown=-1;
-const get=i=>{const m=new Image;m.src=(window.LIFT||[])[i]||`img/lift/${String(i).padStart(2,'0')}.webp`;m.decode().then(()=>{F[i]=m;shown=-1;kick()}).catch(()=>{})};
+const get=i=>{const m=new Image;m.src=(window.LIFT||[])[i]||`img/lift/${String(i).padStart(3,'0')}.webp`;m.decode().then(()=>{F[i]=m;shown=-1;kick()}).catch(()=>{})};
 const lift=()=>{for(const s of[8,4,2,1])for(let i=0;i<N;i+=s)if(!(i in F)){F[i]=0;get(i)}};if(document.readyState==='complete')lift();else addEventListener('load',lift);
 const caps=$$('.cap'),hero=$('.hero'),row=$('.row'),hd=$('header'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const prog=el=>{const b=el.getBoundingClientRect();return cl(-b.top/(b.height-innerHeight))};
