@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elegance Homes</title>
+<meta name="claude:search" content="A cinematic website for Elegance Homes, a custom home builder in Calgary. Scrolling walks a camera from the street through the front door and every room, stopping so visitors can change cabinets, stone, walls, floors and tile. Dark full-screen film, wide white type, a gallery of four looks and a contact page.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Walk through an Elegance home in Calgary and choose the finishes in every room.">
+<meta name="theme-color" content="#0b0d0f">
+<link rel="preload" href="film/first.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">Skip the walk-through</a>
+<header id="top">
+  <a href="#walk" class="logo" aria-label="Elegance Homes, back to the start"><img src="logo.svg" alt="Elegance Homes" width="99" height="49"></a>
+  <nav aria-label="Main"><a href="#walk">Walk through</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="v-home">
+  <section id="walk" aria-label="Walk through the house">
+    <div id="stage">
+      <canvas id="film" role="img" aria-label="Film of a walk through a finished home, from the street to the ensuite"></canvas>
+      <div id="shade"></div>
+      <div class="cap" data-a="-30" data-b="70" id="hero"><h1>Come home to something custom.</h1><p>Custom homes, built in Calgary. Scroll to walk in.</p></div>
+      <div class="cap" data-a="92" data-b="150"><h2>Come on in.</h2></div>
+      <div class="cap" data-a="196" data-b="262"><h2>Every finish is yours to choose.</h2></div>
+      <div class="cap" data-a="500" data-b="585"><h2>Now, upstairs.</h2></div>
+      <div id="room" hidden>
+        <h2 id="rname"></h2>
+        <div id="panel">
+          <div id="tabs" role="tablist" aria-label="What to change"></div>
+          <div id="opts" role="group" aria-live="polite"></div>
+        </div>
+      </div>
+      <nav id="rail" aria-label="Rooms"></nav>
+      <div id="load"><i></i></div>
+    </div>
+  </section>
+
+  <section id="home">
+    <div class="head"><h2>This is the home you just designed.</h2>
+      <p>Swipe through it, or try a whole look at once.</p>
+      <div id="looks" role="group" aria-label="Looks"></div></div>
+    <div id="rooms" tabindex="0" aria-label="Your rooms"></div>
+    <div class="row"><button id="prev" class="ar" aria-label="Previous room">&larr;</button><button id="next" class="ar" aria-label="Next room">&rarr;</button><a class="btn" href="#contact">Bring it to Elegance</a></div>
+  </section>
+
+  <section id="end">
+    <img src="film/first.webp" alt="Two new brick homes on a Calgary street" loading="lazy">
+    <div class="in"><img class="mark" src="logo.svg" alt="Elegance Homes"><div class="links"><a href="#gallery">See the gallery</a><a href="#contact">Talk about your home</a></div></div>
+  </section>
+</main>
+
+<main id="v-gallery" hidden>
+  <div class="wrap"><h1>One house, four ways to finish it.</h1><div id="glooks" role="group" aria-label="Looks"></div></div>
+  <div id="grid"></div>
+</main>
+
+<main id="v-contact" hidden>
+  <div class="split">
+    <div><h1>Let&rsquo;s talk about your home.</h1>
+      <a class="tel" href="tel:+18255618414">825-561-8414</a>
+      <p>Call and tell us what you picked. Your choices are listed here so you have them in front of you.</p></div>
+    <div><h2>Your picks</h2><dl id="picks"></dl><button id="copy" class="btn">Copy my picks</button> <span id="copied" role="status"></span></div>
+  </div>
+</main>
+
+<footer><span>Elegance Homes, Calgary</span><a href="tel:+18255618414">825-561-8414</a><small>Computer-generated images. Finished homes may differ, and some finishes may be upgrades.</small></footer>
+<dialog id="big"><img alt=""><button aria-label="Close">Close</button></dialog>
+<script src="data.js"></script>
+<script src="film.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
