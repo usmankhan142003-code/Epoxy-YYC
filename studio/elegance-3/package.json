@@ -1,0 +1,1 @@
+{ "name": "elegance-3", "private": true, "scripts": { "build": "node build.js" }, "dependencies": { "three": "0.188.0", "esbuild": "0.28.2" } }

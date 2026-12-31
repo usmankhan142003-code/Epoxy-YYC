@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Elegance Custom Built Homes, Calgary</title>
+<meta name="description" content="Elegance Custom Built Homes in Calgary. Walk into a new home in 3D and change the finishes in every room.">
+<meta name="claude:search" content="Third version of the Elegance Homes site. Home page in real-time 3D: gold logo letters, a doorway in the shape of the roofline, a house that opens, rooms you fly between with finish blocks, and doors to the other pages.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#141e26">
+<style>
+@font-face{font-family:Marcellus;src:url(marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#141e26;--gold:#ad8337;--lit:#d9b264;--air:#f1f3f4;--soft:#55626c;--pad:max(3.2vw,20px);--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}html{background:var(--air);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;color:var(--ink);font:500 16px/1.5 Hanken,system-ui,sans-serif;overflow-x:clip}body.lock{overflow:hidden}
+h1,h2,p,ul{margin:0;padding:0;list-style:none;font-weight:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#stage{position:fixed;background:var(--air);inset:0;height:100vh;height:100lvh;overflow:hidden}#world{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s;touch-action:pan-y}#world.in{opacity:1}
+#track{position:relative;pointer-events:none}
+.top{position:fixed;z-index:20;top:0;left:0;right:0;padding:max(18px,env(safe-area-inset-top)) var(--pad) 0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;transition:color .4s}.top>*{pointer-events:auto}
+.dark .top{color:#fff}.dark #stage{background:var(--ink)}.mark{font:26px/44px Marcellus,serif;text-decoration:none}#mb{min-height:44px;padding:0 4px;font-size:17px}
+body.lock .top{color:#fff}.mark{transition:opacity .4s}body.lock .mark{opacity:1}
+#bar{position:fixed;z-index:21;left:0;top:0;height:3px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 0}
+#intro{position:absolute;left:0;right:0;bottom:max(6vh,36px);text-align:center;color:#fff;pointer-events:none;padding:0 24px}#intro h1{font:clamp(26px,2.9vw,46px)/1.15 Marcellus,serif}#intro p{margin-top:10px;color:#c5ccd1;font-size:17px}
+.fol{position:absolute;inset:0;pointer-events:none}.fol>*{position:absolute;left:0;top:0;will-change:transform}
+#dots,#doors,#tip,#end{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}#dots.on,#doors.on,#tip.on,#end.on{opacity:1;visibility:visible}
+#dots button{width:48px;height:48px;margin:-24px;pointer-events:auto}#dots button::before{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #ffffffd9,0 4px 14px #141e2666;transition:transform .3s var(--out)}#dots button:hover::before{transform:scale(1.35)}
+#dots span{position:absolute;left:46px;top:9px;white-space:nowrap;background:var(--ink);color:#fff;padding:3px 12px;border-radius:15px;font-size:15px}#dots .l span{left:auto;right:46px}
+#tip{position:absolute;left:0;right:0;bottom:max(5vh,28px);text-align:center;font:clamp(24px,2.4vw,36px)/1.2 Marcellus,serif;pointer-events:none}
+#ui{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}#ui.on{opacity:1;visibility:visible}#ui button{pointer-events:auto}
+.say{position:absolute;left:var(--pad);bottom:max(30px,4vh);color:#fff}#name{font:clamp(44px,6vw,104px)/1.02 Marcellus,serif;letter-spacing:-.015em}
+.row{display:flex;flex-wrap:wrap;gap:4px 24px}.row button{min-height:44px;font-size:17px;color:#ccd3d8;border-bottom:2px solid transparent}.row button:hover{color:#fff}.row [aria-pressed=true]{color:#fff;border-color:var(--lit)}#looks button{font-size:15px;min-height:36px}#els{margin-top:6px}
+#slots button{color:#fff;text-align:center;display:flex;align-items:flex-end;justify-content:center}#slots span{font-size:14px;line-height:1.2;color:#ccd3d8;position:absolute;top:calc(100% - 26px);left:-8px;right:-8px}#slots [aria-pressed=true] span{color:#fff;font-weight:700}#slots button:focus-visible{outline-offset:0}
+#pins button{width:44px;height:44px;margin:-22px;pointer-events:auto}#pins button::before{content:"";position:absolute;inset:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #141e2699;transition:transform .3s var(--out),background-color .2s}#pins button:hover::before{transform:scale(1.4)}#pins .on::before{background:var(--lit)}
+#doors button{width:min(17vw,210px);margin-left:max(-8.5vw,-105px);margin-top:-52px;height:52px;pointer-events:auto}#doors b{font:clamp(20px,2.5vw,38px)/1 Marcellus,serif}#doors button:hover b{color:#7d5c20}
+#end{position:absolute;left:0;right:0;bottom:max(26px,3.4vh);text-align:center;padding:0 20px}#end a{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:27px;background:var(--ink);color:#fff;text-decoration:none;font-size:18px;transition:background-color .2s}#end a:hover{background:#26343f}#end a:active{transform:translateY(1px)}#end p{font-size:13px;color:var(--ink);margin-top:10px}#soon{font-size:16px!important;color:var(--ink)!important;min-height:1.5em;margin:0 0 8px!important}
+#cut{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .26s}#cut.on{opacity:1}
+#menu{position:fixed;inset:0;z-index:15;background:var(--ink);color:#fff;display:grid;place-items:center;perspective:900px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}#menu.on{opacity:1;visibility:visible}
+#menu ul{transform-style:preserve-3d;transition:transform .25s ease-out;text-align:center}#menu li{transform:translateZ(-300px) rotateX(-50deg);opacity:0;transition:transform .7s var(--out),opacity .5s}#menu.on li{transform:none;opacity:1}#menu.on li:nth-child(2){transition-delay:.05s}#menu.on li:nth-child(3){transition-delay:.1s}#menu.on li:nth-child(4){transition-delay:.15s}#menu.on li:nth-child(5){transition-delay:.2s}
+#menu a{display:block;font:clamp(46px,10.4vh,104px)/1.16 Marcellus,serif;text-decoration:none;transition:color .2s,transform .35s var(--out)}#menu a:hover{color:var(--lit);transform:translateZ(90px)}
+noscript,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:24px}#nogl[hidden]{display:none}
+@media(max-aspect-ratio:95/100){#intro{bottom:17vh}#intro h1{font-size:34px;text-wrap:balance}.say{bottom:calc(var(--bh,31vh) + 6px);left:20px;right:20px}#name{font-size:clamp(40px,12vw,64px)}.row{gap:0 18px}#looks{gap:0 16px}#dots span{font-size:14px;padding:2px 9px;left:38px}#dots :is(.l,:nth-child(2),:nth-child(5)) span{left:auto;right:38px}#doors button{width:44vw;margin-left:-22vw}#doors b{font-size:28px}#slots span{font-size:13px}}
+@media(max-height:480px){#name{font-size:40px}#looks{display:none}#intro p{display:none}#intro{bottom:14px}.say{bottom:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+</style></head><body class="dark">
+<div id="bar"></div>
+<header class="top"><a class="mark" href="#" data-home>Elegance</a><button id="mb" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<nav id="menu" aria-label="Pages"><ul><li><a href="#" data-go="home">Home</a></li><li><a href="#" data-go="0">Gallery</a></li><li><a href="#" data-go="1">About</a></li><li><a href="#" data-go="2">Reviews</a></li><li><a href="#" data-go="3">Contact</a></li></ul></nav>
+<main><div id="stage"><canvas id="world" aria-label="A 3D walk through an Elegance home"></canvas>
+<div id="intro"><h1>Custom built homes in Calgary</h1><p>Scroll to walk in</p></div>
+<div id="dots" class="fol"></div><h2 id="tip">Pick a room</h2>
+<div id="ui"><div id="pins" class="fol"></div><div class="say"><h2 id="name"></h2><div id="els" class="row"></div><div id="looks" class="row" aria-label="Whole house looks"></div></div><div id="slots" class="fol"></div><p id="pick" role="status" style="position:absolute;clip-path:inset(50%)"></p></div>
+<div id="doors" class="fol"></div><div id="end"><p id="soon" role="status"></p><a href="tel:+18255618414">Call 825-561-8414</a><p>Computer-generated images. Finished homes may differ, and some finishes may be upgrades.</p></div>
+<div id="cut"></div><div id="nogl" hidden><p>This page needs 3D graphics, which are off in this browser.<br>Call us at <a href="tel:+18255618414">825-561-8414</a>.</p></div></div><div id="track"></div></main>
+<!--PACK--><script>/*MAIN*/</script>
+</body></html>
