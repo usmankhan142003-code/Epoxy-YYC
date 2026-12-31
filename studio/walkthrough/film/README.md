@@ -8,3 +8,7 @@ Rough film (480p, Seedance 2.5 drafts, made 31 Dec 2026). Finish each in 1080p f
 | r4 | second bedroom, primary, ensuite | 9 | dcc0076c-bc01-46ab-93f5-3e2cda4e823a |
 
 `join.py` joins the clips and brightens the dim halls.
+
+## Clip 3 redo
+- New r3 draft job: 318403a1-9dde-4c18-9cd5-ed65ec89ddfc (closed door, dark entry closet, straight skirt, white risers). r3-old.mp4 is the previous take.
+- tidy3.py paints out two pictures the AI added (upstairs hall, front bedroom) and keeps the garden view from the old take for the first second. It needs the frames of both takes (s3 = old, s3b = new, output s3c) and must be redone on the 1080p version.
