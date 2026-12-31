@@ -13,7 +13,7 @@ body{margin:0;color:var(--ink);font:500 16px/1.5 Hanken,system-ui,sans-serif;ove
 h1,h2,p,ul{margin:0;padding:0;list-style:none;font-weight:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 #stage{position:fixed;background:var(--air);inset:0;height:100vh;height:100lvh;overflow:hidden}#world{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s;touch-action:pan-y}#world.in{opacity:1}
-#track{position:relative;pointer-events:none}
+#safe{position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden}#track{position:relative;pointer-events:none}
 .top{position:fixed;z-index:20;top:0;left:0;right:0;padding:max(18px,env(safe-area-inset-top)) var(--pad) 0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;transition:color .4s}.top>*{pointer-events:auto}
 .dark .top{color:#fff}.dark #stage{background:var(--ink)}.mark{font:26px/44px Marcellus,serif;text-decoration:none}#mb{min-height:44px;padding:0 4px;font-size:17px}
 body.lock .top{color:#fff}.mark{transition:opacity .4s}body.lock .mark{opacity:1}
@@ -36,7 +36,7 @@ body.lock .top{color:#fff}.mark{transition:opacity .4s}body.lock .mark{opacity:1
 #menu ul{transform-style:preserve-3d;transition:transform .25s ease-out;text-align:center}#menu li{transform:translateZ(-300px) rotateX(-50deg);opacity:0;transition:transform .7s var(--out),opacity .5s}#menu.on li{transform:none;opacity:1}#menu.on li:nth-child(2){transition-delay:.05s}#menu.on li:nth-child(3){transition-delay:.1s}#menu.on li:nth-child(4){transition-delay:.15s}#menu.on li:nth-child(5){transition-delay:.2s}
 #menu a{display:block;font:clamp(46px,10.4vh,104px)/1.16 Marcellus,serif;text-decoration:none;transition:color .2s,transform .35s var(--out)}#menu a:hover{color:var(--lit);transform:translateZ(90px)}
 noscript,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:24px}#nogl[hidden]{display:none}
-@media(max-aspect-ratio:95/100){#intro{bottom:17vh}#intro h1{font-size:34px;text-wrap:balance}.say{bottom:calc(var(--bh,31vh) + 6px);left:20px;right:20px}#name{font-size:clamp(40px,12vw,64px)}.row{gap:0 18px}#looks{gap:0 16px}#dots span{font-size:14px;padding:2px 9px;left:38px}#dots :is(.l,:nth-child(2),:nth-child(5)) span{left:auto;right:38px}#doors button{width:44vw;margin-left:-22vw}#doors b{font-size:28px}#slots span{font-size:13px}}
+@media(max-aspect-ratio:95/100){#intro{bottom:calc(9vh + 100lvh - 100svh)}#tip{bottom:calc(5vh + 100lvh - 100svh)}#end{bottom:calc(22px + 100lvh - 100svh)}#intro h1{font-size:34px;text-wrap:balance}.say{top:var(--st);bottom:auto;left:20px;right:20px}#name{font-size:clamp(34px,10.4vw,64px);white-space:nowrap}#els{margin-top:2px}.row{gap:0 18px}#looks{gap:0 16px}#dots span{font-size:14px;padding:2px 8px;left:36px}#dots .l span{left:auto;right:36px}#doors button{width:44vw;margin-left:-22vw}#doors b{font-size:28px}#slots span{font-size:13px}}
 @media(max-height:480px){#name{font-size:40px}#looks{display:none}#intro p{display:none}#intro{bottom:14px}.say{bottom:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 </style></head><body class="dark">
@@ -48,6 +48,6 @@ noscript,#nogl{position:absolute;inset:0;display:grid;place-items:center;color:#
 <div id="dots" class="fol"></div><h2 id="tip">Pick a room</h2>
 <div id="ui"><div id="pins" class="fol"></div><div class="say"><h2 id="name"></h2><div id="els" class="row"></div><div id="looks" class="row" aria-label="Whole house looks"></div></div><div id="slots" class="fol"></div><p id="pick" role="status" style="position:absolute;clip-path:inset(50%)"></p></div>
 <div id="doors" class="fol"></div><div id="end"><p id="soon" role="status"></p><a href="tel:+18255618414">Call 825-561-8414</a><p>Computer-generated images. Finished homes may differ, and some finishes may be upgrades.</p></div>
-<div id="cut"></div><div id="nogl" hidden><p>This page needs 3D graphics, which are off in this browser.<br>Call us at <a href="tel:+18255618414">825-561-8414</a>.</p></div></div><div id="track"></div></main>
+<div id="safe"></div><div id="cut"></div><div id="nogl" hidden><p>This page needs 3D graphics, which are off in this browser.<br>Call us at <a href="tel:+18255618414">825-561-8414</a>.</p></div></div><div id="track"></div></main>
 <!--PACK--><script>/*MAIN*/</script>
 </body></html>
