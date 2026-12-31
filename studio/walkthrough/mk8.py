@@ -27,4 +27,5 @@ r("for v in c[:3]]","for v in c[:3]] if not T_ else [min(1,(v**.86)*1.05*k*T_[p.
 r("PANE.hide_render=i>500\n","PANE.hide_render=i>500\n")
 # rounded shapes need real light and shade
 r("k=.70+.28*max(n.z,0)","k=.68+.30*max(n.z,0)")
+r("art('y',10.75,20.4,23,14.3,18,-.08); ","")
 open(D+'m8.py','w').write(s)

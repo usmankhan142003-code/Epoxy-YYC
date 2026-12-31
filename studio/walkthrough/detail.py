@@ -168,7 +168,7 @@ def shapes(ax,p,a,b,c,d,s):
     va=int(a*10)%4
     for i,(cu,cv,r,m) in enumerate((((.42,.62,.27,CR),(.6,.4,.24,TP),(.38,.3,.13,SP)),((.55,.36,.3,BR0),(.42,.66,.2,CR),(.68,.72,.1,SP)),((.5,.7,.24,GN),(.5,.42,.28,CR),(.5,.22,.16,TP)),((.36,.4,.22,SP),(.62,.5,.26,TP),(.5,.74,.15,BR0)))[va]):
         pts=[P(a+(b-a)*cu+r*(b-a)*math.cos(t*math.pi/16)*(1+.12*math.sin(3*t*math.pi/16)),c+(d-c)*cv+r*(b-a)*math.sin(t*math.pi/16),.012+i*.006) for t in range(32)]; mesh(pts,[tuple(range(32)) if Q(0)[1]==1 else tuple(range(31,-1,-1))],m)
-shapes('y',10.75-.104,20.4,23,14.3,18,-1); shapes('y',10.75-.104,14.6,17.2,14.3,18,-1); shapes('x',21.94+.104,1.4,3.8,12.6,16.2,1)
+shapes('y',10.75-.104,14.6,17.2,14.3,18,-1); shapes('x',21.94+.104,1.4,3.8,12.6,16.2,1)
 art('y',15.2,.9,3.9,14.2,17.8,-.08); shapes('y',15.2-.104,.9,3.9,14.2,17.8,-1)
 # bedrooms
 def bz(x0,x1,y0,y1,z0,z1,m,b=0): return box(x0,x1,y0,y1,U0+z0,U0+z1,m,b)
@@ -268,3 +268,28 @@ for i in range(60): y=q.uniform(-900,900); x=q.uniform(520,900); box(x,x+30,y,y+
 box(4,44,-36,-21,-2.3,8.5,CR); poly([(3,-20,8.5),(45,-20,8.5),(45,-28.5,15),(3,-28.5,15),(3,-37,8.5),(45,-37,8.5)],[(0,1,2,3),(3,2,5,4),(0,3,4),(1,5,2)],SN)
 for a in(12,22,33): box(a-.2,a+4.2,-21,-20.9,2.3,6.7,WH); box(a,a+4,-20.95,-20.85,2.5,6.5,SP); box(a+1.95,a+2.05,-20.9,-20.8,2.5,6.5,WH)
 grid((-34,-19,-2.3),X,Z,Y_,70,5.4,.5,5.4,.05,0,FE,.14,0,None,True); box(-34,36,-19.2,-19.02,-2.3,3.1,OD)
+
+# second bedroom curtains: sheer across the glass, heavier drapes each side
+def drape(x0,x1,y,z0,z1,m,wave,amp,seed):
+    q=random.Random(seed); n=int((x1-x0)/wave*10); v=[]
+    for i in range(n+1):
+        x=x0+(x1-x0)*i/n; d=amp*math.sin(i/10*2*math.pi)+amp*.3*math.sin(i/10*2.3+seed)
+        v+=[(x,y+d*.8,z1),(x,y+d,(z0+z1)/2),(x,y+d*1.15,z0)]
+    f=[(i*3+j,i*3+j+1,i*3+j+4,i*3+j+3) for i in range(n) for j in(0,1)]
+    t=[1+.16*math.cos((f_[0]//3+.5)/10*2*math.pi) for f_ in f]
+    o=mesh(v,f,m,t); p=o.data.polygons[0].normal
+    if p.y>0: o.data.flip_normals()
+drape(19.2,24.8,21.42,U0+.06,19.72,WH,.3,.05,1); drape(18.5,20.1,21.22,U0+.05,19.75,LN,.34,.1,2); drape(23.9,25.5,21.22,U0+.05,19.75,LN,.34,.1,3)
+tube([(18.3,21.25,19.82),(25.7,21.25,19.82)],.045,K,10); [lathe(x,21.25,[(.02,19.72),(.09,19.82),(.02,19.92)],K,n=12) for x in(18.25,25.75)]
+def seen(lo,hi):   # frames where the removed picture or the curtains are in view
+    from bpy_extras.object_utils import world_to_camera_view as wv; R=[]; pts=[(20.4+2.6*i/6,10.6,14.3+3.7*j/6) for i in range(7) for j in range(7)]+[(18.3+7.4*i/14,21.1,11.4+8.5*j/9) for i in range(15) for j in range(10)]
+    bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
+    for i in range(lo,hi):
+        frame(i); bpy.context.view_layer.update(); c=co.location.copy()
+        for p in pts:
+            p=V3(p); q=wv(S,cam_ob(),p)
+            if q.z>0 and -.04<q.x<1.04 and -.04<q.y<1.04:
+                d=p-c; h=S.ray_cast(dg,c,d.normalized(),distance=max(d.length-.35,.01))
+                if not h[0]: R.append(i); break
+    return R
+cam_ob=lambda:co
