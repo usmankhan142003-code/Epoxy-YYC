@@ -8,7 +8,7 @@ def mat(n,c,r=.8,alpha=None):
     m=bpy.data.materials.new(n); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*c,1); b.inputs['Roughness'].default_value=r
     if alpha: b.inputs['Alpha'].default_value=alpha
     return m
-W=mat('wall',(.82,.82,.81)); F=mat('floor',(.60,.56,.50)); C=mat('cab',(.62,.56,.47)); T=mat('top',(.9,.9,.9),.4); K=mat('dark',(.12,.12,.13)); SO=mat('soft',(.74,.73,.70)); G=mat('glass',(.55,.68,.75),.1,.22); L=mat('leaf',(.32,.40,.30))
+W=mat('wall',(.80,.77,.72)); F=mat('floor',(.56,.39,.25)); C=mat('cab',(.54,.33,.17)); T=mat('top',(.87,.86,.84),.4); K=mat('dark',(.035,.035,.04)); SO=mat('soft',(.70,.65,.57)); G=mat('glass',(.55,.68,.75),.1,.22); L=mat('leaf',(.17,.23,.13))
 def box(x0,x1,y0,y1,z0,z1,m=W,bev=0):
     me=bpy.data.meshes.new('b'); v=[(x,y,z) for x in(x0,x1) for y in(y0,y1) for z in(z0,z1)]
     me.from_pydata(v,[],[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]); o=bpy.data.objects.new('b',me); S.collection.objects.link(o); me.materials.append(m)
@@ -48,15 +48,14 @@ for x in (34.8,37.3,39.5,41.6): box(x,x+.1,11.17,11.27,0,9,K)
 wally(11.1,34.8,41.7,[(34.81,41.69,0,9.05)]); box(37,42,16,18.3,2.4,2.5,C); box(39,40.6,14,15.6,1.4,3.3,SO,.2)
 # kitchen
 box(18.3,34.3,19.4,21.5,0,2.9,C); box(18.3,34.3,19.3,21.5,2.9,3.02,T); box(15.3,18.3,19.3,21.5,0,8,C); box(18.3,22.6,20.3,21.5,4.7,8,C); box(27,32.3,20.3,21.5,4.7,8,C)
-box(23.1,26.5,19.9,21.5,5.6,H,W); box(22.8,26.8,19.1,21.4,0,3.05,K)
+box(23.1,26.5,19.9,21.5,5.6,H,W); box(22.8,26.8,19.1,21.4,0,3.05,SO)
 box(32.3,34.3,15.2,18.2,0,8,C); box(32.2,32.3,15.5,17.9,2.4,7,K); box(32.3,34.3,11.5,15.2,0,8,C); box(32.3,34.3,18.2,21.5,0,2.9,C)
 for y in(13.3,): box(32.25,32.3,y,y+.04,0,8,K)
-box(18.95,28.75,13.1,15.9,0,2.9,C); box(18.8,28.9,12,16,2.9,3.05,T); box(23,25.2,14.3,15.4,3.05,3.06,K)
+box(18.95,28.75,13.1,15.9,0,2.9,C); box(18.8,28.9,12,16,2.9,3.05,T);
 for x in (20.2,22.7,25.2,27.6):
-    box(x-.7,x+.7,11.2,12.5,2.1,2.25,F,.05); box(x-.7,x+.7,11.15,11.25,2.2,3.1,F,.05)
     for dx in(-.6,.5):
         for dy in(11.25,12.35): box(x+dx,x+dx+.08,dy,dy+.08,0,2.1,K)
-for x in(21.4,26.3): box(x,x+.04,14,14.04,6.6,H,K); box(x-.35,x+.4,13.65,14.4,6.2,6.6,K,.15)
+
 # stair block
 wallx(21.4,0,7.2); wally(6.7,21.4,25.5); wallx(25.2,4.9,7.2); wally(4.6,25.5,32.6); box(25.72,32.3,5.12,6.9,0,H,W); box(25.7,32.3,6.9,6.95,.3,8,C); box(28.98,29.02,6.95,6.97,.3,8,K)
 R=.625
@@ -115,22 +114,20 @@ for i in range(7): UP.append(box(25.4,25.45,5+i*.33,5.05+i*.33,U0,U0+3.4,K))
 UP.append(box(25.35,25.5,4.9,7.15,U0+3.4,U0+3.52,K))
 def fu(x0,x1,y0,y1,z0,z1,m,bv=0): UP.append(box(x0,x1,y0,y1,U0+z0,U0+z1,m,bv))
 # primary bedroom
-fu(-2.4,8.2,4.5,13,0,.05,SO); fu(1.2,7.4,.42,.75,0,3.6,C); fu(1.6,7,.75,7.6,.3,1,C); fu(1.55,7.05,.8,7.5,1,2,W,.2); fu(1.5,7.1,3.4,7.55,1.6,2.12,SO,.15)
-for x in(1.9,4.5): fu(x,x+2.2,1,2.3,2,2.6,W,.2)
-fu(-.9,.8,.5,1.9,0,1.8,C); fu(7.5,9.2,.5,1.9,0,1.8,C); fu(-2.2,.2,12,14.6,.2,1.4,SO,.2); fu(-2.2,.2,14,14.7,1.2,2.8,SO,.2)
+fu(1.2,7.4,.42,.75,0,3.6,C); fu(1.6,7,.75,7.6,.3,1,C); fu(1.55,7.05,.8,7.5,1,2,W,.2); fu(1.5,7.1,3.4,7.55,1.6,2.12,W,.15)
+fu(-.9,.8,.5,1.9,0,1.8,C); fu(7.5,9.2,.5,1.9,0,1.8,C);
 # ensuite
-fu(.2,2.7,16.1,21.2,.05,1.9,T,.35); fu(.5,2.4,16.5,20.8,1.88,1.92,SO); fu(2.65,10.4,21,23.3,1,2.6,C); fu(2.65,10.4,20.9,23.3,2.6,2.8,T); fu(2.7,10.3,23.22,23.29,3.6,7.4,G); fu(3.9,5.5,21.6,22.8,2.8,2.82,SO); fu(7.7,9.3,21.6,22.8,2.8,2.82,SO); fu(2.75,2.85,20.6,20.7,0,3.4,K)
+fu(2.65,10.4,21,23.3,1,2.6,C); fu(2.65,10.4,20.9,23.3,2.6,2.8,T);
 for x0,x1,y0,y1 in((36.6,47,21.52,21.6),(36.6,36.68,15.5,21.6),(46.92,47,11.3,21.6),(42.1,47,11.3,11.38),(32.65,36.2,7.55,7.62),(32.65,36.2,12.22,12.3)): UP.append(box(x0,x1,y0,y1,U0,U0+.5,ST2))
 for y in(7.38,10.2): UP.append(box(32.22,32.3,y,y+.22,U0,19.4,ST2)); UP.append(box(32.65,32.73,y,y+.22,U0,19.4,ST2))
 UP.append(box(32.22,32.3,7.38,10.42,19.25,19.5,ST2))
-fu(39.5,44.6,21.2,21.55,0,3.7,SO); fu(39.6,44.5,14.7,21.2,.3,1,SO); fu(39.55,44.55,14.65,21.1,1,2,W,.2); fu(39.5,44.6,14.6,17.6,1.6,2.12,SO,.15); fu(39.55,44.55,14.62,15.9,1.65,2.18,BR0:=mat('throw',(.45,.2,.13)),.1)
-for x in(39.8,42.1): fu(x,x+2.2,19.7,21,2,2.6,W,.2)
-fu(37.8,39.2,20.2,21.5,0,1.8,C); fu(44.9,46.3,20.2,21.5,0,1.8,C); fu(38.4,45.8,13.2,19,0,.05,SO)
+fu(39.6,44.5,14.7,21.2,.3,1,SO); fu(39.55,44.55,14.65,21.1,1,2,W,.2); fu(39.5,44.6,14.6,17.6,1.6,2.12,W,.15); fu(39.55,44.55,14.62,15.9,1.65,2.18,BR0:=mat('throw',(.45,.2,.13)),.1)
+fu(37.8,39.2,20.2,21.5,0,1.8,C); fu(44.9,46.3,20.2,21.5,0,1.8,C)
 fu(44.9,46.9,11.5,15.2,2.35,2.5,C); fu(45,46.8,11.55,11.65,0,2.35,C); fu(45,46.8,15.05,15.15,0,2.35,C); fu(43.6,45,12.6,14.1,1.4,1.6,SO,.1); fu(43.5,43.65,12.6,14.1,1.5,2.9,SO,.05)
 for x in(43.7,44.85):
     for y in(12.7,13.95): fu(x,x+.07,y,y+.07,0,1.4,C)
 # second bedroom
-fu(16.2,16.5,13.2,18.8,0,3.6,C); fu(16.5,23,13.5,18.5,.3,1,C); fu(16.5,22.9,13.45,18.55,1,2,W,.2); fu(19.4,22.95,13.4,18.6,1.6,2.12,SO,.15); fu(16.7,18,13.8,15.8,2,2.6,W,.2); fu(16.7,18,16.2,18.2,2,2.6,W,.2); fu(16.2,17.6,19,20.6,0,1.8,C); fu(18,25,12.4,20.4,0,.05,SO)
+fu(16.2,16.5,13.2,18.8,0,3.6,C); fu(16.5,23,13.5,18.5,.3,1,C); fu(16.5,22.9,13.45,18.55,1,2,W,.2); fu(19.4,22.95,13.4,18.6,1.6,2.12,W,.15); fu(16.2,17.6,19,20.6,0,1.8,C)
 for o in UP:
     if o: o.visible_shadow=False; o.visible_diffuse=False
 for o in CL: o.visible_shadow=False; o.visible_diffuse=False
@@ -138,17 +135,11 @@ for i in range(11): box(36.25,36.3,2.5+i*.44,2.54+i*.44,0,3.4,K)
 box(36.2,36.35,2.3,7.2,3.4,3.5,K); wallx(36.2,0,2.4); box(36.6,41.7,.5,2.3,0,8.5,C)
 # living / dining
 box(5.8,14.8,13.7,15.2,0,1.9,C); box(7.6,12.9,13.4,15.2,0,H,W); box(8.2,12.3,13.35,13.42,2,3.5,K)
-box(4,13,3.4,12,0,.05,SO); box(5,12,1.6,4.6,.4,1.5,SO,.15); box(4.9,12.1,.95,2,.38,2.7,SO,.15); box(4.85,5.8,.93,4.7,.36,2.1,SO,.15); box(11.2,12.15,.93,4.7,.36,2.1,SO,.15); box(7,10,6.6,8.8,1,1.25,F,.1); box(7.4,9.6,7,8.4,0,1,F)
-box(15.4,19.6,2.2,7,2.4,2.55,F,.05); box(17.2,17.8,3.4,5.8,0,2.4,F)
-for x in(14.9,20.1):
-    for y in(3.4,5.8): box(x-.6,x+.6,y-.6,y+.6,1.4,1.55,SO,.05); box(x-.6 if x<17 else x+.5,x-.5 if x<17 else x+.6,y-.6,y+.6,1.4,2.8,SO,.05)
-box(1.2,2.1,13,13.9,0,1.2,T,.1)
-for k in range(9): box(1.2+.3*math.cos(k*2.1),1.9+.4*math.cos(k*2.1),13.1+.4*math.sin(k*1.7)-.5,13.7+.4*math.sin(k*1.7),2+k*.42,2.4+k*.42,L,.15)
 # light
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.93,.96,1,1); w.node_tree.nodes['Background'].inputs[1].default_value=1
 sun=bpy.data.lights.new('s','SUN'); sun.energy=1.6; sun.angle=.05; so=bpy.data.objects.new('s',sun); so.rotation_euler=(math.radians(52),0,math.radians(-60)); S.collection.objects.link(so)
 
-BR=mat('brick',(.40,.17,.11)); SD=mat('siding',(.13,.14,.15)); RF=mat('roof',(.10,.10,.11)); ST=mat('stucco',(.86,.86,.84)); WD=mat('soffit',(.58,.27,.12)); CO=mat('conc',(.55,.55,.54)); TR=mat('tree',(.13,.2,.16))
+BR=mat('brick',(.23,.10,.07)); SD=mat('siding',(.05,.053,.06)); RF=mat('roof',(.05,.05,.055)); ST=mat('stucco',(.86,.86,.84)); WD=mat('soffit',(.58,.27,.12)); CO=mat('conc',(.55,.55,.54)); TR=mat('tree',(.06,.10,.07))
 GL=mat('warm',(.95,.80,.58)); GL.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.75,.45,1); GL.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.45
 def poly(v,f,m):
     me=bpy.data.meshes.new('p'); me.from_pydata(v,[],f); o=bpy.data.objects.new('p',me); S.collection.objects.link(o); me.materials.append(m); return o
@@ -156,7 +147,7 @@ def ext(Y,paul):
     n0=len(S.collection.objects)
     def b(x0,x1,y0,y1,z0,z1,m): p,q=sorted((Y(y0),Y(y1))); return box(x0,x1,p,q,z0,z1,m)
     up=[]
-    b(0,45.2,0.02,21.98,-2.3,-.05,ST); b(42.2,47.5,0,11,-2.3,-.05,CO)
+    b(0,45.2,0.02,21.98,-2.3,-.05,ST); b(42.2,47.42,0,11,-2.3,-.05,CO)
     # brick entry with arch
     arc=[(5.5-3.5*math.cos(a*math.pi/28),8.7+3.5*math.sin(a*math.pi/28)) for a in range(29)]
     pr=[(0,-2.3),(2,-2.3)]+arc+[(9,-2.3),(11,-2.3),(11,11.6),(5.5,18),(0,11.6)]; n=len(pr)
@@ -202,12 +193,11 @@ box(78,84,-70,125,-2.3,-2.2,CO); box(88,140,-70,125,-2.35,-2.28,mat('road',(.42,
 box(-75,-55,-6,15,-2.3,9,ST); poly([(-54,-8,9),(-54,17,9),(-54,4.5,18),(-76,-8,9),(-76,17,9),(-76,4.5,18)],[(0,1,2),(3,4,5),(0,2,5,3),(1,2,5,4)],SO)
 def cone(x,y,r,h):
     n=10; poly([(x+r*math.cos(i*2*math.pi/n),y+r*math.sin(i*2*math.pi/n),-1.6) for i in range(n)]+[(x,y,h)],[(i,(i+1)%n,n) for i in range(n)],TR)
-for x,y,r,h in((40,-12,5,22),(30,-16,6,30),(52,-15,4,15),(38,63,5,24),(28,70,6,32),(50,68,4,17),(5,-20,8,36),(0,74,8,38),(-62,-14,5,17),(-70,24,6,19),(-66,34,5,15),(-64,-24,6,20)): cone(x,y,r,h)
 box(42.2,42.24,-.02,3,0,10.2,ST); box(42.2,42.24,8.1,11.2,0,10.2,ST); box(21.38,25.72,7.2,7.23,0,H,W); box(42,44.7,11.7,21.5,0,.02,F)
 box(21.35,21.4,0,7.24,0,H,W); box(34.82,42,11.19,21.5,0,.02,F)
-gr=mat('ground2',(.80,.80,.79)); box(140,1500,-1200,1200,-26,-25,gr); box(330,362,-1200,1200,-25,-24.8,mat('hwy',(.42,.43,.45)))
+gr=mat('ground2',(.42,.32,.19)); box(140,1500,-1200,1200,-26,-25,gr); box(330,362,-1200,1200,-25,-24.4,mat('hwy',(.20,.20,.21)))
 # front door on its hinge
-DR=box(-.09,.09,-3.45,0,0,8,K); hd=box(.1,.2,-3.1,-3,2,6,SO); hd.parent=DR; DR.location=(42.4,8.05,0)
+DR=box(-.09,.09,-3.45,0,0,8,K); hd=box(.12,.2,-3.1,-3.02,2,6,mat('pull',(.55,.54,.52))); hd.parent=DR; DR.location=(42.4,8.05,0)
 import json; CAM=json.load(open('cp/cam60.json'))
 def frame(i):
     PANE.hide_render=i>500
@@ -215,6 +205,9 @@ def frame(i):
     co.location=(x,y,z); co.rotation_euler=Vector((math.cos(yw)*math.cos(pt),math.sin(yw)*math.cos(pt),math.sin(pt))).to_track_quat('-Z','Y').to_euler(); cam.angle=math.radians(72)
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; cam.clip_start=.05; cam.sensor_width=36
 
+cam.clip_end=1600
+exec(open('cp/detail.py').read())
+for x in(21.4,26.3): tube([(x,14,6.6),(x,14,H)],.02,K,6); lathe(x,14,[(.3,6.2),(.42,6.26),(.45,6.4),(.42,6.55),(.28,6.62),(.05,6.64)],K,n=32); mesh([(x+.27*math.cos(-a*math.pi/12),14+.27*math.sin(-a*math.pi/12),6.195) for a in range(24)],[tuple(range(24))],LT); lathe(x,14,[(.2,H-.06),(.2,H)],K,n=20)
 S.render.engine='BLENDER_WORKBENCH'; S.view_settings.view_transform='Standard'
 for m in bpy.data.materials:
     b=m.node_tree.nodes['Principled BSDF']; c=list(b.inputs['Base Color'].default_value); m.diffuse_color=(*c[:3],b.inputs['Alpha'].default_value); m.roughness=.9
@@ -227,11 +220,12 @@ for o in S.objects:
     m=o.data.materials[0]
     if m==G and o.data.vertices[0].co.y<23.2: o.hide_render=True; continue
     c=m.diffuse_color; me=o.data; at=me.color_attributes.new('Col','FLOAT_COLOR','CORNER'); me.color_attributes.active_color=at; me.color_attributes.render_color_index=0; R3=o.matrix_world.to_3x3()
+    T_=TINT.get(me.name)
     for p in me.polygons:
         n=(R3@p.normal).normalized()
         if m in(RF,TR) and n.z<0 and len(p.vertices)<5 and m==RF: n=-n if n.z>-.2 else n
-        k=.70+.28*max(n.z,0)+.18*max(-n.z,0)+.17*max(n.x,0)+.08*max(-n.x,0)+.24*max(-n.y,0)
-        col=[min(1,(v**.86)*1.05*k) for v in c[:3]]
+        k=.68+.30*max(n.z,0)+.18*max(-n.z,0)+.17*max(n.x,0)+.08*max(-n.x,0)+.24*max(-n.y,0)
+        col=[min(1,(v**.86)*1.05*k) for v in c[:3]] if not T_ else [min(1,(v**.86)*1.05*k*T_[p.index]) for v in c[:3]]
         for l in p.loop_indices: at.data[l].color=(*col,1)
 g.light='FLAT'; g.color_type='VERTEX'; g.show_shadows=False; g.show_cavity=True; g.cavity_type='WORLD'; g.cavity_ridge_factor=0; g.cavity_valley_factor=.9; h.matcap_ssao_distance=2.5; h.matcap_ssao_samples=24; g.show_specular_highlight=False
 S.render.resolution_x=int(ARG[2]); S.render.resolution_y=int(ARG[2])*9//16; S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=95
