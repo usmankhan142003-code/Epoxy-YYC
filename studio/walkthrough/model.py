@@ -98,10 +98,10 @@ CL=[quad([(-3,.3,20.3),(9.85,.3,20.3),(9.85,7.85,23.95),(-3,7.85,23.95)]),quad([
 CL+=[box(9.45,36.4,0,22,U1,U1+.15),box(36.4,42.2,0,11.1,U1,U1+.15)]
 CL+=[quad([(36.3,11.05,20.3),(47.4,11.05,20.3),(47.4,16.5,24.85),(36.3,16.5,24.85)]),quad([(36.3,21.95,20.3),(47.4,21.95,20.3),(47.4,16.5,24.85),(36.3,16.5,24.85)]),quad([(36.6,11.05,20.31),(36.6,21.95,20.31),(36.6,16.5,24.85)]),quad([(47,11.05,20.31),(47,21.95,20.31),(47,16.5,24.85)])]
 CL+=[box(-.7,9.45,15.2,23.8,U1,U1+.16)]
-box(21.2,36.7,.02,.49,10.1,11.25,W); box(21.25,21.65,.49,7.15,10.1,11.25,W)
+for q in((21.65,21.94,.5,7.17,0,U1),(21.9,26.1,.44,.53,0,U1),(31.9,36.25,.44,.53,0,U1),(26.1,31.9,.44,.53,0,16.25),(26.1,31.9,.44,.53,19.25,U1),(25.12,32.68,4.52,4.6,0,11.26),(25.12,25.2,4.52,7.17,0,11.26)): UP.append(box(*q,W))
 def art(ax,p,a,b,c,d,q):
     lo,hi=sorted((p,p+q)); UP.append(box(a,b,lo,hi,c,d,K) if ax=='y' else box(lo,hi,a,b,c,d,K)); lo,hi=sorted((p,p+q*1.3)); UP.append(box(a+.12,b-.12,lo,hi,c+.12,d-.12,SO) if ax=='y' else box(lo,hi,a+.12,b-.12,c+.12,d-.12,SO))
-art('y',10.75,20.4,23,14.3,18,-.08); art('y',10.75,14.6,17.2,14.3,18,-.08); art('x',21.65,1.4,3.8,12.6,16.2,.08)
+art('y',10.75,20.4,23,14.3,18,-.08); art('y',10.75,14.6,17.2,14.3,18,-.08); art('x',21.94,1.4,3.8,12.6,16.2,.08)
 for x0,x1,y0,y1 in((12.9,24.7,10.68,10.75),(27.6,32.3,10.68,10.75),(12.9,21.4,7.15,7.2),(16.2,27.8,21.5,21.6),(-2.6,9.4,15.12,15.2),(-2.6,9.4,.4,.48)): UP.append(box(x0,x1,y0,y1,U0,U0+.5,ST2))
 for x in(24.75,27.4): UP.append(box(x,x+.22,10.66,10.75,U0,19.4,ST2))
 UP.append(box(24.75,27.62,10.66,10.75,19.25,19.5,ST2))
@@ -208,17 +208,36 @@ box(21.35,21.4,0,7.24,0,H,W); box(34.82,42,11.19,21.5,0,.02,F)
 gr=mat('ground2',(.80,.80,.79)); box(140,1500,-1200,1200,-26,-25,gr); box(330,362,-1200,1200,-25,-24.8,mat('hwy',(.42,.43,.45)))
 # front door on its hinge
 DR=box(-.09,.09,-3.45,0,0,8,K); hd=box(.1,.2,-3.1,-3,2,6,SO); hd.parent=DR; DR.location=(42.4,8.05,0)
-import json; CAM=json.load(open('cp/cam6.json'))
+import json; CAM=json.load(open('cp/cam60.json'))
 def frame(i):
-    PANE.hide_render=i>200
-    x,y,z,yw,pt=CAM[i]; u=max(0,min(1,(i-92)/50)); u=u*u*(3-2*u); DR.rotation_euler=(0,0,-math.radians(138)*u)
+    PANE.hide_render=i>500
+    x,y,z,yw,pt=CAM[i]; u=max(0,min(1,(i*.4-92)/50)); u=u*u*(3-2*u); DR.rotation_euler=(0,0,-math.radians(138)*u)
     co.location=(x,y,z); co.rotation_euler=Vector((math.cos(yw)*math.cos(pt),math.sin(yw)*math.cos(pt),math.sin(pt))).to_track_quat('-Z','Y').to_euler(); cam.angle=math.radians(72)
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; cam.clip_start=.05; cam.sensor_width=36
 
-S.render.engine='CYCLES'; S.cycles.use_denoising=True; S.cycles.max_bounces=4; S.view_settings.view_transform='Standard'; S.view_settings.exposure=-.1; S.render.threads_mode='FIXED'; S.render.threads=1
-S.cycles.samples=int(ARG[2]); S.render.resolution_x=int(ARG[3]); S.render.resolution_y=int(ARG[3])*9//16
-import os
+S.render.engine='BLENDER_WORKBENCH'; S.view_settings.view_transform='Standard'
+for m in bpy.data.materials:
+    b=m.node_tree.nodes['Principled BSDF']; c=list(b.inputs['Base Color'].default_value); m.diffuse_color=(*c[:3],b.inputs['Alpha'].default_value); m.roughness=.9
+GL.diffuse_color=(1,.8,.5,1)
+w.color=(.80,.87,.95); h=S.display; h.render_aa='8'; h.light_direction=(-.45,-.35,.82); h.shadow_shift=.1; g=h.shading
+
+bpy.context.view_layer.update()
+for o in S.objects:
+    if o.type!='MESH' or not o.data.materials: continue
+    m=o.data.materials[0]
+    if m==G and o.data.vertices[0].co.y<23.2: o.hide_render=True; continue
+    c=m.diffuse_color; me=o.data; at=me.color_attributes.new('Col','FLOAT_COLOR','CORNER'); me.color_attributes.active_color=at; me.color_attributes.render_color_index=0; R3=o.matrix_world.to_3x3()
+    for p in me.polygons:
+        n=(R3@p.normal).normalized()
+        if m in(RF,TR) and n.z<0 and len(p.vertices)<5 and m==RF: n=-n if n.z>-.2 else n
+        k=.70+.28*max(n.z,0)+.18*max(-n.z,0)+.17*max(n.x,0)+.08*max(-n.x,0)+.24*max(-n.y,0)
+        col=[min(1,(v**.86)*1.05*k) for v in c[:3]]
+        for l in p.loop_indices: at.data[l].color=(*col,1)
+g.light='FLAT'; g.color_type='VERTEX'; g.show_shadows=False; g.show_cavity=True; g.cavity_type='WORLD'; g.cavity_ridge_factor=0; g.cavity_valley_factor=.9; h.matcap_ssao_distance=2.5; h.matcap_ssao_samples=24; g.show_specular_highlight=False
+S.render.resolution_x=int(ARG[2]); S.render.resolution_y=int(ARG[2])*9//16; S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=95
+import os,time; t0=time.time(); n=0
 for f in eval(ARG[1]):
-    p=f'{out}/{f:03d}.png'
+    p=f'{out}/{f:04d}.jpg'
     if os.path.exists(p): continue
-    frame(f); S.render.filepath=p; bpy.ops.render.render(write_still=True)
+    frame(f); S.render.filepath=p; bpy.ops.render.render(write_still=True); n+=1
+print('TIME',n,round(time.time()-t0,1),flush=True)
