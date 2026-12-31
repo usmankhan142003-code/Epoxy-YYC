@@ -2,7 +2,7 @@
 # python walk.py out_dir start end step samples width | python walk.py out_dir still x y z tx ty tz hfov
 import bpy, sys, math
 from mathutils import Vector
-a=sys.argv[1:]; out=a[0]
+a=sys.argv[1:]; ARG=a; out=a[0]
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 def mat(n,c,r=.8,alpha=None):
     m=bpy.data.materials.new(n); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*c,1); b.inputs['Roughness'].default_value=r
@@ -17,7 +17,10 @@ def box(x0,x1,y0,y1,z0,z1,m=W,bev=0):
 H=10.1; t=.5
 # shell
 box(-60,140,-70,125,-3,-2.3,mat('ground',(.87,.88,.90))); box(0,42.2,0,22,-.02,0,F); box(34.5,45.2,11.2,22,-.02,0,F); box(42.2,47.6,0,11,-.3,-.02,T)
-ce=[box(0,42.2,0,22,H,H+.2),box(42.2,45.2,11.2,22,H,H+.2)]
+ce=[]
+for x0,x1,y0,y1 in((-3,21.65,0,22),(36.2,42.2,0,22),(42.2,45.2,11.2,22),(21.65,36.2,7.15,22),(25.2,32.5,4.7,7.15),(2.3,10.8,22,23.8)):
+    ce.append(box(x0,x1,y0,y1,H,11.22)); ce.append(box(x0+.01,x1-.01,y0+.01,y1-.01,11.22,11.25,F))
+ce.append(box(-.6,9.6,15.75,23.3,11.25,11.27,CT:=mat('tile',(.70,.67,.62))))
 for o in ce: o.visible_shadow=False; o.visible_diffuse=False
 def wallx(x,y0,y1,holes=()):   # wall on a line of constant x
     y=y0
@@ -56,10 +59,68 @@ for x in (20.2,22.7,25.2,27.6):
 for x in(21.4,26.3): box(x,x+.04,14,14.04,6.6,H,K); box(x-.35,x+.4,13.65,14.4,6.2,6.6,K,.15)
 # stair block
 wallx(21.4,0,7.2); wally(6.7,21.4,25.5); wallx(25.2,4.9,7.2); wally(4.6,25.5,32.6); box(25.72,32.3,5.12,6.9,0,H,W); box(25.7,32.3,6.9,6.95,.3,8,C); box(28.98,29.02,6.95,6.97,.3,8,K)
-for i in range(4): box(32.7,36.2,4.7,7.2-i*.8,0,(i+1)*.6,C)
-for i in range(13): box(25.7,36.2-i*.83,.5,4.7,2.4+i*.6,3+i*.6,C)
+R=.625
+for i in range(3): box(32.62,36.2,7.15-.84*(i+1),7.15-.84*i,0,R*(i+1),C)
+box(32.66,36.2,.5,4.63,0,2.5,C); box(21.65,25.13,.5,4.64,7.9,8.75,C)
+for i in range(9): box(32.66-.837*(i+1),32.66-.837*i,.5,4.6,max(0,R*(i+5)-2.2),R*(i+5),C)
+for i in range(3): box(21.9,25.2,4.64+.84*i,4.64+.84*(i+1),R*(i+15)-1,R*(i+15),C)
+ST2=mat('trim',(.93,.93,.92))
+# upper floor from the plan
+U0,U1=11.25,20.33; UP=[]
+def wx(x,y0,y1,holes=(),z0=U0,z1=U1,th=.4,m=W):
+    y=y0
+    for a,b,c,d in sorted(holes): UP.append(box(x,x+th,y,a,z0,z1,m)); UP.append(box(x,x+th,a,b,d,z1,m)); (c>z0) and UP.append(box(x,x+th,a,b,z0,c,m)); y=b
+    UP.append(box(x,x+th,y,y1,z0,z1,m))
+def wy(y,x0,x1,holes=(),z0=U0,z1=U1,th=.4,m=W):
+    x=x0
+    for a,b,c,d in sorted(holes): UP.append(box(x,a,y,y+th,z0,z1,m)); UP.append(box(a,b,y,y+th,d,z1,m)); (c>z0) and UP.append(box(a,b,y,y+th,z0,c,m)); x=b
+    UP.append(box(x,x1,y,y+th,z0,z1,m))
+def fr(ax,p,a,b,c,d,n):
+    for i in range(n+1): q=a+(b-a)*i/n; UP.append(box(p,p+.14,q-.07,q+.07,c,d,K) if ax=='x' else box(q-.07,q+.07,p,p+.14,c,d,K))
+    for z in(c,d): UP.append(box(p,p+.14,a,b,z-.07,z+.07,K) if ax=='x' else box(a,b,p,p+.14,z-.07,z+.07,K))
+wy(0,-3,42.2,[(26.1,31.9,16.25,19.25)]); fr('y',.1,26.1,31.9,16.25,19.25,2)
+wy(21.6,-.67,2.6); wy(21.6,10.5,45.2,[(19.5,24.5,14.25,19.25)]); fr('y',21.7,19.5,24.5,14.25,19.25,2)
+wy(23.3,2.3,10.8); wx(2.25,21.65,23.35); wx(10.45,21.65,23.35)
+wx(-3,.4,15.2,[(4.1,11.5,12.75,19.25)]); fr('x',-2.9,4.1,11.5,12.75,19.25,3); UP.append(box(-2.9,-2.76,4.1,11.5,14.1,14.24,K))
+wx(-.67,15.6,21.6,[(16,20.8,14.25,19.25)],m=CT); fr('x',-.57,16,20.8,14.25,19.25,2)
+wy(15.2,-3,9.5,[(4.7,7.76,U0,19.25)]); wx(9.45,.4,7.1); wx(9.45,10.75,15.2)
+wy(10.75,9.85,24.97); wy(10.76,27.4,36.2); UP.append(box(24.97,27.4,10.75,11.15,19.25,U1)); wy(6.75,9.85,21.4)
+wx(12.5,7.15,10.75,[(7.6,10.2,U0,19.25)],th=.35); wx(32.3,4.7,10.75,th=.35); UP.append(box(32.24,32.3,7.6,10.2,U0,19.25,SO))
+wx(21.25,.4,7.15); wx(36.2,.4,10.75,z0=10.1); wy(7.15,32.65,36.2,z0=10.1); wx(15.8,11.15,21.6,th=.35); wx(27.85,11.15,21.6)
+wx(9.85,11.15,14.4,th=.3); wy(14.4,9.85,15.8,th=.3)
+UP+= [box(12.85,12.9,14.7,21.6,U0,18.5,G),box(10.2,10.3,12,14.3,U0,U0+.01,W)]
+def quad(v,m=W): me=bpy.data.meshes.new('q'); me.from_pydata(v,[],[tuple(range(len(v)))]); o=bpy.data.objects.new('q',me); S.collection.objects.link(o); me.materials.append(m); UP.append(o); return o
+CL=[quad([(-3,.3,20.3),(9.85,.3,20.3),(9.85,7.85,23.95),(-3,7.85,23.95)]),quad([(-3,15.3,20.3),(9.85,15.3,20.3),(9.85,7.85,23.95),(-3,7.85,23.95)]),quad([(-2.6,.3,20.32),(-2.6,15.3,20.32),(-2.6,7.85,23.95)]),quad([(9.45,.3,20.32),(9.45,15.3,20.32),(9.45,7.85,23.95)])]
+CL+=[box(9.45,42.2,0,22,U1,U1+.15),box(-.7,9.45,15.2,23.8,U1,U1+.16)]
+box(21.2,36.7,.02,.49,10.1,11.25,W); box(21.25,21.65,.49,7.15,10.1,11.25,W)
+def art(ax,p,a,b,c,d,q):
+    lo,hi=sorted((p,p+q)); UP.append(box(a,b,lo,hi,c,d,K) if ax=='y' else box(lo,hi,a,b,c,d,K)); lo,hi=sorted((p,p+q*1.3)); UP.append(box(a+.12,b-.12,lo,hi,c+.12,d-.12,SO) if ax=='y' else box(lo,hi,a+.12,b-.12,c+.12,d-.12,SO))
+art('y',10.75,20.4,23,14.3,18,-.08); art('y',10.75,14.6,17.2,14.3,18,-.08); art('x',21.65,1.4,3.8,12.6,16.2,.08)
+for x0,x1,y0,y1 in((12.9,24.7,10.68,10.75),(27.6,32.3,10.68,10.75),(12.9,21.4,7.15,7.2),(16.2,27.8,21.5,21.6),(-2.6,9.4,15.12,15.2),(-2.6,9.4,.4,.48)): UP.append(box(x0,x1,y0,y1,U0,U0+.5,ST2))
+for x in(24.75,27.4): UP.append(box(x,x+.22,10.66,10.75,U0,19.4,ST2))
+UP.append(box(24.75,27.62,10.66,10.75,19.25,19.5,ST2))
+v=[(32.6-i*7.5,.5+d,6+i*5.6+e) for i in(0,1) for d in(0,.15) for e in(0,.15)]; me=bpy.data.meshes.new('h'); me.from_pydata(v,[],[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]); o=bpy.data.objects.new('h',me); S.collection.objects.link(o); me.materials.append(K)
+# railing round the stairs
+for a,b in((25.4,32.3),):
+    n=20
+    for i in range(n+1): UP.append(box(a+(b-a)*i/n,a+(b-a)*i/n+.05,4.95,5,U0,U0+3.4,K))
+    UP.append(box(a,b,4.9,5.05,U0+3.4,U0+3.52,K))
+for i in range(7): UP.append(box(25.4,25.45,5+i*.33,5.05+i*.33,U0,U0+3.4,K))
+UP.append(box(25.35,25.5,4.9,7.15,U0+3.4,U0+3.52,K))
+def fu(x0,x1,y0,y1,z0,z1,m,bv=0): UP.append(box(x0,x1,y0,y1,U0+z0,U0+z1,m,bv))
+# primary bedroom
+fu(-2.4,8.2,4.5,13,0,.05,SO); fu(1.2,7.4,.42,.75,0,3.6,C); fu(1.6,7,.75,7.6,.3,1,C); fu(1.55,7.05,.8,7.5,1,2,W,.2); fu(1.5,7.1,3.4,7.55,1.6,2.12,SO,.15)
+for x in(1.9,4.5): fu(x,x+2.2,1,2.3,2,2.6,W,.2)
+fu(-.9,.8,.5,1.9,0,1.8,C); fu(7.5,9.2,.5,1.9,0,1.8,C); fu(-2.2,.2,12,14.6,.2,1.4,SO,.2); fu(-2.2,.2,14,14.7,1.2,2.8,SO,.2)
+# ensuite
+fu(.2,2.7,16.1,21.2,.05,1.9,T,.35); fu(.5,2.4,16.5,20.8,1.88,1.92,SO); fu(2.65,10.4,21,23.3,1,2.6,C); fu(2.65,10.4,20.9,23.3,2.6,2.8,T); fu(2.7,10.3,23.22,23.29,3.6,7.4,G); fu(3.9,5.5,21.6,22.8,2.8,2.82,SO); fu(7.7,9.3,21.6,22.8,2.8,2.82,SO); fu(2.75,2.85,20.6,20.7,0,3.4,K)
+# second bedroom
+fu(16.2,16.5,13.2,18.8,0,3.6,C); fu(16.5,23,13.5,18.5,.3,1,C); fu(16.5,22.9,13.45,18.55,1,2,W,.2); fu(19.4,22.95,13.4,18.6,1.6,2.12,SO,.15); fu(16.7,18,13.8,15.8,2,2.6,W,.2); fu(16.7,18,16.2,18.2,2,2.6,W,.2); fu(16.2,17.6,19,20.6,0,1.8,C); fu(18,25,12.4,20.4,0,.05,SO)
+for o in UP:
+    if o: o.visible_shadow=False; o.visible_diffuse=False
+for o in CL: o.visible_shadow=False; o.visible_diffuse=False
 for i in range(11): box(36.25,36.3,2.5+i*.44,2.54+i*.44,0,3.4,K)
-box(36.2,36.35,2.3,7.2,3.4,3.5,K); wallx(36.1,0,2.4); box(36.6,41.7,.5,2.3,0,8.5,C)
+box(36.2,36.35,2.3,7.2,3.4,3.5,K); wallx(36.2,0,2.4); box(36.6,41.7,.5,2.3,0,8.5,C)
 # living / dining
 box(5.8,14.8,13.7,15.2,0,1.9,C); box(7.6,12.9,13.4,15.2,0,H,W); box(8.2,12.3,13.35,13.42,2,3.5,K)
 box(4,13,3.4,12,0,.05,SO); box(5,12,1.6,4.6,.4,1.5,SO,.15); box(4.9,12.1,.95,2,.38,2.7,SO,.15); box(4.85,5.8,.93,4.7,.36,2.1,SO,.15); box(11.2,12.15,.93,4.7,.36,2.1,SO,.15); box(7,10,6.6,8.8,1,1.25,F,.1); box(7.4,9.6,7,8.4,0,1,F)
@@ -77,6 +138,7 @@ GL=mat('warm',(.95,.80,.58)); GL.node_tree.nodes['Principled BSDF'].inputs['Emis
 def poly(v,f,m):
     me=bpy.data.meshes.new('p'); me.from_pydata(v,[],f); o=bpy.data.objects.new('p',me); S.collection.objects.link(o); me.materials.append(m); return o
 def ext(Y,paul):
+    if not paul: box(45.1,45.2,11.2,22,10.1,20.3,W)
     n0=len(S.collection.objects)
     def b(x0,x1,y0,y1,z0,z1,m): p,q=sorted((Y(y0),Y(y1))); return box(x0,x1,p,q,z0,z1,m)
     up=[]
@@ -98,7 +160,8 @@ def ext(Y,paul):
     up+=[slope([(44.2,-2,20.5),(44.2,16.5,20.5),(20,16.5,28.5),(20,4.9,28.5)]),slope([(44.2,-2,20.5),(20,4.9,28.5),(-3,-2,20.5)])]
     # upper floor
     fr=SD if paul else ST
-    up+=[b(0,42.2,0,11.01,10.35,20.3,ST),b(42.2,42.3,0,11,10.35,20.3,SD),b(0,45.3,11,22,10.35,20.3,ST),b(45.2,47.4,11,22,10,20.3,ST),b(47.4,47.5,11,22,10,20.3,fr)]
+    up+=[] if not paul else [b(0,42.2,0,11.01,10.35,20.3,ST),b(0,45.3,11,22,10.35,20.3,ST)]
+    up+=[b(42.2,42.3,0,11,10.35,20.3,SD),b(45.2,47.4,11,22,10,20.3,ST),b(47.4,47.5,11,22,10,20.3,fr)]
     up.append(poly([(47.5,Y(11),20.3),(47.5,Y(22),20.3),(47.5,Y(16.5),28.6)],[(0,1,2)],fr)); up.append(b(47.5,47.55,16.25,16.75,21.4,26.2,K))
     def win(x,y0,y1,z0,z1,g):
         o=[b(x,x+.04,y0,y1,z0,z1,g)] if g else []
@@ -127,16 +190,16 @@ for x,y,r,h in((40,-12,5,22),(30,-16,6,30),(52,-15,4,15),(38,63,5,24),(28,70,6,3
 box(42.2,42.24,-.02,3,0,10.2,ST); box(42.2,42.24,8.1,11.2,0,10.2,ST); box(21.38,25.72,7.2,7.23,0,H,W); box(42,44.7,11.7,21.5,0,.02,F)
 # front door on its hinge
 DR=box(-.09,.09,-3.45,0,0,8,K); hd=box(.1,.2,-3.1,-3,2,6,SO); hd.parent=DR; DR.location=(42.4,8.05,0)
-import json; CAM=json.load(open('cp/cam.json'))
+import json; CAM=json.load(open('cp/cam2.json'))
 def frame(i):
     x,y,z,yw,pt=CAM[i]; u=max(0,min(1,(i-92)/50)); u=u*u*(3-2*u); DR.rotation_euler=(0,0,-math.radians(138)*u)
     co.location=(x,y,z); co.rotation_euler=Vector((math.cos(yw)*math.cos(pt),math.sin(yw)*math.cos(pt),math.sin(pt))).to_track_quat('-Z','Y').to_euler(); cam.angle=math.radians(72)
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; cam.clip_start=.05; cam.sensor_width=36
 
 S.render.engine='CYCLES'; S.cycles.use_denoising=True; S.cycles.max_bounces=4; S.view_settings.view_transform='Standard'; S.view_settings.exposure=-.1; S.render.threads_mode='FIXED'; S.render.threads=1
-S.cycles.samples=int(a[2]); S.render.resolution_x=int(a[3]); S.render.resolution_y=int(a[3])*9//16
+S.cycles.samples=int(ARG[2]); S.render.resolution_x=int(ARG[3]); S.render.resolution_y=int(ARG[3])*9//16
 import os
-for f in eval(a[1]):
+for f in eval(ARG[1]):
     p=f'{out}/{f:03d}.png'
     if os.path.exists(p): continue
     frame(f); S.render.filepath=p; bpy.ops.render.render(write_still=True)
