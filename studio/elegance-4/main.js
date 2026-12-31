@@ -24,7 +24,7 @@ vec3 far(sampler2D t,vec2 u){vec3 c=vec3(0.);for(int y=-2;y<3;y++)for(int x=-2;x
 // g: focus x, centre y, width, height of the picture on screen. k: push, parallax, blend, 1 = blend is a finish sweeping across
 vec3 lay(sampler2D ta,sampler2D tb,sampler2D td,vec2 s,vec4 g,vec4 k,vec3 w,out float z){
  vec2 u=vec2((s.x-.5)/g.z+g.x,(s.y-g.y)/g.w+.5);z=texture(td,clamp(u,0.,1.)).r;
- for(int i=0;i<2;i++){vec2 q=(u-.5)/(1.+k.x*(.7+.4*z))+.5+mo*k.y*(z-.4);z=texture(td,clamp(q,0.,1.)).r;if(i==1)u=q;}
+ for(int i=0;i<2;i++){vec2 q=(u-.5)/(1.+k.x)+.5+mo*k.y*(z-.4);z=texture(td,clamp(q,0.,1.)).r;if(i==1)u=q;}
  float over=max(-u.y,u.y-1.);vec2 m=vec2(u.x,u.y<0.?-u.y:u.y>1.?2.-u.y:u.y);m=clamp(m,.0015,.9985);
  float e=k.z;if(k.w>.5){float r=distance((u-w.xy)*vec2(1.78,1.),vec2(0.));e=smoothstep(w.z*2.4,w.z*2.4-.5,r);}
  vec3 c=mix(texture(ta,m).rgb,texture(tb,m).rgb,e);
@@ -92,7 +92,7 @@ if(f==='x'||f==='f')doorway(q,s,g);
   return{a:A[0],b:B||A[0],d:flat,g,k:[0,0,B?ez(x-i):0,0],w:[0,0,0]}}
  const o=q;bring(q.r);if(!o.a)return null;let w=[.5,.5,0];if(o.sw){const e=seg(now-o.sw,0,calm?1:900);w=[o.at[0]/100,o.at[1]/100,ez(e)];if(e>=1){if(o.a!==o.b)gl.deleteTexture(o.a);o.a=o.b;o.sw=null}else busy=true}
  const af=SRC[q.i-1]?.f,bf=SRC[q.i+1]?.f,push=(af&&bf?Math.sin(Math.PI*seg(s,q.s0+.16,q.s1-.14))*.03:af?ez(seg(s,q.s0+.16,q.s1))*.05:(t-.5)*.09+.045)*(calm?0:1),quiet=(af?seg(s,q.s0+.16,q.s0+.45):1)*(bf?1-seg(s,q.s1-.4,q.s1-.14):1);
- return{a:o.a,b:o.b,d:o.d||flat,g,k:[push,(tall?.02:.026)*quiet,0,o.sw?1:0],w}}
+ return{a:o.a,b:o.b,d:o.d||flat,g,k:[push,(tall?.008:.011)*quiet,0,o.sw?1:0],w}}
 let busy=false;const bind=(u,t)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t)};
 function tick(now){raf=0;const raw=now-last,dt=Math.min(50,raw)/16.7;last=now;busy=false;
  if(crisp){crisp=false;if(dpr<dMax)setPx()}
@@ -125,7 +125,7 @@ const touched=()=>{if(!seenHint){seenHint=true;$('#hint').classList.add('off')}}
 ui.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset,r=shown;let q;if(d.el){el[r]=d.el;q=`[data-el=${d.el}]`}else if(d.v){touched();q=`[data-v="${d.v}"]`;if(el[r]==='all'){for(const r of KEYS){for(const e in S[r])S[r][e]=lv(r,e,+d.v);if(ROOM[r].st)paint(r)}}else set(r,el[r],+d.v,R[r].e[el[r]])}draw();$(q,ui)?.focus({preventScroll:true})});
 // touch the cabinet, wall or floor itself
 const mk={},maskOf=(r,e)=>mk[r+e]||(mk[r+e]=keep(`${r}_${e}_${O(r,e)[2][1]}`).then(m=>{const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d',{willReadFrequently:true}),b=L[r][e],s=.125;x.drawImage(m,b[0]*s,b[1]*s,b[2]*s,b[3]*s);return x.getImageData(0,0,320,180).data}));
-async function under(x,y){const r=shown;if(!r||!G1)return null;const z=1+K1[0]*.8,u=(((x/vw-.5)/G1[2]+G1[0])-.5)/z+.5,v=(((y/vh-G1[1])/G1[3]+.5)-.5)/z+.5;if(u<0||u>1||v<0||v>1)return null;const p=(Math.floor(v*179)*320+Math.floor(u*319))*4+3;for(const e of TAP)if(e in R[r].e&&(await maskOf(r,e))[p]>110)return[r,e,u*100,v*100];return null}
+async function under(x,y){const r=shown;if(!r||!G1)return null;const z=1+K1[0],u=(((x/vw-.5)/G1[2]+G1[0])-.5)/z+.5,v=(((y/vh-G1[1])/G1[3]+.5)-.5)/z+.5;if(u<0||u>1||v<0||v>1)return null;const p=(Math.floor(v*179)*320+Math.floor(u*319))*4+3;for(const e of TAP)if(e in R[r].e&&(await maskOf(r,e))[p]>110)return[r,e,u*100,v*100];return null}
 cv.addEventListener('click',async ev=>{const h=await under(ev.clientX,ev.clientY);if(!h||h[0]!==shown)return;const[r,e,u,v]=h;touched();el[r]=e;set(r,e,(S[r][e]+1)%O(r,e)[1].length,[u,v]);draw()});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX/vw*2-1;ty=e.clientY/vh*2-1;wake();if(e.target===cv)under(e.clientX,e.clientY).then(h=>cv.style.cursor=h?'pointer':'')},{passive:true});
 
