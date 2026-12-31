@@ -6,7 +6,7 @@ d=np.diff(V,axis=0);ds=np.linalg.norm(d[:,:3],axis=1);dw=np.degrees(np.hypot(d[:
 SHOW=[(27.6,33,.55),(37.6,39.6,.5),(41.6,45,.53),(45.6,50,.62)]   # rooms: keep this share of the old time
 k=np.full(len(T),.3)
 for a,b,f in SHOW:k[(T>=a)&(T<b)]=f
-step=np.maximum.reduce([ds/7.6,dw/96,k*dt])
+step=np.maximum.reduce([ds/7.6,dw/np.where((T>21.5)&(T<27.4),60,96),k*dt])
 first=14.7;step=np.where(T<first,dt,step);s2=G(step,7,mode='nearest');step=np.where(T<first-.4,dt,s2)
 c=np.r_[0,np.cumsum(step)];n=int(c[-1]*24)+1;t=np.arange(n)/24
 N=np.array([np.interp(t,c,V[:,i]) for i in range(5)]).T;m=int((first-.6)*24);w=np.clip((np.arange(n)-m)/24,0,1)[:,None];w=w*w*(3-2*w);N=N*(1-w)+G(N,4,axis=0,mode='nearest')*w

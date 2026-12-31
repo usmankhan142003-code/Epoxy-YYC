@@ -208,7 +208,7 @@ box(21.35,21.4,0,7.24,0,H,W); box(34.82,42,11.19,21.5,0,.02,F)
 gr=mat('ground2',(.80,.80,.79)); box(140,1500,-1200,1200,-26,-25,gr); box(330,362,-1200,1200,-25,-24.8,mat('hwy',(.42,.43,.45)))
 # front door on its hinge
 DR=box(-.09,.09,-3.45,0,0,8,K); hd=box(.1,.2,-3.1,-3,2,6,SO); hd.parent=DR; DR.location=(42.4,8.05,0)
-import json; CAM=json.load(open('cp/cam4.json'))
+import json; CAM=json.load(open('cp/cam6.json'))
 def frame(i):
     PANE.hide_render=i>200
     x,y,z,yw,pt=CAM[i]; u=max(0,min(1,(i-92)/50)); u=u*u*(3-2*u); DR.rotation_euler=(0,0,-math.radians(138)*u)
