@@ -132,7 +132,7 @@ for o in UP:
     if o: o.visible_shadow=False; o.visible_diffuse=False
 for o in CL: o.visible_shadow=False; o.visible_diffuse=False
 for i in range(11): box(36.25,36.3,2.5+i*.44,2.54+i*.44,0,3.4,K)
-box(36.2,36.35,2.3,7.2,3.4,3.5,K); wallx(36.2,0,2.4); box(36.6,41.7,.5,2.3,0,8.5,C)
+box(36.2,36.35,2.3,7.2,3.4,3.5,K); wallx(36.2,0,2.4); EC=box(36.6,41.7,.5,2.3,0,8.5,C)
 # living / dining
 box(5.8,14.8,13.7,15.2,0,1.9,C); box(7.6,12.9,13.4,15.2,0,H,W); box(8.2,12.3,13.35,13.42,2,3.5,K)
 # light
@@ -201,18 +201,29 @@ DR=box(-.09,.09,-3.45,0,0,8,K); hd=box(.12,.2,-3.1,-3.02,2,6,mat('pull',(.55,.54
 import json; CAM=json.load(open('cp/cam60.json'))
 def frame(i):
     PANE.hide_render=i>500
+    for h_ in GS: h_.hide_render=i<700
     for h_ in HG: h_.hide_render=not 700<i<1200
     x,y,z,yw,pt=CAM[i]; u=max(0,min(1,(i*.4-92)/50)); u=u*u*(3-2*u); u=0 if i>700 else u; DR.rotation_euler=(0,0,-math.radians(138)*u)
     co.location=(x,y,z); co.rotation_euler=Vector((math.cos(yw)*math.cos(pt),math.sin(yw)*math.cos(pt),math.sin(pt))).to_track_quat('-Z','Y').to_euler(); cam.angle=math.radians(72)
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; cam.clip_start=.05; cam.sensor_width=36
 
 cam.clip_end=1600
-exec(open('cp/detail_s.py').read())
+DKW=mat('darkwood',(.045,.036,.032)); DKP=mat('darkpanel',(.036,.029,.026))
+_d=open('cp/detail_s.py').read(); _a="for a,b,p in((36.62,39.15,38.95)"; assert _d.count(_a)==1
+_i=_d.rindex("False)",0,_d.index(_a)); _d=_d[:_i]+"False,DKW)"+_d[_i+6:]; _l=_d.split('\n'); _j=[i for i,x in enumerate(_l) if x.startswith('ec=(')][0]; _l[_j]='_o=(CP,OD); CP=DKP; OD=BK\n'+_l[_j]+'\nCP,OD=_o'; _d='\n'.join(_l); exec(_d)
+EC.data.materials[0]=DKW
 def skirt(ax,p0,p1,pts):
     n=len(pts); v=[((u,p,z) if ax=='y' else (p,u,z)) for p in(p0,p1) for u,z in pts]
     poly(v,[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],ST2)
 skirt('y',.45,.6,[(36.2,2.5),(36.2,3),(33.36,3),(24.99,9.25),(21.94,9.25),(21.94,8.75),(24.99,8.2),(33,2.4)])
 skirt('x',21.9,22.02,[(.6,8.75),(.6,9.25),(3.93,9.25),(7.15,11.65),(7.15,11.1),(4.64,8.75)])
+RS=mat('riser',(.86,.85,.82)); e=.012
+for i in range(3): z=.625*(i+1); box(32.66,36.2,7.15-.84*i,7.15-.84*i+e,z-.625,z-.11,RS); box(36.2,36.2+e,7.15-.84*(i+1),7.15-.84*i,0,z-.11,RS)
+box(32.66,36.2,4.63,4.63+e,1.875,2.39,RS); box(36.2,36.2+e,.5,4.63,0,2.39,RS)
+for i in range(9): x=32.66-.837*i; z=.625*(i+5); box(x,x+e,.5,4.6,z-.625,z-.11,RS)
+box(25.13,25.13+e,.5,4.6,8.125,8.64,RS)
+for i in range(4): y=4.64+.84*i; z=.625*(i+15); box(21.9,25.2,y-e,y,z-.625,z-.11,RS)
+GS=[box(42.05,42.3,4.56,4.7,0,8.05,K),box(42.05,42.3,4.56,8.05,7.9,8.06,K)]
 HG=[box(146,152,-90,140,-2.3,9,LF),box(150,160,-90,140,-2.3,22,LW)]
 
 for x in(21.4,26.3): tube([(x,14,6.6),(x,14,H)],.02,K,6); lathe(x,14,[(.3,6.2),(.42,6.26),(.45,6.4),(.42,6.55),(.28,6.62),(.05,6.64)],K,n=32); mesh([(x+.27*math.cos(-a*math.pi/12),14+.27*math.sin(-a*math.pi/12),6.195) for a in range(24)],[tuple(range(24))],LT); lathe(x,14,[(.2,H-.06),(.2,H)],K,n=20)
