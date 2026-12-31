@@ -16,3 +16,6 @@ Rough film (480p, Seedance 2.5 drafts, made 31 Dec 2026). Finish each in 1080p f
 ## 1080p finals
 - r1-1080p.mp4: job cfee4d56-8495-4f69-947c-b9efb90bc920, 64 credits. Matches the draft frame for frame. Finalizing needs draft_job_id, resolution 1080p AND the original prompt.
 - Still to do by about 7 Jan 2027: r2 (176), r3 (192), r4 (144). The door/stairs fix and tidy3 must be redone on these.
+- All four 1080p clips are done: r2 job 0412e7be-7078-4e05-b261-cf53b6156d61, r3 c288e165-fb4b-4af2-b097-a11a5ef84369, r4 f30a54a7-9637-47ce-bcc2-d70bb05717a4. No rough clips are left to finish.
+- walk-1080p.mp4: joined film, 872 frames, 24 fps. Order: doorfix_hd.py, tidy3_hd.py, bridge.py (7 in-between frames where clip 2 meets clip 3), join_hd.py.
+- Optical-flow smoothing to 60 fps bent the walls in fast turns. Do not use it.
