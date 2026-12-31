@@ -197,16 +197,24 @@ box(42.2,42.24,-.02,3,0,10.2,ST); box(42.2,42.24,8.1,11.2,0,10.2,ST); box(21.38,
 box(21.35,21.4,0,7.24,0,H,W); box(34.82,42,11.19,21.5,0,.02,F)
 gr=mat('ground2',(.30,.36,.14)); box(140,1500,-1200,1200,-26,-25,gr); box(330,362,-1200,1200,-25,-24.4,mat('hwy',(.20,.20,.21)))
 # front door on its hinge
-DR=box(-.09,.09,-3.45,0,0,8,K); hd=box(.12,.2,-3.1,-3.02,2,6,mat('pull',(.55,.54,.52))); hd.parent=DR; DR.location=(42.4,8.05,0)
+DR=box(-.09,.09,-3.45,0,0,8,K); hd=box(.12,.2,-3.1,-3.02,2,6,mat('pull',(.55,.54,.52))); hd.parent=DR; hd2=box(-.2,-.12,-3.1,-3.02,2,6,mat('pull2',(.55,.54,.52))); hd2.parent=DR; DR.location=(42.4,8.05,0)
 import json; CAM=json.load(open('cp/cam60.json'))
 def frame(i):
     PANE.hide_render=i>500
-    x,y,z,yw,pt=CAM[i]; u=max(0,min(1,(i*.4-92)/50)); u=u*u*(3-2*u); DR.rotation_euler=(0,0,-math.radians(138)*u)
+    for h_ in HG: h_.hide_render=not 700<i<1200
+    x,y,z,yw,pt=CAM[i]; u=max(0,min(1,(i*.4-92)/50)); u=u*u*(3-2*u); u=0 if i>700 else u; DR.rotation_euler=(0,0,-math.radians(138)*u)
     co.location=(x,y,z); co.rotation_euler=Vector((math.cos(yw)*math.cos(pt),math.sin(yw)*math.cos(pt),math.sin(pt))).to_track_quat('-Z','Y').to_euler(); cam.angle=math.radians(72)
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; cam.clip_start=.05; cam.sensor_width=36
 
 cam.clip_end=1600
 exec(open('cp/detail_s.py').read())
+def skirt(ax,p0,p1,pts):
+    n=len(pts); v=[((u,p,z) if ax=='y' else (p,u,z)) for p in(p0,p1) for u,z in pts]
+    poly(v,[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],ST2)
+skirt('y',.45,.6,[(36.2,2.5),(36.2,3),(33.36,3),(24.99,9.25),(21.94,9.25),(21.94,8.75),(24.99,8.2),(33,2.4)])
+skirt('x',21.9,22.02,[(.6,8.75),(.6,9.25),(3.93,9.25),(7.15,11.65),(7.15,11.1),(4.64,8.75)])
+HG=[box(146,152,-90,140,-2.3,9,LF),box(150,160,-90,140,-2.3,22,LW)]
+
 for x in(21.4,26.3): tube([(x,14,6.6),(x,14,H)],.02,K,6); lathe(x,14,[(.3,6.2),(.42,6.26),(.45,6.4),(.42,6.55),(.28,6.62),(.05,6.64)],K,n=32); mesh([(x+.27*math.cos(-a*math.pi/12),14+.27*math.sin(-a*math.pi/12),6.195) for a in range(24)],[tuple(range(24))],LT); lathe(x,14,[(.2,H-.06),(.2,H)],K,n=20)
 S.render.engine='BLENDER_WORKBENCH'; S.view_settings.view_transform='Standard'
 for m in bpy.data.materials:
