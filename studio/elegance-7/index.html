@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elegance Homes</title>
+<meta name="claude:search" content="Website preview for Elegance Homes, a custom home builder in Calgary. Bright, minimal pages with large centred headlines, a film that walks from the street into the kitchen as you scroll, a row of room cards, and a design page for choosing kitchen cabinets, stone, taps and handles.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Walk through an Elegance home in Calgary and design the kitchen yourself.">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="film/first.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div>
+    <a href="#home" class="logo" aria-label="Elegance Homes, home page"><img src="logo.svg" alt="Elegance Homes" width="73" height="36"></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+    <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#design">Design Yours</a><button data-soon="Gallery">Gallery</button><button data-soon="About">About</button><button data-soon="Reviews">Reviews</button><button data-soon="Contact">Contact</button></nav>
+  </div>
+</header>
+
+<main id="v-home">
+  <section id="film" aria-label="Walk into the house">
+    <div class="stage">
+      <canvas role="img" aria-label="Film of a walk from the street, through the front door and into the kitchen"></canvas>
+      <div class="hero"><h1>Come home to something custom.</h1><p>Custom homes, built in Calgary.</p><div class="btns"><a class="btn" href="#design">Design yours</a><a class="btn line" href="tel:+18255618414">Call us</a></div></div>
+      <h2 class="cap" data-a="96" data-b="158">Come on in.</h2>
+      <h2 class="cap" data-a="206" data-b="272">Take a look around.</h2>
+      <div class="cap last" data-a="306" data-b="999"><h2>Now make it yours.</h2><a class="btn" href="#design">Design this kitchen</a></div>
+    </div>
+  </section>
+
+  <section id="say"><p class="words">Pick the cabinets. Pick the stone, the floors and the colour on the walls. See it all in the room, before anything gets built.</p></section>
+
+  <section id="high">
+    <h2 class="sec" data-r>Take a closer look.</h2>
+    <div class="row" id="row" tabindex="0" role="group" aria-label="Rooms"></div>
+    <div class="dots" data-r><div id="dots"></div><button id="prev" aria-label="Previous room"><svg viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button><button id="next" aria-label="Next room"><svg viewBox="0 0 20 20"><path d="M8 4.5 13.5 10 8 15.5"/></svg></button></div>
+  </section>
+
+  <section id="dark">
+    <div class="grow"><img src="gallery/k1.webp" alt="The same kitchen with matte black cabinets and gold-vein marble" loading="lazy" width="1920" height="1080"></div>
+    <div class="txt"><h2 data-r>Same kitchen. Your colours.</h2><p data-r>Try every cabinet, stone and tap together.</p><a class="btn" data-r href="#design">Design yours</a></div>
+  </section>
+</main>
+
+<main id="v-design" hidden>
+  <section class="dhead"><h1 data-r>Design your kitchen.</h1><p data-r>Tap a finish, or tap the kitchen itself.</p></section>
+  <section id="view">
+    <div class="card"><canvas width="1920" height="1080" role="img" aria-label="Your kitchen"></canvas></div>
+    <div id="parts"></div>
+  </section>
+  <section id="looks">
+    <div class="stage"><div class="pics"></div><div class="names"></div></div>
+  </section>
+  <section id="sum"><h2 class="sec" data-r>Your kitchen.</h2><dl></dl><a class="btn" data-r href="tel:+18255618414">Call 825-561-8414</a></section>
+</main>
+
+<footer><div><p>Computer-generated images. Finished homes may differ, and some finishes may be upgrades.</p><hr><p><b>Elegance Homes, Calgary</b> <a href="tel:+18255618414">825-561-8414</a></p></div></footer>
+<div id="toast" role="status"></div>
+<script src="data.js"></script><script src="film.js"></script><script src="app.js"></script>
+</body>
+</html>
