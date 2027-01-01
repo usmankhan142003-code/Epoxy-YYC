@@ -6,6 +6,8 @@ class Film {
     this.start(name).catch(e => { console.warn('film', e); this.failed = true; });
   }
   async start(name) {
+    // opened by double-clicking index.html: browsers block fetch there, so play the film file directly
+    if (location.protocol === 'file:') return this.video(`film/${name}.mp4`);
     const m = this.meta = await (await fetch(`film/${name}.json`)).json(); this.n = m.pos.length;
     const r = await fetch(`film/${name}.mp4`); if (!r.ok) throw Error('film ' + r.status);
     this.buf = new Uint8Array(m.size);
@@ -18,9 +20,9 @@ class Film {
     this.done = true; this.ready(1);
     if (!ok) this.video();
   }
-  video() {
-    const v = this.v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(new Blob([this.buf], { type: 'video/mp4' }));
-    v.addEventListener('loadeddata', () => { this.mode = 'video'; this.pump(); }); v.addEventListener('seeked', () => { this.shown = this.seeking; this.dirty = true; this.busy = false; this.pump(); }); v.load();
+  video(src) {
+    const v = this.v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = src || URL.createObjectURL(new Blob([this.buf], { type: 'video/mp4' })); v.addEventListener('error', () => { this.failed = true; });
+    v.addEventListener('loadeddata', () => { this.mode = 'video'; this.done = true; this.dirty = true; this.ready(1); this.pump(); }); v.addEventListener('seeked', () => { this.shown = this.seeking; this.dirty = true; this.busy = false; this.pump(); }); v.load();
   }
   open() {
     this.dec = new VideoDecoder({
