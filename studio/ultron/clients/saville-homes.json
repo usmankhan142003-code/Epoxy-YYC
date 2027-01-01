@@ -1,0 +1,20 @@
+{
+  "demo": true,
+  "film": "calgary-build",
+  "name": "Saville Homes",
+  "description": "Custom infill homes and renovations in inner-city Calgary.",
+  "accent": "#ecd2a4",
+  "phone": "403-616-6981",
+  "cta": "Talk about your lot",
+  "chapters": [
+    { "at": [0, 0.18], "title": "Calgary's inner-city infill specialists.", "text": "Scroll and watch a home go up." },
+    { "at": [0.27, 0.45], "title": "8 to 12 months", "text": "Most of our projects can be finished in that time." },
+    { "at": [0.52, 0.7], "title": "Built with you, not just for you", "text": "A custom home takes collaboration and care." },
+    { "at": [0.84, 2], "title": "A home you'll love to live in.", "text": "Got a lot in mind? Let's talk about it.", "cta": true }
+  ],
+  "services": [["Inner-city infills", "Custom homes on established Calgary streets."], ["Custom homes", "Designed and built around how you live."], ["Renovations", "High-end updates to the home you already have."], ["Additions", "More room without leaving the neighbourhood."]],
+  "formTitle": "Tell us about your project",
+  "formText": "Leave your number and we'll call you back.",
+  "formAction": "",
+  "note": "Website concept prepared for Saville Homes. This is not their official site. The house film was made with AI and does not show a Saville Homes project."
+}

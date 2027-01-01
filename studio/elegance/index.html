@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Elegance Homes show home</title>
+<meta name="claude:search" content="Showcase site for a Calgary home builder. Scroll to walk from the snowy street through a photoreal house, room by room and floor by floor. Tap the cabinets, stone, floors, fireplace, tile or taps to change them, then send the design to the builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#17191a;--mid:#5c6163;--line:#dfe1e1;--brick:#8c3b28;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Hanken,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:100%}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+h1,h2{font-weight:300;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(42px,6.6vw,104px)}
+a{color:inherit}:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;transition:background .25s}
+.btn:hover{background:var(--brick)}.btn.alt{background:#eef0ef;color:var(--ink)}.btn.alt:hover{background:#e0e3e2}
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);transition:transform .4s}
+header.up{transform:translateY(-110%)}
+header>*{background:#ffffffe8;border-radius:99px;min-height:46px;display:flex;align-items:center;padding:0 20px;text-decoration:none}
+header b{font-weight:600;letter-spacing:-.02em;font-size:19px}header nav{gap:24px;font-size:15px}header nav a{text-decoration:none;min-height:46px;display:flex;align-items:center}
+/* the walk */
+#walk{position:relative;background:#fff}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.view{position:absolute;inset:0;overflow:hidden;background:#15181a}#film{position:absolute;inset:0;width:100%;height:100%}
+.view::before,.view::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}.view::before{background:linear-gradient(100deg,#0b0f12bf,#0b0f1259 38%,#0000 62%);opacity:var(--h,1)}.view::after{background:radial-gradient(75% 62% at 0 100%,#0b0f12a8,#0b0f1247 45%,#0000 100%),linear-gradient(#0b0f1259,#0000 16%);opacity:var(--sh,0)}
+.hero{position:absolute;inset:0;text-shadow:0 1px 30px #0b0f1280;padding:clamp(92px,14vh,150px) var(--g) 0;z-index:3;color:#fff;pointer-events:none}
+.hero h1{font-size:clamp(50px,8.6vw,138px);max-width:11ch}.hero p{font-size:clamp(17px,1.5vw,22px);margin-top:20px;max-width:34ch}
+.pins{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:none}.pins.on{opacity:1;visibility:visible}.pins .pin{pointer-events:auto}
+.view{touch-action:pan-y;user-select:none;-webkit-user-select:none}.view.hot{cursor:pointer}#film{opacity:0;transition:opacity .6s}.view.in #film{opacity:1}
+.pin{position:absolute;z-index:2;width:48px;height:48px;margin:-24px;padding:0}.pin::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff59,0 2px 14px #0007;transition:transform .25s}.pin:hover::before,.pin.on::before{transform:scale(1.3)}
+.pin span{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.pin:hover span,.pin.on span,.pin:focus-visible span{opacity:1}
+.info{position:absolute;z-index:3;left:var(--g);bottom:clamp(26px,6vh,60px);color:#fff;max-width:min(560px,46vw);pointer-events:none}
+.info div{position:absolute;left:0;bottom:0;width:max-content;max-width:min(560px,46vw);opacity:0;transform:translateY(18px);transition:opacity .4s,transform .5s}.info div.on{opacity:1;transform:none}
+.info h2{font-size:clamp(38px,5vw,80px)}.info p{margin-top:10px;font-size:18px;max-width:38ch}
+.dock{position:absolute;z-index:4;right:var(--g);bottom:clamp(20px,5vh,48px);width:min(400px,42vw);background:#fff;border-radius:22px;padding:18px 20px 20px;box-shadow:0 18px 60px #0004;opacity:0;visibility:hidden;transform:translateY(24px);transition:.4s}.dock.on{opacity:1;visibility:visible;transform:none}
+@media(min-width:801px){.dock.hi{bottom:auto;top:88px}}
+.els{display:flex;gap:4px;margin:0 -8px 12px}.els button{min-height:44px;padding:0 10px;border-radius:99px;font-size:15px;font-weight:500;color:var(--mid);white-space:nowrap}.els [aria-pressed=true]{background:var(--ink);color:#fff}
+.nm{font-size:22px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}.sw{display:flex;gap:8px}.sw button{flex:1;height:52px;border-radius:13px;border:1px solid #0002;background-size:cover;background-position:center}.sw [aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:3px}
+.looks{display:flex;align-items:center;gap:2px;margin:16px -10px -8px;padding:8px 0 0 10px;border-top:1px solid var(--line);font-size:14px;color:var(--mid);flex-wrap:wrap}.looks button{min-height:44px;padding:0 9px;font-weight:500;color:var(--ink);border-radius:99px;font-size:14px}.looks [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.rail{position:absolute;z-index:3;left:var(--g);top:88px;display:flex;background:#fffffff2;border-radius:99px;padding:0 6px;color:#fff;transition:opacity .3s}.rail button{min-height:44px;padding:0 11px;font-size:15px;font-weight:500;color:var(--mid)}.rail [aria-current=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.rail.off{opacity:0;visibility:hidden}
+/* the house */
+#open{height:480vh}
+#house{position:absolute;left:50%;top:50%;aspect-ratio:16/9;will-change:transform}
+#house>img,#house>canvas{position:absolute;inset:0;width:100%;height:100%}
+#cut{-webkit-mask-image:linear-gradient(97deg,#000 calc(var(--r)*1% - 9%),transparent calc(var(--r)*1%));mask-image:linear-gradient(97deg,#000 calc(var(--r)*1% - 9%),transparent calc(var(--r)*1%))}
+.cap{position:absolute;z-index:3;left:var(--g);top:clamp(84px,12vh,130px);opacity:0;pointer-events:none;font-weight:300;font-size:clamp(38px,5vw,78px);letter-spacing:-.045em;line-height:1}
+.dot{position:absolute;width:44px;height:44px;margin:-22px;padding:0;opacity:0;visibility:hidden;transition:opacity .4s}
+.dot::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff;border:5px solid var(--brick);box-shadow:0 2px 12px #0005}
+.dot::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid var(--brick);animation:ping 2.2s infinite}@keyframes ping{to{transform:scale(1.35);opacity:0}}
+.dot span{position:absolute;top:50%;left:38px;transform:translateY(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:5px 13px;font-size:14px;font-weight:500;white-space:nowrap}
+.dot.l span{left:auto;right:38px}.dots .dot{opacity:1;visibility:visible}
+#card{position:absolute;z-index:5;right:var(--g);bottom:clamp(18px,5vh,48px);width:min(390px,100% - 2*var(--g));background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 60px #0003;transform:translateY(calc(100% + 80px));visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s}
+#card.on{transform:none;visibility:visible}#card img{width:100%;aspect-ratio:16/9;object-fit:cover}#card>div{padding:18px 22px 22px}#card h3{font-size:25px;font-weight:500;letter-spacing:-.03em}#card p{color:var(--mid);margin:4px 0 14px}
+#card .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:24px;line-height:1}
+/* facts */
+.facts{padding-top:6vh!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:0 var(--g) 14vh;max-width:1500px;margin:auto}
+.facts b{display:block;color:var(--ink);font-weight:300;font-size:clamp(50px,6.6vw,104px);letter-spacing:-.06em;line-height:1}.facts li{border-top:1px solid var(--ink);padding-top:18px;color:var(--mid)}
+/* process */
+#how{height:300vh}#how .stage{display:flex;flex-direction:column;justify-content:center;gap:5vh}#how h2{padding:0 var(--g)}
+.row{display:flex;gap:20px;padding:0 var(--g);will-change:transform;width:max-content}.row li{width:min(520px,80vw)}.row img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;background:#f4f5f5}.row h3{font-size:28px;font-weight:400;letter-spacing:-.03em;margin:18px 0 4px}.row p{color:var(--mid);max-width:42ch}
+/* send */
+#send{background:var(--brick);color:#fff;padding:14vh var(--g) 9vh}.send{display:grid;grid-template-columns:1fr 1fr;gap:48px 7vw;max-width:1500px;margin:auto}
+#picks{margin-top:34px;border-top:1px solid #ffffff59}#picks li{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid #ffffff40;padding:11px 0}#picks span:last-child{text-align:right}
+form{display:grid;gap:16px;align-content:start}fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset label{position:relative;border:1.5px solid #ffffff73;border-radius:18px;padding:20px;font-size:20px;line-height:1.2;letter-spacing:-.02em;cursor:pointer}fieldset input{position:absolute;opacity:0}fieldset label:has(:checked){background:#fff;color:var(--ink);border-color:#fff}fieldset label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.f{display:grid;gap:5px;font-size:15px}.f input,.f textarea{background:#ffffff1f;border:1.5px solid #ffffff73;border-radius:14px;min-height:54px;padding:12px 16px;font-size:17px;color:#fff;width:100%}#send :focus-visible{outline-color:#fff}
+#send .btn{background:#fff;color:var(--ink);min-height:60px;font-size:18px}#ok{font-size:17px}
+footer{background:var(--brick);color:#ffffffd1;font-size:14px;padding:26px var(--g) max(26px,env(safe-area-inset-bottom));border-top:1px solid #ffffff40;display:flex;gap:14px 40px;justify-content:space-between;flex-wrap:wrap}footer p{max-width:78ch}
+@media(max-width:800px){
+ header nav a:not(:last-child){display:none}.facts{grid-template-columns:1fr 1fr}.dot span{font-size:13px;padding:3px 10px}
+
+ .view{bottom:252px}.hero{z-index:4;inset:auto 0 0;height:252px;background:#fff;color:var(--ink);padding:26px 20px 0;text-shadow:none}.hero p{color:var(--mid);margin-top:12px}.rail{display:none}.hero h1{font-size:clamp(40px,11.6vw,56px)}
+ .info{left:0;right:0;bottom:0;height:252px;max-width:none;color:var(--ink);background:#fff}.info div{inset:22px 20px auto;width:auto;max-width:none}.info h2{font-size:42px}.info p{color:var(--mid);font-size:17px}.info.st div{opacity:0}
+ .dock{left:0;right:0;bottom:0;width:auto;height:252px;border-radius:0;box-shadow:none;padding:12px 20px;transform:none}.els{margin-bottom:6px}.nm{font-size:19px;margin-bottom:8px}.sw button{height:46px}.looks{margin-top:12px;padding-top:4px;flex-wrap:nowrap}.looks>span{display:none}
+ .send{grid-template-columns:minmax(0,1fr)}
+ #how{height:auto;padding:14vh 0}#how .stage{position:static;height:auto;gap:28px}.scr{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--g)}.row li{scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.dot::after{animation:none}*{transition:none!important}}
+</style></head><body>
+<header><a href="#walk"><b>Elegance Homes</b></a><nav><a href="#open">Floor by floor</a><a href="#how">How it works</a><a href="#send">Contact</a></nav></header>
+<main>
+<!-- when the drone footage arrives it replaces the first scene (snow) -->
+<section id="walk"><div class="stage"><div class="view"><canvas id="film" role="img" aria-label="Walk through the finished home"></canvas></div>
+ <div class="hero"><h1>Walk through it before it’s built.</h1><p>Scroll to go in. Tap anything you’d change.</p></div>
+ <div class="info" id="info"></div><nav class="rail off" id="rail" aria-label="Floors"></nav>
+ <div class="dock" id="dock"><div class="els"></div><p class="nm" role="status"></p><div class="sw"></div><div class="looks"></div></div>
+</div></section>
+<section id="open"><div class="stage">
+ <p class="cap">Open it up.</p><p class="cap">Tap a room.</p>
+ <div id="house"><img src="img/house.webp" alt="Two-storey home with a brick arched entry, white stucco and black roof"><img id="cut" src="img/cut.webp" alt=""><canvas id="cv" width="1600" height="900"></canvas></div>
+ <div id="card" role="dialog" aria-label="Room"><img alt=""><button class="x" aria-label="Close">×</button><div><h3></h3><p></p><button class="btn">Walk in</button></div></div>
+</div></section>
+<ul class="facts"><li><b>2,034</b>square feet on two floors</li><li><b>3</b>bedrooms up, each with an ensuite and vaulted ceiling</li><li><b>10 ft</b>kitchen island, and ceilings to match</li><li><b>2</b>more bedrooms in the lower suite, with its own kitchen</li></ul>
+<section id="how"><div class="stage"><h2>From sketch to keys</h2><div class="scr"><ul class="row">
+ <li><img src="img/explode.webp" alt="" loading="lazy"><h3>Plan</h3><p>We go through the lot, the layout and how you want to live in it.</p></li>
+ <li><img src="img/K_mix.webp" alt="" loading="lazy"><h3>Choose</h3><p>Cabinets, stone, floors and tile. Start from the design you made here.</p></li>
+ <li><img src="img/cut.webp" alt="" loading="lazy"><h3>Build</h3><p>Foundation, framing, then everything you picked goes in.</p></li>
+ <li><img src="img/p_keys.webp" alt="" loading="lazy"><h3>Move in</h3><p>We walk every room with you, then hand over the keys.</p></li></ul></div></div></section>
+<section id="send"><div class="send"><div><h2>Send us your design</h2><ul id="picks"></ul></div>
+ <form id="fm"><fieldset><label><input type="radio" name="want" value="this" checked>I want this home</label><label><input type="radio" name="want" value="like">Build me one like it</label></fieldset>
+ <label class="f">Name<input id="nm" name="name" autocomplete="name" required></label><label class="f">Phone<input id="ph" name="phone" type="tel" autocomplete="tel" required></label><label class="f">Anything else?<textarea id="nt" name="note" rows="3"></textarea></label>
+ <button class="btn">Send my design</button><p id="ok" role="status">Or call <a href="tel:+18255618414">825-561-8414</a></p></form></div></section>
+</main>
+<footer><p>Some finishes may be upgrades. Images are computer-generated illustrations. The finished home, views, landscaping and finishes may differ.</p><p>Preview site. The form isn’t connected yet.</p></footer>
+<!--PACK--><script>/*WALK3D*/</script><script>{
+const L=/*LAYERS*/{},$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const U=n=>(window.PACK||{})[n]||`img/${n}.webp`;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t*t*(3-2*t);
+/* ---- finishes: option 0 is what the photo already shows ---- */
+const R={k:{n:'Kitchen',e:{cab:[86,17],stone:[41,68],floor:[9,76],metal:[46.5,51]}},l:{n:'Living room',e:{fire:[79,24],floor:[61.5,80]}},m:{n:'Primary bedroom',e:{wall:[17,30],ceil:[33,5],win:[56.2,40]}},b:{n:'Primary ensuite',e:{tile:[36,18],cab:[72,79],metal:[77,57]}},u:{n:'Second bedroom',e:{wall:[30,30],ceil:[60,5],win:[80.3,49]}},t:{n:'Front bedroom',e:{wall:[23,32],ceil:[33,7],win:[55.4,54]}},q:{n:'Lower suite',e:{cab:[82,40],stone:[45,62],floor:[20,74.5]}}};
+const E={cab:['Cabinets',['Pale oak','Matte black','Deep green','Warm white'],['','black','green','cream'],['#c9a77c','#2a2b2e','#1f4433','#ece5d6']],
+stone:['Stone',['Soft grey marble','Black marble','Gold-vein marble','Sand quartzite'],['','black','gold','sand']],
+floor:['Floors',['Light oak','Smoked oak','Oak herringbone'],['','dark','herr']],
+fire:['Fireplace',['White plaster','Black steel','Red brick','Cream travertine'],['','steel','brick','trav']],
+tile:['Tile',['Pale stone','Charcoal slate','Green handmade tile','Travertine'],['','char','green','trav']],
+wall:['Feature wall',['Soft white','Midnight blue','Sage green','Oak slats'],['','navy','sage','slat'],['#e9e7e2','#39465a','#a3ab92','repeating-linear-gradient(90deg,#c19a70 0 7px,#221c16 7px 10px)']],
+ceil:['Ceiling',['Painted white','Smoked oak boards','Pale oak boards'],['','smoke','oak'],['#f1f0ec','repeating-linear-gradient(8deg,#75543c 0 9px,#563b29 9px 10px)','repeating-linear-gradient(8deg,#c9a77c 0 9px,#a8875f 9px 10px)']],
+win:['Windows',['Black frames','White frames','Bronze frames'],['','white','bronze'],['#1c1d1f','#f3f2ee','#6b5038']],
+metal:['Faucets',['Brushed nickel','Matte black','Aged brass','Brushed gold'],['','black','brass','gold'],['linear-gradient(120deg,#8d8f90,#dcdddd 45%,#8b8d8e)','linear-gradient(120deg,#111,#4a4a4c 45%,#141414)','linear-gradient(120deg,#6d4d20,#c29a55 45%,#6f5023)','linear-gradient(120deg,#a37c3c,#efd394 45%,#a8813f)']]};
+const EQ={stone:['Stone',['White marble','Black granite','Sand stone'],['','black','sand'],['#f0ece6','#2a2c30','#d3bfa2']],floor:['Floors',['Light oak','Smoked oak','Grey oak'],['','dark','grey'],['#c9a77c','#6d4f39','#a59b8c']]};
+const O=(r,e)=>r==='q'&&EQ[e]||E[e],bed=r=>'mut'.includes(r);
+const LK=['Nordic','Midnight','Heritage','Riviera'],lv=(r,e,i)=>r==='q'?(e==='cab'?i:e==='stone'?[0,1,0,2][i]:[0,1,1,0][i]):e==='floor'?[0,1,2,0][i]:e==='ceil'?[0,1,2,2][i]:e==='win'?[0,0,2,1][i]:i;
+const S={},view=$('.view'),dock=$('#dock');let room='',el={k:'cab',l:'fire',b:'tile',m:'wall',u:'wall',t:'wall',q:'cab'};for(const r in R)S[r]=Object.fromEntries(Object.keys(R[r].e).map(e=>[e,0]));
+const pins=document.createElement('div');pins.className='pins';view.append(pins);
+const btn=(on,at,h)=>`<button type="button" aria-pressed="${on}" ${at}>${h}</button>`;
+const same=i=>Object.keys(S).every(r=>Object.entries(S[r]).every(([e,v])=>v===lv(r,e,i)));let pinr='';
+function ui(){const r=room||'k',e=el[r],o=O(r,e);
+ $('.els').innerHTML=Object.keys(R[r].e).map(x=>btn(x===e,`data-el="${x}"`,O(r,x)[0])).join('');$('.nm').textContent=o[1][S[r][e]];
+ $('.sw').innerHTML=o[1].map((n,i)=>btn(S[r][e]===i,`data-v="${i}" aria-label="${n}" title="${n}" style="background:${o[3]?o[3][i]:`url(${U(`s_${e}_${i}`)}) center/cover`}"`,'')).join('');
+ $('.looks').innerHTML='<span>Whole look</span>'+LK.map((n,i)=>btn(same(i),`data-look="${i}"`,n)).join('');
+ if(pinr!==r){pinr=r;pins.innerHTML=Object.keys(R[r].e).map(x=>`<button type="button" class="pin" data-pin="${x}" aria-label="Change ${O(r,x)[0].toLowerCase()}"><span>${O(r,x)[0]}</span></button>`).join('')}
+ $$('.pin').forEach(p=>p.classList.toggle('on',p.dataset.pin===e));
+ $('#picks').innerHTML=Object.keys(R).map(r=>`<li><span>${R[r].n}</span><span>${Object.keys(R[r].e).map(e=>O(r,e)[1][S[r][e]]).join(', ')}</span></li>`).join('')}
+function set(r0,e,v){for(const r in S)if(e in S[r]&&(r===r0||(e==='floor'&&r!=='q'&&r0!=='q'))){S[r][e]=v;look(r,r===r0)}}
+function tap(e){if(el[room]===e||bed(room))set(room,e,(S[room][e]+1)%O(room,e)[1].length);else set(room,e,(S[room][e]+1)%O(room,e)[1].length);el[room]=e;ui()}
+dock.addEventListener('click',ev=>{const d=ev.target.closest('button')?.dataset;if(!d||!room)return;let q;
+ if(d.el){el[room]=d.el;q=`[data-el=${d.el}]`}if(d.v){set(room,el[room],+d.v);q=`[data-v="${d.v}"]`}
+ if(d.look){for(const r in S){for(const e in S[r])S[r][e]=lv(r,e,+d.look);look(r,r===room)}q=`[data-look="${d.look}"]`}ui();$(q,dock)?.focus({preventScroll:true})});
+/* ---- the walk: a real camera moving through the photos. fw = feet forward, sd = feet to the right, len = scroll in screen heights ---- */
+const Z=[{n:'snow',len:1.3,fw:0,z:[1.02,1.6],c:[.28,.62],f:.27},{n:'F',len:1.6,fw:0,z:[1.03,1.3],f:.5,t:['Front hall','Open stairs on one side, a glass-walled office on the other.']},{n:'N',len:1,fw:0,sd:0,z:[1.03,1.22],f:.42,t:['','']},
+{stop:'k',n:'K',len:2,fw:.35,sd:0,z:[1.03,1.1],f:.5,t:['Kitchen','Tap the cabinets, stone, floor or faucet to change them.']},{stop:'l',n:'L',len:1.9,fw:.35,z:[1.03,1.12],f:.8,t:['Living room','Glass doors to the patio. Tap the fireplace or floor.']},
+{n:'M0',len:1.1,fw:.2,z:[1.03,1.35],f:.47,t:['Upstairs','Three bedrooms, each with its own bathroom.']},{stop:'m',n:'M',len:1.8,fw:.35,z:[1.03,1.1],f:.42,t:['Primary bedroom','Vaulted ceiling over a wide window. Tap the wall, ceiling or window.']},{stop:'b',n:'E',len:1.7,fw:.2,z:[1.03,1.1],f:.42,t:['Primary ensuite','Tap the tile, vanity or faucets.']},
+{stop:'u',n:'U',len:1.6,fw:.35,z:[1.03,1.1],f:.68,t:['Second bedroom','With its own bathroom. Tap the wall, ceiling or window.']},{stop:'t',n:'T',len:1.7,fw:.12,z:[1.03,1.14],f:.45,t:['Front bedroom','Faces the valley, with Deerfoot Trail below. Tap to change it.']},{stop:'q',n:'S',len:1.9,fw:.35,z:[1.03,1.1],f:.55,t:['Lower suite','Two more bedrooms and laundry. Tap the cabinets, stone or floor.']}];
+const CAM=/*CAMS*/{},RM=Object.fromEntries(Z.filter(z=>z.stop).map(z=>[z.stop,z.n])),TOT=Z.reduce((a,z)=>{z.a=a;return a+z.len},0),walk=$('#walk');walk.style.height=(TOT+1)*100+'vh';
+const info=$('#info');Z.forEach(z=>{if(z.t&&z.t[0]){z.d=document.createElement('div');z.d.innerHTML=`<h2>${z.t[0]}</h2><p>${z.t[1]}</p>`;info.append(z.d)}});
+const FL=[['Main floor',1,4],['Upstairs',5,9],['Lower suite',10,10]],rail=$('#rail');rail.innerHTML=FL.map((f,i)=>`<button type="button" data-f="${i}">${f[0]}</button>`).join('');
+const goTo=i=>{const z=Z[i];scrollTo({top:walk.offsetTop+(z.a+z.len*.45)*innerHeight,behavior:'auto'})};rail.onclick=e=>{const b=e.target.closest('button');if(b)goTo(FL[b.dataset.f][1])};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=Math.min(screen.width,screen.height)<700,fc=$('#film');let G=null;try{G=Walk3D(fc)}catch(e){console.warn(e)}const f2=G?null:fc.getContext('2d');
+const WQ={};window.onPack=()=>{for(const n in WQ)if(PACK[n]){WQ[n]();delete WQ[n]}ui()};
+const IM={},img=n=>IM[n]||(IM[n]=new Promise((ok,no)=>{const m=new Image;m.onload=()=>m.decode().then(()=>ok(m),()=>ok(m));m.onerror=()=>{delete IM[n];no(n)};window.PACK&&!PACK[n]?(WQ[n]=()=>{m.src=PACK[n]}):m.src=U(n)}));
+const TW=small?1600:2560,TH=TW*9/16,flat={},tk={},plain=n=>{const r=Object.keys(RM).find(r=>RM[r]===n);return r?r+'_base':'w/'+n};
+// the photo with the chosen finishes laid over it
+async function compose(r){const im=await Promise.all([img(r+'_base'),...Object.keys(R[r].e).filter(e=>S[r][e]).map(e=>img(`${r}_${e}_${O(r,e)[2][S[r][e]]}`).then(m=>[m,L[r][e]]))]),c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d'),k=TW/2560;x.drawImage(im[0],0,0,TW,TH);for(const[m,[a,b,w,h]]of im.slice(1))x.drawImage(m,a*k,b*k,w*k,h*k);return c}
+function look(r,fade){const t=tk[r]=(tk[r]||0)+1,n=RM[r];if(!live[n])return;compose(r).then(c=>{if(tk[r]!==t)return;flat[n]=c;if(G)G.paint(n,c,fade&&!calm);kick()}).catch(()=>{})}
+const live={};async function bring(n){if(live[n])return;live[n]=1;try{const r=Object.keys(RM).find(r=>RM[r]===n),t0=r&&(tk[r]=(tk[r]||0)+1),c=r?await compose(r):await img('w/'+n);let b,z;if(G)[b,z]=await Promise.all([img('w/'+n+'-o'),img('w/'+n+'-z')]);if(!live[n])return;flat[n]=c;if(G){await G.add(n,CAM[n],c,b,z);if(!live[n]){G.drop(n);return}}live[n]=2;if(r&&tk[r]!==t0)look(r);kick()}catch(e){delete live[n];setTimeout(kick,1500)}}
+const gone=n=>{if(live[n]===2){G&&G.drop(n);delete flat[n];delete live[n]}};
+let fcur=0,ftm=0,at=0,from=null,fadeAt=0,pan=0,dr=null,mx=0,my=0,tx=0,ty=0,cur3=null;
+function cam(i,t){const z=Z[i],vw=view.clientWidth,vh=view.clientHeight,cov=Math.max(1,vh/vw*16/9),zz=z.z?z.z[0]+(z.z[1]-z.z[0])*ez(t):1.03,F=zz*cov,fo=cl(z.f+(i===at?pan:0)),e=z.stop?1-Math.pow(1-t,1.7):t;
+ let sx=(fo-.5)*2*(cov-1)*-1*zz,sy=0;if(z.c&&cov<1.01){const k=ez(t);sx=-(z.c[0]-.5)*2*(zz-1)*k;sy=(z.c[1]-.5)*2*(zz-1)*k}
+ return{n:z.n,fw:z.fw*e,sd:(z.sd||0)*e+mx*(z.stop?.1:0),up:z.stop?-my*.05:0,z:F,sx:sx,sy}}
+function filmDraw(){const b=walk.getBoundingClientRect(),H=innerHeight,tgt=cl(-b.top/H,0,TOT-.0001);if(b.bottom<-H||b.top>H)return false;
+ const now=performance.now(),dt=Math.min(50,now-ftm)/16.7;ftm=now;const gap=tgt-fcur;fcur+=calm||Math.abs(gap)>4?gap:cl(gap*(1-Math.pow(.87,dt)),-.07*dt,.07*dt);if(Math.abs(tgt-fcur)<.0008)fcur=tgt;
+ mx+=(tx-mx)*(1-Math.pow(.92,dt));my+=(ty-my)*(1-Math.pow(.92,dt));const sway=Math.abs(tx-mx)+Math.abs(ty-my)>.004;
+ let i=Z.length-1;while(i&&fcur<Z[i].a)i--;
+ const near=[i,i+1,i-1,i+2].filter(j=>Z[j]);for(const j of near){const p=near.slice(0,near.indexOf(j));if(p.every(q=>live[Z[q].n]===2))bring(Z[j].n)}Z.forEach((z,j)=>{if(Math.abs(j-i)>2&&z.n!==(from&&from.v.n))gone(z.n)});
+ const vw=view.clientWidth,vh=view.clientHeight,dpr=Math.min(devicePixelRatio||1,2),sc=Math.min(1,(small?1500:2560)/Math.max(vw*dpr,vh*dpr)),cw=Math.round(vw*dpr*sc),ch=Math.round(vh*dpr*sc);if(G)G.size(cw,ch);else if(fc.width!==cw||fc.height!==ch){fc.width=cw;fc.height=ch}
+ // switch rooms with a short dissolve that always finishes by itself, so you never sit on a half-blended picture
+ if(i!==at&&live[Z[i].n]===2){if(cur3&&live[cur3.n]===2&&!calm){from={v:cur3};fadeAt=now}at=i;pan=0}
+ const z=Z[at],t=cl((fcur-z.a)/z.len),fd=from?cl((now-fadeAt)/480):1;if(fd>=1)from=null;let busy=false;
+ if(live[z.n]===2){const v=cam(at,t);cur3=v;if(G)busy=from?G.draw(from.v,v,ez(fd)):G.draw(v);else{const F=v.z,w=cw*F,h=w*9/16;f2.globalAlpha=1;f2.drawImage(flat[z.n],(cw-w)/2+v.sx*cw/2,(ch-h)/2-v.sy*ch/2,w,h)}view.classList.add('in')}
+ const ph=innerWidth<801,hf=ph?cl((fcur-1.05)/.2):cl(fcur/.55);hero.style.opacity=1-hf;hero.style.transform=ph?'':`translateY(${-hf*70}px)`;hero.style.visibility=hf>=1?'hidden':'';
+ const st=z.stop&&fd>.5&&live[z.n]===2?z.stop:'';if(st!==room){room=st;if(st)ui();pins.classList.toggle('on',!!st);dock.classList.toggle('on',!!st);if(st)dock.classList.toggle('hi',st==='b');info.classList.toggle('st',!!st)}
+ if(st&&G)$$('.pin').forEach(p=>{const q=R[st].e[p.dataset.pin],w=G.where(cur3,q[0]/100,q[1]/100);if(w){const ok=w[0]>.02&&w[0]<.98&&w[1]>.03&&w[1]<.97;p.style.cssText=`left:${w[0]*100}%;top:${w[1]*100}%;visibility:${ok?'':'hidden'}`}});
+ Z.forEach((q,j)=>q.d&&q.d.classList.toggle('on',j===at&&fd>.4));view.style.setProperty('--h',ph?0:1-hf);view.style.setProperty('--sh',ph||!at?0:z.t&&z.t[0]?1:.35);
+ rail.classList.toggle('off',at<1);[...rail.children].forEach((b,j)=>b.setAttribute('aria-current',at>=FL[j][1]&&at<=FL[j][2]));
+ return fcur!==tgt||!!from||busy||sway||at!==i&&live[Z[i].n]===2}
+/* tap the item itself; on phones, drag sideways to look around */
+const hit=ev=>{if(!room||!G||!cur3)return'';const b=view.getBoundingClientRect(),p=G.pick(cur3,(ev.clientX-b.left)/b.width,(ev.clientY-b.top)/b.height);return p&&Object.keys(L[room]).filter(k=>k!=='hit')[+L[room].hit[Math.min(107,p[1]*108|0)*192+Math.min(191,p[0]*192|0)]-1]||''};let hv=0;
+view.addEventListener('pointerdown',ev=>{dr={x:ev.clientX,p:pan,m:0}});
+view.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'){const b=view.getBoundingClientRect();if(!calm){tx=(ev.clientX-b.left)/b.width*2-1;ty=(ev.clientY-b.top)/b.height*2-1;kick()}const n=performance.now();if(n-hv>90){hv=n;const h=hit(ev);view.classList.toggle('hot',!!h);$$('.pin').forEach(p=>p.classList.toggle('on',p.dataset.pin===(h||el[room])))}}
+ else if(dr){const dx=ev.clientX-dr.x;if(Math.abs(dx)>7){dr.m=1;const c=Math.max(1,view.clientHeight/view.clientWidth*16/9);if(c>1.02&&room){pan=cl(dr.p-dx/(view.clientWidth*(c-1)),-Z[at].f,1-Z[at].f);kick()}}}});
+view.addEventListener('pointercancel',()=>dr=null);view.addEventListener('pointerleave',()=>{tx=ty=0;kick()});
+view.addEventListener('click',ev=>{const mv=dr&&dr.m;dr=null;if(mv||!room)return;const e=ev.target.closest('.pin')?.dataset.pin||hit(ev);if(e)tap(e)});
+fc.addEventListener('webglcontextlost',e=>e.preventDefault());fc.addEventListener('webglcontextrestored',()=>location.reload());
+/* ---- rooms you can tap ---- */
+const D=[['Kitchen',52,66,'k_base',3,'Ten-foot island, gas range and a built-in fridge.',''],['Living room',34.5,66.5,'l_base',4,'Fireplace on one side, a ten-foot glass door to the patio on the other.','l'],['Bathrooms',39.5,43,'b_base',7,'Each bedroom upstairs has its own.','l'],['Bedrooms',65,43.5,'r_m',6,'Three upstairs, all with vaulted ceilings.',''],['Lower suite',64,76.5,'r_s',10,'Two bedrooms, a full kitchen and its own laundry.','']];
+const card=$('#card'),house=$('#house');let last;
+D.forEach(([n,x,y,im,go,t,c])=>{const b=document.createElement('button');b.className='dot '+c;b.style.cssText=`left:${x}%;top:${y}%`;b.innerHTML=`<span>${n}</span>`;house.append(b);
+ b.onclick=()=>{last=b;$('h3',card).textContent=n;$('p',card).textContent=t;$('img',card).src=U(im);$('.btn',card).onclick=()=>{card.classList.remove('on');goTo(go)};card.classList.add('on')}});
+$('.x',card).onclick=()=>{card.classList.remove('on');last?.focus({preventScroll:true})};
+/* ---- scroll ---- */
+const N=49,F=[],cv=$('#cv'),cx=cv.getContext('2d');let shown=-1;
+const get=i=>{const m=new Image;m.src=(window.LIFT||[])[i]||`img/lift/${String(i).padStart(2,'0')}.webp`;m.decode().then(()=>{F[i]=m;shown=-1;kick()}).catch(()=>{})};
+const lift=()=>{for(const s of[8,4,2,1])for(let i=0;i<N;i+=s)if(!(i in F)){F[i]=0;get(i)}};if(document.readyState==='complete')lift();else addEventListener('load',lift);
+const caps=$$('.cap'),hero=$('.hero'),row=$('.row'),hd=$('header');
+const prog=el=>{const b=el.getBoundingClientRect();return cl(-b.top/(b.height-innerHeight))};
+let cur=0,raf=0,ly=0;
+function draw(){raf=0;const tgt=prog($('#open'));cur+=(tgt-cur)*(calm?1:.16);if(Math.abs(tgt-cur)<.0004)cur=tgt;const p=cur,W=innerWidth,H=$('#open .stage').clientHeight,tall=W<H;
+ const bw=tall?W*1.36:Math.min(W,H*1.72),g=ez(seg(p,0,.14)),s=tall?.82+.18*g:.56+.44*g,ty=(tall?.13:.215)*H*(1-g)+(tall?.02:.03)*H*g;
+ house.style.width=bw+'px';house.style.transform=`translate(-50%,-50%) translate(${tall?-bw*.012:0}px,${ty}px) scale(${s})`;
+ $('#cut').style.setProperty('--r',ez(seg(p,.19,.42))*112);
+ const f=ez(seg(p,.5,.78))*(N-1);let i=Math.round(f);while(i>0&&!F[i])i--;const lift=p>.47&&F[i];cv.style.opacity=lift?1:0;if(lift&&i!==shown){cx.drawImage(F[i],0,0,1600,900);shown=i}
+ caps[0].style.opacity=seg(p,.12,.18)*(1-seg(p,.46,.5));caps[1].style.opacity=seg(p,.79,.83);
+ const d=p>.79;$('#open').classList.toggle('dots',d);if(!d||p>.995)card.classList.remove('on');
+ if(W>800)row.style.transform=`translateX(${-prog($('#how'))*Math.max(0,row.scrollWidth-W)}px)`;else row.style.transform='';
+ if(filmDraw()|(cur!==tgt))kick()}
+function kick(){if(!raf)raf=requestAnimationFrame(draw)}
+ui();addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>6){hd.classList.toggle('up',y>ly&&y>200);ly=y}kick()},{passive:true});addEventListener('resize',kick);kick();
+$('#fm').onsubmit=e=>{e.preventDefault();$('#ok').innerHTML='This is a preview, so nothing was sent. To book now, call <a href="tel:+18255618414">825-561-8414</a>.'};
+}</script></body></html>

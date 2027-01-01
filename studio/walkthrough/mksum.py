@@ -1,0 +1,22 @@
+D='/tmp/claude-0/s/923475749370/scratchpad/cp/'
+d=open(D+'detail.py').read(); s=open(D+'m8.py').read()
+def r(t,a,b,n=1):
+    assert t.count(a)>=1,a; return t.replace(a,b)
+d=r(d,"SN=mat('snow',(.90,.92,.96))","SN=mat('snow',(.90,.92,.96)); LF=mat('leaf',(.17,.30,.07)); LW=mat('leaf2',(.24,.36,.10)); MU=mat('mulch',(.12,.07,.045)); FL=mat('flower',(.88,.88,.84)); CN=mat('conc2',(.55,.55,.54)); RS=mat('shingle2',(.17,.17,.18))")
+d=r(d,"r*1.7,SN if i%2 else TR,e=2,n=9);","r*1.7,LW if i%2 else LF,e=2,n=9); ")
+# shrubs' bare twigs become green blades, plus mulch and flowers
+d=r(d,"q.uniform(-1.3,-.2))],.02,BA,4)","q.uniform(-1.3,-.6))],.035,LW,4)\n    m0,m1=sorted((Y(11.4),Y(21.8))); box(45.4,51.4,m0,m1,-2.3,-2.22,MU)\n    for i in range(26): a=Y(q.uniform(12,21.4)); x=q.uniform(49.2,51.2); lathe(x,a,[(.03,-1.9),(.2,-1.75),(.2,-1.6),(.03,-1.5)],FL,n=6)")
+d=r(d,"-.49-i*.45,SN) for i in range(4)]","-.545-i*.45,CN) for i in range(4)]")
+d=r(d,"for i in range(0,n,2)],SN)","for i in range(0,n,2)],LF)")
+d=r(d,"        if k: [br(","        if k<=1:\n            for _ in range(5 if k else 9):\n                c=e+V3((q.gauss(0,1),q.gauss(0,1),q.gauss(0,.9)))*h*.030; w1=V3((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized()*h*.021; w2=w1.cross(V3((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1)))).normalized()*h*.021; i=len(lv); lv.extend([c-w1,c-w2,c+w1,c+w2]); lf.append((i,i+1,i+2,i+3)); lt.append(q.uniform(.65,1.35))\n        if k: [br(")
+d=r(d,"q=random.Random(seed); v=[];f=[]\n    def br","q=random.Random(seed); v=[];f=[]; lv=[];lf=[];lt=[]\n    def br")
+d=r(d,"h*.018,5); mesh(v,f,BA)","h*.018,5); mesh(v,f,BA); mesh(lv,lf,LF,lt)")
+d=r(d,"-60,80,3.1,3.28,SN)","-60,80,3.1,3.28,OD)")
+d=r(d,"(0,2,5,3),(1,4,5,2)],SN)","(0,2,5,3),(1,4,5,2)],RS)")
+d=r(d,"box(-10,-.1,.2,19.1,-.05,.04,SN)","box(-10,-.1,.2,19.1,-.05,.04,CN)")
+d=r(d,"[tuple(range(10))],SN)","[tuple(range(10))],LW)")
+d=r(d,"(0,3,4),(1,5,2)],SN)","(0,3,4),(1,5,2)],RS)")
+d=r(d,"((40,-12,5,22),(30,-17,6,30),(38,64,5,24),(28,71,6,32),(5,-20,8,36),(0,74,8,38),","((2,-15,4.5,22),(12,70,6,30),")
+s=r(s,"mat('ground',(.87,.88,.90))","mat('ground',(.20,.34,.09))"); s=r(s,"mat('ground2',(.42,.32,.19))","mat('ground2',(.30,.36,.14))"); s=r(s,"GL.diffuse_color=(1,.8,.5,1)","GL.diffuse_color=(.33,.39,.45,1)")
+s=r(s,"cp/detail.py","cp/detail_s.py"); s=r(s,"w.color=(.80,.87,.95)","w.color=(.42,.63,.90)")
+open(D+'detail_s.py','w').write(d); open(D+'m9.py','w').write(s)

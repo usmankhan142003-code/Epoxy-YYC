@@ -1,0 +1,67 @@
+{
+  "demo": true,
+  "film": "calgary-build",
+  "name": "Foothold Homes",
+  "description": "Custom homes, infills and renovations in Calgary.",
+  "accent": "#f28b3b",
+  "phone": "403-555-0126",
+  "email": "hello@example.com",
+  "cta": "Book a site visit",
+  "chapters": [
+    {
+      "at": [
+        0,
+        0.18
+      ],
+      "title": "We build Calgary homes.",
+      "text": "Scroll and watch one go up."
+    },
+    {
+      "at": [
+        0.27,
+        0.45
+      ],
+      "title": "Closed in for winter",
+      "text": "Windows, brick and siding on before the cold gets in."
+    },
+    {
+      "at": [
+        0.52,
+        0.7
+      ],
+      "title": "One crew, start to finish",
+      "text": "The people who frame it are still there for the final walkthrough."
+    },
+    {
+      "at": [
+        0.84,
+        2
+      ],
+      "title": "Then it's yours.",
+      "text": "Tell us about your lot and we'll walk it with you.",
+      "cta": true
+    }
+  ],
+  "services": [
+    [
+      "Infills and duplexes",
+      "Two homes on one lot, start to finish."
+    ],
+    [
+      "Custom homes",
+      "Drawn around how you live."
+    ],
+    [
+      "Major renovations",
+      "Kitchens, additions and whole floors."
+    ],
+    [
+      "Basements",
+      "Suites, family rooms and wet bars."
+    ]
+  ],
+  "formTitle": "Tell us about your project",
+  "formText": "We'll call you back to set up a site visit.",
+  "formAction": "",
+  "note": "Demo site for a made-up builder. The house film was made with AI and is for illustration only."
+}

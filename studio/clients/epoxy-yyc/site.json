@@ -1,0 +1,63 @@
+{
+  "name": "Epoxy YYC",
+  "trade": "Epoxy flooring",
+  "schemaType": "HomeAndConstructionBusiness",
+  "city": "Calgary",
+  "phone": "403-667-0841",
+  "email": "Epoxyyyc@gmail.com",
+  "address": "4310 104 Ave NE, Calgary, AB",
+  "instagram": "epoxyyyc",
+  "siteUrl": "https://epoxyyyc.ca",
+  "look": "showroom",
+  "colour": "#2347e0",
+  "headline": "Floors that make the room.",
+  "intro": "Metallic, flake and solid epoxy for Calgary garages, basements and businesses. We grind and repair the concrete first, so the finish stays down.",
+  "cta": "Get a free quote",
+  "hero": { "image": "hero.jpg", "alt": "Black and white metallic epoxy floor running the length of a two-storey room", "position": "50% 80%" },
+  "proof": [
+    { "big": "10+ years", "small": "working in Calgary" },
+    { "big": "1–3 days", "small": "for most homes" },
+    { "big": "24 hours", "small": "to hear back on a quote" }
+  ],
+  "estimator": {
+    "title": "What will your floor cost?",
+    "text": "Pick a space or drag to your size.",
+    "unit": "sq ft", "low": 3, "high": 8, "min": 100, "max": 3000, "step": 20, "start": 440,
+    "presets": [ { "name": "Single garage", "size": 240 }, { "name": "Double garage", "size": 440 }, { "name": "Basement", "size": 800 }, { "name": "Shop or retail", "size": 2000 } ],
+    "note": "Based on our usual $3 to $8 per square foot. The concrete's condition and the finish you choose set the final price."
+  },
+  "servicesTitle": "Four ways to finish concrete",
+  "services": [
+    { "name": "Garage floors", "text": "Flake and solid coatings built for Calgary winters and daily parking.", "image": "garage-1.jpg", "alt": "Garage with black and white flake epoxy floor" },
+    { "name": "Metallic finishes", "text": "Poured by hand, so the movement in your floor is never repeated.", "image": "metallic-1.jpg", "alt": "Workshop with blue and silver metallic epoxy floor" },
+    { "name": "Basements", "text": "A bright, seamless surface with moisture barriers underneath.", "image": "basement-3.jpg", "alt": "Open basement with grey marbled epoxy floor" },
+    { "name": "Commercial", "text": "Warehouses, salons, retail and offices, with anti-slip topcoats where you need grip.", "image": "commercial-1.jpg", "alt": "Barbershop with flake epoxy floor" }
+  ],
+  "beforeAfter": { "title": "Same garage, new floor", "text": "Drag across the photo to see the bare concrete we started with.", "before": "before.jpg", "after": "after.jpg" },
+  "processTitle": "From bare concrete to done",
+  "process": [
+    { "name": "We look at the floor", "text": "A visit, an honest quote and answers to your questions." },
+    { "name": "We prepare it", "text": "Grinding, crack repair, levelling and a moisture barrier." },
+    { "name": "We pour", "text": "Most homes take one to three days." },
+    { "name": "We walk it with you", "text": "If something isn't right, we fix it." }
+  ],
+  "galleryTitle": "Recent floors",
+  "gallery": [
+    { "image": "metallic-2.jpg", "alt": "Swirling blue-black metallic floor in a large garage" },
+    { "image": "metallic-3.jpg", "alt": "Black and white metallic floor in a home gym" },
+    { "image": "commercial-3.jpg", "alt": "Commercial washroom with silver metallic floor" },
+    { "image": "basement-4.jpg", "alt": "Pale glossy floor reflecting three windows" },
+    { "image": "garage-3.jpg", "alt": "Large bay with a pale grey glossy coating" }
+  ],
+  "reviews": [],
+  "faq": [
+    { "q": "How long does it last?", "a": "10 to 20 years with proper surface preparation and quality materials." },
+    { "q": "Is it slippery?", "a": "Standard epoxy can be when wet. We add anti-slip topcoats anywhere that needs grip, especially garages and commercial floors." },
+    { "q": "Why do some epoxy floors peel?", "a": "Almost always poor preparation or moisture. That's why we grind, repair cracks and lay a moisture barrier before anything is poured." },
+    { "q": "Do you work outside Calgary?", "a": "Yes: Airdrie, Chestermere, Cochrane and Okotoks." }
+  ],
+  "areas": ["Calgary", "Airdrie", "Chestermere", "Cochrane", "Okotoks"],
+  "formTitle": "Tell us about your floor",
+  "formAction": "https://formspree.io/f/xpqkndqv",
+  "live": false
+}

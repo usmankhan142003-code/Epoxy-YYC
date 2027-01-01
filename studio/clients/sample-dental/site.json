@@ -1,0 +1,21 @@
+{
+  "name": "Sample Dental", "trade": "Family dentist", "schemaType": "Dentist", "city": "Calgary",
+  "phone": "403-555-0142", "email": "hello@example.com", "address": "Sample address, Calgary, AB",
+  "look": "neighbour", "colour": "#ff7a59",
+  "headline": "A dentist your kids won't argue about.",
+  "intro": "Checkups, fillings and same-week emergency visits for the whole family, with evening appointments twice a week.",
+  "cta": "Book a visit",
+  "proof": [ { "big": "Tue & Thu", "small": "open until 8 pm" }, { "big": "Same week", "small": "emergency visits" }, { "big": "All ages", "small": "from first tooth on" } ],
+  "servicesTitle": "What we do",
+  "services": [
+    { "name": "Checkups and cleaning", "text": "A gentle clean, a clear answer and no lecture." },
+    { "name": "Fillings and crowns", "text": "Tooth-coloured repairs, explained before we start." },
+    { "name": "Kids' visits", "text": "Short first appointments that build confidence." },
+    { "name": "Emergencies", "text": "Call in the morning and we'll find you a time." }
+  ],
+  "processTitle": "Your first visit",
+  "process": [ { "name": "Book", "text": "Call or send the form." }, { "name": "Meet", "text": "We go over your history and anything that worries you." }, { "name": "Plan", "text": "You leave with costs in writing." } ],
+  "faq": [ { "q": "Do you take new patients?", "a": "Yes, families and individuals." }, { "q": "Do you bill insurance directly?", "a": "Yes, for most plans. Bring your card to the first visit." } ],
+  "hours": [ ["Mon, Wed, Fri", "8 am – 5 pm"], ["Tue, Thu", "8 am – 8 pm"], ["Sat, Sun", "Closed"] ],
+  "formTitle": "Book a visit", "live": false
+}

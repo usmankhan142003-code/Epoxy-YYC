@@ -1,0 +1,20 @@
+/* Neighbour: warm and round. Dentists, salons, cafes, daycares, cleaners, pet care. */
+:root{--body:Figtree,Arial,sans-serif;--head:Gabarito,"Arial Rounded MT Bold",Arial,sans-serif;--r:28px;--ink:#1d1a26}
+h1,h2,.logo,.price,.big,.proof b{font-weight:800;letter-spacing:-.015em}h3{font-weight:600;font-size:26px}.btn,.chips button{border-radius:99px}
+.top,.hero{background:var(--accent);color:var(--on)}
+.hero{padding:clamp(28px,4vw,56px) var(--side) 0;text-align:center;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:110px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0}
+h1{font-size:clamp(42px,7.4vw,100px);line-height:.95;max-width:13ch;margin-inline:auto}.copy p{font-size:20px;margin:24px auto 0;max-width:48ch}.acts{justify-content:center}
+.hero .btn{background:var(--ink);color:#fff}
+.pic{position:relative;z-index:1;margin-top:clamp(32px,4vw,52px)}.pic img{width:100%;height:clamp(260px,44vw,540px);border-radius:var(--r)}
+.card{background:var(--deep);color:#fff;border-radius:var(--r);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:20px 32px;text-align:left}.card div{border:0;padding:0}.card dt{font:600 24px/1.2 var(--head);margin-bottom:4px}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 56px;padding:40px var(--side) 0;text-align:center}.proof b{display:block;font-size:30px;color:var(--accent-text)}
+.est{background:var(--soft)}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.services h2,.process h2,.work h2{text-align:center}
+.services .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:20px}
+.services article{border-radius:var(--r);overflow:hidden;background:color-mix(in srgb,var(--accent) 20%,#fff);display:flex;flex-direction:column;justify-content:flex-end}
+.services article:nth-child(4n+2),.services article:nth-child(4n+3){background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.services article>div{padding:clamp(24px,3vw,40px)}.services article:not(:has(img))>div{padding-top:clamp(48px,8vw,110px)}.services img{width:100%;aspect-ratio:16/10}.services h3{font-size:30px;margin-bottom:6px}
+.process{background:var(--deep);color:#fff}.process li{text-align:center}.process p{margin-inline:auto;max-width:30ch}
+.work .grid{display:flex;flex-wrap:wrap;gap:16px}.work img{flex:1 1 30%;min-width:min(240px,45%);height:clamp(200px,30vw,400px);border-radius:var(--r)}
+.quote{background:var(--accent);color:var(--on)}footer{background:var(--deep);color:#fff}

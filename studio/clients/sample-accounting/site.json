@@ -1,0 +1,21 @@
+{
+  "name": "Sample & Co", "trade": "Accountants", "schemaType": "AccountingService", "city": "Calgary",
+  "phone": "403-555-0178", "email": "office@example.com", "address": "Sample address, Calgary, AB",
+  "look": "ledger", "colour": "#0b6b57",
+  "headline": "Your books, closed by the tenth of every month.",
+  "intro": "Bookkeeping, payroll and corporate tax for owner-run companies. One accountant who knows your file and picks up the phone.",
+  "cta": "Arrange a call",
+  "proof": [ { "big": "10th", "small": "monthly books delivered" }, { "big": "1", "small": "accountant on your file" }, { "big": "Fixed", "small": "fees agreed up front" } ],
+  "servicesTitle": "Services",
+  "services": [
+    { "name": "Monthly bookkeeping", "text": "Reconciled accounts and a one-page summary you will read." },
+    { "name": "Payroll", "text": "Pay runs, remittances, T4s and records of employment." },
+    { "name": "Corporate tax", "text": "T2 returns, instalments and planning before year end." },
+    { "name": "Year-end clean-up", "text": "Behind on the books? We bring them current for a set fee." }
+  ],
+  "processTitle": "How we start",
+  "process": [ { "name": "A short call", "text": "What you do, what you use and what's overdue." }, { "name": "A fixed quote", "text": "Scope and price on one page." }, { "name": "Handover", "text": "We collect your records and take it from there." } ],
+  "faq": [ { "q": "Which software do you use?", "a": "We work in the common cloud packages and can keep you on yours." }, { "q": "Can you deal with my previous accountant?", "a": "Yes. We request the file for you." } ],
+  "hours": [ ["Mon to Fri", "9 am – 5 pm"], ["Evenings", "By appointment"] ],
+  "formTitle": "Arrange a call", "live": false
+}
