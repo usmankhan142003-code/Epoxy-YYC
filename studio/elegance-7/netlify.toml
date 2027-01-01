@@ -1,0 +1,10 @@
+# Plain HTML, CSS and JavaScript: nothing to build.
+[build]
+  command = ""
+  publish = "."
+
+# Keeps this preview out of Google. Delete this block when the site goes live for real.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
